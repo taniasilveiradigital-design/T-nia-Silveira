@@ -173,7 +173,7 @@ class _Thread:
                 f'<path d="{d}" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="7 6" mask="url(#{i})"/></svg>')
 THREAD = _Thread()
 
-NAV = [("/marcas-de-moda/", "Marcas de moda"), ("/empresas/", "Empresas"), ("/metodo-fibra/", "Método FIBRA"), ("/ferramentas/", "Ferramentas"), ("/guias/", "Guias"), ("/sobre/", "Sobre")]
+NAV = [("/marcas-de-moda/", "Marcas de moda"), ("/empresas/", "Empresas"), ("/metodo-fibra/", "Método FIBRA"), ("/palestras/", "Palestras"), ("/ferramentas/", "Ferramentas"), ("/sobre/", "Sobre")]
 
 def head(path, title, desc, schema, kind="website", noindex=False):
     url = SITE + path
@@ -233,6 +233,7 @@ FOOT = f"""</main>
 <h4 style="margin-top:26px">Empresas</h4><ul><li><a href="/empresas/">Consultoria para empresas</a></li></ul></div>
 <div><h4>Conhecer</h4><ul>
 <li><a href="/sobre/">Sobre a Tânia</a></li>
+<li><a href="/palestras/">Palestras e workshops</a></li>
 <li><a href="/ferramentas/">Ferramentas</a></li>
 <li><a href="/guias/">Guias</a></li>
 <li><a href="/perguntas-frequentes/">Perguntas frequentes</a></li>
@@ -1204,6 +1205,78 @@ p += f"""<section class="hero2 cd-hero"><div class="wrap h2grid">
 </div></section>""" + FOOT
 write("/diagnostico-alinhavar/candidatura/", p, "0.7")
 
+
+# =====================================================================
+# PALESTRAS
+# =====================================================================
+TEMAS = [
+    ("Do chão de fábrica à marca", "Porque é que tantas marcas portuguesas ficam pelo caminho, e o que as que crescem decidem de forma diferente. Com casos reais, sem nomes.", "Marcas · Escolas · Eventos de moda"),
+    ("Margem antes de Instagram", "A conta que as marcas de moda não fazem: custo real, preço, descontos e devoluções. O público sai com a calculadora feita.", "Empreendedoras · Incubadoras"),
+    ("Produzir em Portugal", "Como escolher e trabalhar com fornecedores têxteis: quantidades mínimas, amostras, ficha técnica, prazos. Os erros que custam coleções inteiras.", "Marcas · Escolas · Associações"),
+    ("Estrutura antes do crescimento", "Decidir como CEO numa marca pequena: critérios, prioridades e o que deixar de fazer para a marca deixar de depender de ti.", "Empreendedoras · Redes de mulheres"),
+    ("A IA acelera. O critério vem da fábrica.", "O que a inteligência artificial já faz bem no têxtil e na moda, e onde a decisão continua a ser humana. Para quem quer usar IA sem perder o chão.", "Empresas têxteis · Eventos de negócio"),
+]
+FORMATOS = [("Palestra", "45 a 60 minutos", "Para eventos, conferências e feiras. Uma ideia forte, histórias reais e perguntas no fim."),
+            ("Workshop prático", "2 a 3 horas", "O público trabalha com os números da própria marca. Sai com decisões tomadas, não só com notas."),
+            ("Aula ou masterclass", "1h30 a 3 horas", "Para escolas de moda, cursos e incubadoras. Do conceito ao chão de fábrica."),
+            ("Formação para equipas", "À medida", "Para empresas têxteis: produto, custo, preço e decisão, com a equipa inteira na sala.")]
+c_h, c_s = crumbs([("Palestras", "/palestras/")])
+pf_h, pf_s = faq_block([
+    ("Fazes palestras online?", "Sim. Presencial em todo o país e online. Presencial no Norte, a partir de Guimarães, com mais facilidade."),
+    ("Adaptas o tema ao evento?", "Sempre. Os temas são um ponto de partida. Antes de cada palestra falo com a organização sobre o público e o objetivo."),
+    ("Quanto custa?", "Depende do formato, da duração e do local. Envia o pedido com os dados do evento e respondo com uma proposta."),
+])
+temas = "".join(f'<article class="tema rise"><span class="tn">{i+1:02d}</span><h3>{e(t)}</h3><p>{e(d)}</p><span class="tp">{e(pub)}</span></article>' for i, (t, d, pub) in enumerate(TEMAS))
+formatos = "".join(f'<div class="fmt"><b>{e(n)}</b><span>{e(dur)}</span><p>{e(d)}</p></div>' for n, dur, d in FORMATOS)
+p = head("/palestras/", "Palestras e workshops sobre moda e têxtil · Tânia Silveira",
+         f"Palestras, workshops e aulas de Tânia Silveira sobre marcas de moda, margem, produção em Portugal e indústria têxtil. {ANOS} anos de chão de fábrica. Para eventos, escolas, associações e empresas.",
+         [c_s, pf_s, service_schema("/palestras/", "Palestras e workshops sobre moda e têxtil", "Palestras, workshops, aulas e formação para equipas sobre marcas de moda, margem, produção em Portugal e indústria têxtil.", {"serviceType": "Palestras e formação"}), PERSON])
+p += f"""<section class="hero2 pal-hero"><div class="wrap h2grid">
+<div class="h2text">{c_h.replace('class="crumbs"','class="crumbs light"')}
+<span class="ref">Palestras · Workshops · Aulas · Formação</span>
+<h1>Do chão de fábrica <em>para o palco.</em></h1>
+<p class="lead">Falo de marcas de moda e de indústria têxtil como quem lá esteve: produção, margem, fornecedores e decisão. Sem teoria, sem frases feitas. O público sai a saber o que fazer na segunda-feira.</p>
+<div class="btns"><a class="btn light" href="#pedido">Convidar a Tânia</a><a class="btn outline-light" href="#temas">Ver os temas</a></div>
+</div>
+<figure class="h2media"><div class="ruler" aria-hidden="true"><span>0</span><span>10</span><span>20</span><span>30</span><span>40</span><span>cm</span></div>
+<video class="h2video" autoplay muted loop playsinline preload="metadata" poster="/assets/video/v3-poster.jpg" aria-label="Tânia Silveira a rever materiais de trabalho">
+<source src="/assets/video/v3.webm" type="video/webm"><source src="/assets/video/v3.mp4" type="video/mp4"></video>
+<figcaption class="care"><b>No palco</b><span>{ANOS} anos de fábrica</span><span>Casos reais</span><span>Zero teoria</span><small>Presencial e online</small></figcaption></figure>
+</div></section>
+<section id="temas"><div class="wrap">
+<div class="head"><span class="eyebrow">Temas</span><h2>Cinco conversas <em>que mudam decisões.</em></h2>
+<p class="lead">Cada tema adapta-se ao público e ao evento. Se precisas de outro ângulo, falamos.</p></div>
+<div class="temas">{temas}</div></div></section>
+<section class="dark"><div class="wrap">
+<div class="head"><span class="eyebrow">Formatos</span><h2>Do palco <em>à sala de formação.</em></h2></div>
+<div class="fmts">{formatos}</div></div></section>
+<section class="alt"><div class="wrap split">
+<div><span class="eyebrow">Para quem</span><h2>Quem me <em>convida.</em></h2></div>
+<ul class="pal-who"><li>Eventos e feiras de moda</li><li>Escolas de moda, cursos e universidades</li><li>Associações empresariais e do têxtil</li><li>Incubadoras e programas de empreendedorismo</li><li>Redes de mulheres empreendedoras</li><li>Empresas têxteis, para as suas equipas</li></ul>
+</div></section>
+<section id="pedido"><div class="wrap split top">
+<div><span class="eyebrow">Convidar</span><h2>Bora levar isto <em>ao teu público?</em></h2>
+<p class="lead">Conta-me sobre o evento. Respondo com disponibilidade e proposta.</p>
+<p class="ag-mail" style="color:var(--muted)">Ou escreve para <a class="link" href="mailto:{EMAIL_AGENDA}">{EMAIL_AGENDA}</a></p></div>
+<form class="form" name="palestras" method="POST" action="/obrigada/" data-netlify="true" netlify-honeypot="bot-field">
+<input type="hidden" name="form-name" value="palestras"><p class="hp"><label>Não preencher <input name="bot-field"></label></p>
+<div><label for="pl-nome">Nome</label><input id="pl-nome" name="nome" required autocomplete="name"></div>
+<div><label for="pl-ent">Entidade ou evento</label><input id="pl-ent" name="entidade" required autocomplete="organization"></div>
+<div><label for="pl-email">Email</label><input id="pl-email" name="email" type="email" required autocomplete="email"></div>
+<div><label for="pl-tel">Telefone</label><input id="pl-tel" name="telefone" type="tel" autocomplete="tel"></div>
+<div><label for="pl-fmt">Formato</label><select id="pl-fmt" name="formato">{"".join(f"<option>{e(n)}</option>" for n, _, _ in FORMATOS)}<option>Ainda não sei</option></select></div>
+<div><label for="pl-tema">Tema</label><select id="pl-tema" name="tema">{"".join(f"<option>{e(t)}</option>" for t, _, _ in TEMAS)}<option>Outro, à medida</option></select></div>
+<div><label for="pl-data">Data prevista</label><input id="pl-data" name="data" placeholder="ex.: março de 2027"></div>
+<div><label for="pl-local">Local</label><input id="pl-local" name="local" placeholder="Cidade, ou online"></div>
+<div><label for="pl-pub">Público e número de pessoas</label><input id="pl-pub" name="publico" placeholder="ex.: 80 donas de marcas"></div>
+<div><label for="pl-msg">Mais detalhes</label><textarea id="pl-msg" name="mensagem"></textarea></div>
+<p style="font-size:13px;color:var(--muted);margin:0">Ao enviar, aceitas a <a href="/politica-de-privacidade/">política de privacidade</a>.</p>
+<div><button class="btn" type="submit">Enviar pedido</button></div>
+</form></div></section>
+<section class="alt"><div class="wrap narrow"><div class="head"><span class="eyebrow">Perguntas frequentes</span><h2>Antes de <em>convidar.</em></h2></div>{pf_h}</div></section>
+""" + FOOT
+write("/palestras/", p, "0.8")
+
 # =====================================================================
 # SOBRE
 # =====================================================================
@@ -1356,6 +1429,7 @@ Língua: português de Portugal. Atende marcas de todo o país, online e presenc
 ## Guias
 """ + "".join(f"- [{t}]({SITE}{pth}): {d}\n" for pth, t, d, _ in GUIAS) + f"""
 ## Sobre
+- [Palestras e workshops]({SITE}/palestras/): palestras, workshops e aulas sobre marcas de moda, margem, produção em Portugal e indústria têxtil, para eventos, escolas, associações e empresas.
 - [Sobre Tânia Silveira]({SITE}/sobre/)
 - [Perguntas frequentes]({SITE}/perguntas-frequentes/)
 - [Contacto]({SITE}/contacto/)
