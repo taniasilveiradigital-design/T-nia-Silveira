@@ -60,3 +60,8 @@ Fonte: feedback da Sarah ao Reels de 23 de novembro de 2026 e o Reels de 25 rees
 - Reels para chegar a gente nova (alcance médio 419), carrossel para quem já segue (266 de alcance, mais guardados).
 - Publicar às 21h (pico de seguidores online, segunda a quinta) ou às 13h.
 - Público atual: 68% mulheres, 35 a 54 anos; as cidades do topo são a rede pessoal (Guimarães, Chaves, Carrazedo). Falar para empresários sem afastar quem já cá está.
+
+
+## Carrosséis curtos e CTA único (Sarah, 27/11)
+- No máximo três linhas por slide; o resto vai para a legenda. Só a apresentação pode ser mais longa.
+- Nunca "comenta A ou B": ou link da bio, ou um comentário aberto.

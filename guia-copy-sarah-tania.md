@@ -55,6 +55,10 @@ Fonte: o Trello "Plano de Escalada" completo (abril a novembro 2026). São 307 c
 
 
 
+## 0.15 Carrosséis curtos e CTA único (Sarah, 27/11)
+- No máximo três linhas por slide; o resto vai para a legenda. Só a apresentação pode ser mais longa.
+- Nunca "comenta A ou B": ou link da bio, ou um comentário aberto.
+
 ## 0.2 Legendas (estilo da Sarah)
 
 - A legenda não repete o post. O post já ensina; a legenda é uma frase.
