@@ -125,6 +125,8 @@ for fn in sorted(glob.glob(os.path.join(SITE, "**", "index.html"), recursive=Tru
     }
     name = "00-inicio" if path == "/" else path.strip("/").replace("/", "__")
     json.dump(tpl, open(os.path.join(OUT, "templates", name + ".json"), "w", encoding="utf-8"), ensure_ascii=False)
+    os.makedirs(os.path.join(OUT, "html-para-colar"), exist_ok=True)
+    open(os.path.join(OUT, "html-para-colar", name + ".html"), "w", encoding="utf-8").write(widget)
     rows.append({"pagina_wordpress": tpl["title"], "endereco": path, "slug": slug, "pagina_mae": parent,
                  "modelo_elementor": "templates/" + name + ".json", "titulo_seo": title, "descricao_seo": desc})
 
