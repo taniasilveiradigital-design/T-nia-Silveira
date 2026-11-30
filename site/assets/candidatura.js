@@ -23,8 +23,8 @@
     e.preventDefault(); if (!valid(steps[i])) return;
     var btn = f.querySelector('button[type=submit]'), msg = f.querySelector('.cd-msg'); btn.disabled = true; msg.textContent = '';
     var tel = f.elements.indicativo.value + ' ' + f.elements.tel.value; f.elements.telemovel.value = tel;
-    var api = f.dataset.api, body = new URLSearchParams(new FormData(f)).toString();
-    fetch(api ? api + '/candidatura' : '/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body })
+    var api = f.dataset.api;
+    TS_POST(f, api ? api + '/candidatura' : '')
       .then(function (r) { if (!r.ok) throw 0; go(steps.length - 1); })
       .catch(function () { btn.disabled = false; msg.textContent = 'Não foi possível enviar agora. Tenta de novo ou escreve para contacto@taniasilveira.pt.'; });
   });

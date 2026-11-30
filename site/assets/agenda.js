@@ -69,9 +69,7 @@
     ev.preventDefault();
     var f = ev.target, btn = f.querySelector('button[type=submit]'), msg = f.querySelector('.bk-msg');
     btn.disabled = true; msg.textContent = '';
-    var body = new URLSearchParams(new FormData(f)).toString();
-    var url = API ? API + '/marcar' : '/';
-    fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body })
+    TS_POST(f, API ? API + '/marcar' : '')
       .then(function (r) { if (!r.ok) throw 0; go(3); })
       .catch(function () { btn.disabled = false; msg.textContent = 'Não foi possível enviar agora. Tenta de novo ou escreve para ' + root.dataset.email + '.'; });
   });

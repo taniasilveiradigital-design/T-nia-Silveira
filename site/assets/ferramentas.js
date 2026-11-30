@@ -155,8 +155,7 @@
     qf.addEventListener('submit', function (ev) {
       ev.preventDefault();
       var msg = $('#qr-msg');
-      var body = new URLSearchParams(new FormData(qf)).toString();
-      fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body })
+      TS_POST(qf)
         .then(function (r) { if (!r.ok) throw 0; location.href = '/obrigada/'; })
         .catch(function () { msg.textContent = 'Não foi possível enviar agora. Tenta de novo ou usa a página de contacto.'; });
     });
@@ -193,7 +192,7 @@
       ev.preventDefault();
       var ok = f.querySelector('.gok'), btn = f.querySelector('button');
       btn.disabled = true;
-      fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(f)).toString() })
+      TS_POST(f)
         .catch(function () {})
         .then(function () { ok.hidden = false; btn.hidden = true; });
     });
