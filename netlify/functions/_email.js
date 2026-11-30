@@ -59,4 +59,4 @@ async function enviar({ para, assunto, html, anexoIcs, responderA }) {
   if (!r.ok) throw new Error('resend ' + r.status + ' ' + (await r.text()));
 }
 
-module.exports = { confirmacaoCliente, avisoTania, ics, enviar };
+module.exports = { confirmacaoCliente, avisoTania, ics, enviar, moldura, linha, esc };

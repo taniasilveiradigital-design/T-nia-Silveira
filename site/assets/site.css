@@ -689,3 +689,37 @@ body.has-bar .wa{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 .foot-paths a:hover{color:#d9a17e}
 .final-emp{margin:26px 0 0;color:#e3d2c4;font-size:15px}
 .final-emp a{color:#fff;font-weight:600}
+
+/* ---------- Candidatura ao diagnóstico ---------- */
+.cd-hero{padding-bottom:clamp(48px,6vw,90px)}
+.cd-hero .h2grid{align-items:start}
+.cd-hero h1{font-size:clamp(40px,4.8vw,70px)}
+.crumbs.light,.crumbs.light a{color:#cdb8a8}
+.cd-what{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px}
+.cd-what li{display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:center;color:#e3d2c4;font-size:15.5px}
+.cd-what b{width:32px;height:32px;border-radius:50%;border:1.5px dashed #d9a17e;display:grid;place-items:center;font:500 17px/1 var(--serif);color:#d9a17e}
+.cd{background:#f6efe6;color:var(--ink);border-radius:20px;padding:clamp(24px,3vw,38px);box-shadow:0 40px 80px -40px rgba(0,0,0,.6);position:relative;scroll-margin-top:100px}
+.cd-prog{display:flex;list-style:none;padding:0;margin:0 0 22px;gap:6px}
+.cd-prog li{flex:1;font:600 10px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);padding-top:10px;border-top:2px dashed var(--line)}
+.cd-prog li.on{color:var(--terra);border-top:2px solid var(--terra)}
+.cd-step{border:0;margin:0;padding:0;display:grid;gap:14px;min-width:0}
+.cd-step legend{font:500 30px/1.1 var(--serif);color:var(--brown);margin-bottom:6px;padding:0}
+.cd label{display:grid;gap:6px;font-size:13px;font-weight:600}
+.cd input:not([type=checkbox]):not([type=radio]),.cd select,.cd textarea{font:inherit;font-weight:400;padding:13px 14px;border:1px solid var(--line);background:#fff;width:100%;min-width:0;color:var(--ink);resize:vertical}
+.cd-tel{display:grid;grid-template-columns:96px 1fr;gap:8px}
+.cd-q{margin:6px 0 0;font-size:13px;font-weight:600}
+.cd-radio{display:grid;gap:8px}
+.cd-radio label{display:block;font-weight:500;font-size:15px;cursor:pointer}
+.cd-radio input{position:absolute;opacity:0}
+.cd-radio span{display:block;padding:13px 16px;border:1px solid var(--line);background:#fff;transition:border-color .2s,background .2s}
+.cd-radio input:checked+span{border-color:var(--brown);background:var(--paper2);box-shadow:inset 3px 0 0 var(--terra)}
+.cd-radio input:focus-visible+span{outline:3px solid var(--terra);outline-offset:2px}
+.cd-radio.err span{border-color:#c47a5c}
+.cd .chk{display:flex;font-weight:400;gap:10px}
+.cd-nav{display:flex;gap:10px;justify-content:space-between;margin-top:6px}
+.cd-nav .btn:last-child{margin-left:auto}
+.cd button[type=submit],.cd [data-next]{background:var(--terra);border-color:var(--terra)}
+.cd-msg{margin:0;color:var(--terra);font-size:14px}
+.cd-done{text-align:center;justify-items:center;padding:20px 0}
+.cd-done>b{font:500 34px/1 var(--serif);color:var(--brown)}
+.cd-done p{color:var(--muted);margin:0}

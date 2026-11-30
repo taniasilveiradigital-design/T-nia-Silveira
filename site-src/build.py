@@ -9,7 +9,7 @@ HOJE = "2026-11-20"
 # ---------- dados que a Tânia pode mudar num só sítio ----------
 ANOS = "10"  # anos de experiência no têxtil
 LINKS = {
-    "diagnostico": "https://sessaodiagnostico.base44.app/",
+    "diagnostico": "/diagnostico-alinhavar/candidatura/",
     "fibra": "https://metodofibra.base44.app/",
     "tafeta": "https://calendar.app.google/B5q9q8hBqUVsdThx7",
     "lista_revenda": "https://checkout.salespark.io/11FRP51MWJH0IFW/",
@@ -247,6 +247,7 @@ FOOT = f"""</main>
 <script src="/assets/site.js" defer></script>
 <script src="/assets/ferramentas.js" defer></script>
 <script src="/assets/agenda.js" defer></script>
+<script src="/assets/candidatura.js" defer></script>
 </body></html>
 """
 
@@ -1155,6 +1156,53 @@ p += f"""<section class="page-head"><div class="wrap split">
 <section><div class="wrap narrow"><div class="head"><span class="eyebrow">Perguntas frequentes</span><h2>Antes de <em>avançares.</em></h2></div>{mf_h}</div></section>
 {final_cta()}""" + FOOT
 write("/marcas-de-moda/", p, "0.95")
+
+
+# =====================================================================
+# CANDIDATURA AO DIAGNÓSTICO
+# =====================================================================
+def radios(name, opts):
+    return '<div class="cd-radio" role="radiogroup">' + "".join(
+        f'<label><input type="radio" name="{name}" value="{e(o)}" required><span>{e(o)}</span></label>' for o in opts) + '</div>'
+c_h, c_s = crumbs([("Marcas de moda", "/marcas-de-moda/"), ("Diagnóstico Alinhavar", "/diagnostico-alinhavar/"), ("Candidatura", "/diagnostico-alinhavar/candidatura/")])
+p = head("/diagnostico-alinhavar/candidatura/", "Candidatura ao Diagnóstico Alinhavar · Tânia Silveira",
+         "Candidata-te ao Diagnóstico Alinhavar: sessão estratégica gratuita de 30 minutos para marcas de moda e negócios têxteis, com Tânia Silveira.",
+         [c_s])
+p += f"""<section class="hero2 cd-hero"><div class="wrap h2grid">
+<div class="h2text">{c_h.replace('class="crumbs"','class="crumbs light"')}
+<span class="ref">Candidatura · Sessão gratuita · 30 minutos</span>
+<h1>Diagnóstico Alinhavar. <em>Antes de mudar tudo, percebe o que está errado.</em></h1>
+<p class="lead">Para donas de marcas de moda e negócios têxteis que já estão a operar e não sabem o que trava o crescimento. Leio cada candidatura antes de dizer que sim.</p>
+<ul class="cd-what"><li><b>1</b>Respondes a esta candidatura. Leva 3 minutos.</li><li><b>2</b>Leio e, se fizer sentido, envio-te o link para marcares.</li><li><b>3</b>Em 30 minutos, nomeamos o gargalo real da tua marca.</li></ul>
+</div>
+<form class="cd" id="cand" name="candidatura-diagnostico" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-api="{AGENDA_API}">
+<input type="hidden" name="form-name" value="candidatura-diagnostico"><input type="hidden" name="telemovel">
+<p class="hp"><label>Não preencher <input name="bot-field"></label></p>
+<ol class="cd-prog" aria-hidden="true"><li class="on">Tu</li><li>A marca</li><li>O desafio</li><li>Enviado</li></ol>
+<fieldset class="cd-step"><legend>Sobre ti</legend>
+<label>Nome<input name="nome" required autocomplete="name"></label>
+<label>Email<input name="email" type="email" required autocomplete="email"></label>
+<label>Telemóvel<span class="cd-tel"><select name="indicativo" aria-label="Indicativo"><option>+351</option><option>+34</option><option>+55</option><option>+44</option><option>+33</option><option>+41</option><option>+352</option><option>+1</option></select><input name="tel" type="tel" required autocomplete="tel-national" inputmode="tel"></span></label>
+<div class="cd-nav"><button class="btn" type="button" data-next>Continuar</button></div></fieldset>
+<fieldset class="cd-step" hidden><legend>A tua marca</legend>
+<label>Instagram da marca<input name="instagram" required placeholder="@amarca"></label>
+<label>Site (se tiveres)<input name="site" type="url" placeholder="https://"></label>
+<p class="cd-q">Em que fase está a marca?</p>{radios("fase", ["Ainda não lancei, ou lancei há pouco", "Já vendo, mas fica pouco", "Vendo bem, mas a marca depende de mim para tudo"])}
+<p class="cd-q">Faturação média mensal da marca</p>{radios("faturacao", ["0 € a 500 €", "500 € a 1.000 €", "1.000 € a 3.000 €", "3.000 € a 5.000 €", "Mais de 5.000 €"])}
+<div class="cd-nav"><button class="btn ghost" type="button" data-prev>Voltar</button><button class="btn" type="button" data-next>Continuar</button></div></fieldset>
+<fieldset class="cd-step" hidden><legend>O desafio</legend>
+<label>O que sentes que está a travar a tua marca?<textarea name="trava" rows="3" required></textarea></label>
+<label>O que já tentaste para resolver?<textarea name="tentou" rows="2"></textarea></label>
+<label>Porque é que agora é a altura certa?<textarea name="agora" rows="2"></textarea></label>
+<label class="chk"><input type="checkbox" name="consentimento" value="sim" required><span>Aceito que os meus dados sejam usados para responder a esta candidatura, conforme a <a href="/politica-de-privacidade/">política de privacidade</a>.</span></label>
+<div class="cd-nav"><button class="btn ghost" type="button" data-prev>Voltar</button><button class="btn" type="submit">Enviar candidatura</button></div>
+<p class="cd-msg" role="status"></p></fieldset>
+<div class="cd-step cd-done" hidden><span class="bk-ok" aria-hidden="true">✓</span><b>Candidatura enviada.</b>
+<p>Recebi a tua candidatura em contacto@taniasilveira.pt. Leio-a com atenção e respondo-te nos próximos dias.</p>
+<p>Enquanto esperas, faz a conta à tua margem.</p><a class="btn ghost" href="/calculadora-de-margem/">Abrir a calculadora</a></div>
+</form>
+</div></section>""" + FOOT
+write("/diagnostico-alinhavar/candidatura/", p, "0.7")
 
 # =====================================================================
 # SOBRE
