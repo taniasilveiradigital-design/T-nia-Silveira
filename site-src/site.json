@@ -236,19 +236,10 @@
   "agenda": {
     "fuso": "Europe/Lisbon",
     "antecedencia_horas": 336,
-    "dias_a_mostrar": 75,
+    "dias_a_mostrar": 90,
     "horario": {
-      "2": [
-        "10:00",
-        "14:30"
-      ],
-      "3": [
-        "10:00",
-        "14:30"
-      ],
       "4": [
-        "10:00",
-        "14:30"
+        "10:00"
       ]
     },
     "bloqueados": [],
@@ -257,7 +248,13 @@
         "nome": "Consultoria Tafetá 360",
         "duracao": 120
       }
-    }
+    },
+    "pausas": [
+      [
+        "2026-12-18",
+        "2027-01-13"
+      ]
+    ]
   },
   "paginas": [
     {
@@ -2714,6 +2711,9 @@
             },
             {
               "item": "ConfirmaçãoPor email, de contacto@taniasilveira.pt"
+            },
+            {
+              "item": "QuandoQuintas-feiras, das 10:00 às 12:00"
             },
             {
               "item": "AntecedênciaMarcação com pelo menos 2 semanas"

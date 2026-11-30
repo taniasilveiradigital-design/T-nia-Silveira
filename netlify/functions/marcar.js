@@ -13,7 +13,8 @@ exports.handler = async (event) => {
   const valido = ev && /^\d{4}-\d{2}-\d{2}$/.test(f.data) && /^\d{2}:\d{2}$/.test(f.hora) && f.nome && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email || '');
   if (!valido) return { statusCode: 400, body: 'dados em falta' };
   const wd = new Date(f.data + 'T12:00:00Z').getUTCDay() || 7;
-  if (!(cfg.horario[wd] || []).includes(f.hora) || cfg.bloqueados.includes(f.data)) return { statusCode: 409, body: 'hora fora do horário' };
+  const emPausa = (cfg.pausas || []).some(([a, b]) => f.data >= a && f.data <= b);
+  if (!(cfg.horario[wd] || []).includes(f.hora) || cfg.bloqueados.includes(f.data) || emPausa) return { statusCode: 409, body: 'hora fora do horário' };
   const inicio = isoLisboa(f.data, f.hora), fim = isoLisboa(f.data, f.hora, ev.duracao);
   if (new Date(inicio) < new Date(Date.now() + cfg.antecedencia_horas * 3600e3)) return { statusCode: 409, body: 'antecedência insuficiente' };
   try {

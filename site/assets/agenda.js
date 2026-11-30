@@ -18,6 +18,7 @@
   function iso(d) { return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
   function slots(d) {
     if (d < hoje || d > limite || CFG.bloqueados.indexOf(iso(d)) > -1) return [];
+    var k = iso(d); if ((CFG.pausas || []).some(function (p) { return k >= p[0] && k <= p[1]; })) return [];
     var wd = d.getDay() === 0 ? 7 : d.getDay();
     return (CFG.horario[wd] || []).filter(function (h) {
       var p = h.split(':'); var t = new Date(d); t.setHours(+p[0], +p[1], 0, 0);

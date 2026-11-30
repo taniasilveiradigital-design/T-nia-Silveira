@@ -126,7 +126,7 @@ def agenda_html(key, titulo, duracao, fallback):
 <script type="application/json" id="agenda-cfg">{json.dumps(cfg, ensure_ascii=False)}</script>"""
     return f"""<section class="agenda" id="agendar"><div class="wrap"><div class="ag">
 <div class="ag-info"><span class="eyebrow">Agendar</span><h2>{titulo}</h2>
-<ul class="ag-facts"><li><b>Duração</b><span>{duracao}</span></li><li><b>Formato</b><span>Online, por Google Meet</span></li><li><b>Confirmação</b><span>Por email, de {EMAIL_AGENDA}</span></li><li><b>Antecedência</b><span>Marcação com pelo menos 2 semanas</span></li></ul>
+<ul class="ag-facts"><li><b>Duração</b><span>{duracao}</span></li><li><b>Formato</b><span>Online, por Google Meet</span></li><li><b>Confirmação</b><span>Por email, de {EMAIL_AGENDA}</span></li><li><b>Quando</b><span>Quintas-feiras, das 10:00 às 12:00</span></li><li><b>Antecedência</b><span>Marcação com pelo menos 2 semanas</span></li></ul>
 <div class="ag-prep"><b>Como funciona</b><ol class="ag-steps"><li><b>Marcas</b> o dia e a hora aqui.</li><li><b>Envio-te o formulário</b> sobre a tua marca. Respondes.</li><li><b>Reunimos</b> com a consultoria já preparada a partir das tuas respostas.</li></ol></div>
 <p class="ag-mail">Dúvidas? <a href="mailto:{EMAIL_AGENDA}">{EMAIL_AGENDA}</a></p></div>
 <div class="ag-right">{widget}</div>
