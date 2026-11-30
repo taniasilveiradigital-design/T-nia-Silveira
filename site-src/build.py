@@ -176,7 +176,7 @@ class _Thread:
                 f'<path d="{d}" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="7 6" mask="url(#{i})"/></svg>')
 THREAD = _Thread()
 
-NAV = [("/marcas-de-moda/", "Marcas de moda"), ("/empresas/", "Empresas"), ("/servicos/", "Serviços"), ("/ferramentas/", "Ferramentas"), ("/sobre/", "Sobre")]
+NAV = [("/marcas-de-moda/", "Marcas de moda"), ("/empresas/", "Empresas"), ("/servicos/", "Serviços"), ("/ferramentas/", "Ferramentas"), ("/blog/", "Blog"), ("/sobre/", "Sobre")]
 SERVICOS_MENU = [("/diagnostico-alinhavar/", "Diagnóstico Alinhavar", "Sessão de 30 min"), ("/consultoria-tafeta-360/", "Consultoria Tafetá 360", "2h + 1h de seguimento"),
                  ("/metodo-fibra/", "Método FIBRA", "Acompanhamento de 6 meses"), ("/empresas/", "Consultoria para empresas", "Consultoria + plano à medida"),
                  ("/palestras/", "Palestras e formação", "Eventos, escolas, equipas"), ("/lista-estrategica-de-fornecedores/", "Lista de Fornecedores", "Desde 49 €")]
@@ -237,7 +237,7 @@ FOOT = f"""</main>
 <footer class="foot"><div class="wrap">
 <div class="f-simple">
 <a class="brand" href="/">Tânia Silveira<small>Estratégia para moda e têxtil</small></a>
-<nav class="f-nav" aria-label="Rodapé"><a href="/marcas-de-moda/">Marcas de moda</a><a href="/empresas/">Empresas</a><a href="/servicos/">Serviços</a><a href="/contacto/">Contacto</a></nav>
+<nav class="f-nav" aria-label="Rodapé"><a href="/marcas-de-moda/">Marcas de moda</a><a href="/empresas/">Empresas</a><a href="/servicos/">Serviços</a><a href="/blog/">Blog</a><a href="/contacto/">Contacto</a></nav>
 <p class="f-ct"><a href="mailto:contacto@taniasilveira.pt">contacto@taniasilveira.pt</a><span>·</span><a href="https://wa.me/{WHATSAPP}" target="_blank" rel="noopener">WhatsApp</a><span>·</span><a href="{LINKS['instagram']}" rel="me noopener" target="_blank">Instagram</a></p>
 </div>
 <div class="base"><span>© 2026 Tânia Silveira · Guimarães</span><nav class="legal-links" aria-label="Informação legal"><a href="/politica-de-privacidade/">Privacidade</a><a href="/politica-de-cookies/">Cookies</a><a href="/termos-e-condicoes/">Termos</a><a href="/informacao-legal/">Informação legal</a><a href="https://www.livroreclamacoes.pt" target="_blank" rel="noopener">Livro de reclamações</a></nav></div>
@@ -644,6 +644,27 @@ guia("revenda-ou-marca-propria",
       ("Posso passar da revenda para a marca própria?",
        "Sim. Muitas marcas usam a revenda para perceber o que a cliente compra e só depois desenvolvem produto próprio. O importante é tomar essa decisão com números: margem, rotação de stock e procura real.")],
      5)
+
+
+# Blog: os guias fixos + artigos publicados no WordPress (lidos da API do WordPress, quando existir)
+c_h, c_s = crumbs([("Blog", "/blog/")])
+fixos = "".join(f'<a class="post" href="{p}" data-cat="{e(tag)}"><span class="post-img ph" aria-hidden="true"><span>{e(tag)}</span></span><span class="post-b"><span class="tag">{e(tag)}</span><b>{e(t)}</b><span class="post-d">{e(d)}</span><span class="go">Ler →</span></span></a>' for p, t, d, tag in GUIAS)
+cats = sorted(set(g[3] for g in GUIAS))
+p = head("/blog/", "Blog · Estratégia para marcas de moda e têxtil · Tânia Silveira",
+         "Artigos de Tânia Silveira sobre marcas de moda e indústria têxtil: preço, margem, fornecedores, coleção, posicionamento e decisão.",
+         [c_s, {"@type": "Blog", "name": "Blog Tânia Silveira", "url": SITE + "/blog/", "inLanguage": "pt-PT", "author": {"@id": SITE + "/#tania"},
+                "blogPost": [{"@id": SITE + g[0] + "#artigo"} for g in GUIAS]}])
+p += f"""<section class="page-head"><div class="wrap">{c_h}
+<span class="eyebrow">Blog</span><h1>Notas do <em>chão de fábrica.</em></h1>
+<p class="lead">Preço, margem, fornecedores, coleção e decisão. Para quem lidera marcas de moda e empresas têxteis e quer decidir com critério.</p>
+<div class="blog-f" role="tablist" aria-label="Filtrar artigos"><button type="button" class="on" data-f="">Tudo</button>{"".join(f'<button type="button" data-f="{e(c)}">{e(c)}</button>' for c in cats)}</div>
+</div></section>
+<section style="padding-top:0"><div class="wrap"><div class="posts" id="posts" data-api="/wp-json/wp/v2/posts?per_page=12&_embed=1">{fixos}</div></div></section>
+<section class="alt"><div class="wrap split">
+<div><span class="eyebrow">Guia grátis</span><h2>Antes de produzir, <em>responde a isto.</em></h2><p class="lead">As 10 perguntas que separam uma coleção com margem de uma coleção parada no armazém.</p></div>
+<div>{guia_form("blog")}</div></div></section>
+{final_cta()}""" + FOOT
+write("/blog/", p, "0.8")
 
 # Guias hub
 cards = "".join(f'<a class="card" href="{p}"><span class="tag">{e(tag)}</span><h3>{e(t)}</h3><p>{e(d)}</p><span class="go">Ler o guia →</span></a>' for p, t, d, tag in GUIAS)

@@ -1,0 +1,14 @@
+/* Colar em: WordPress → Aparência → Personalizar → CSS adicional
+   Dá aos artigos do blog (posts do WordPress) o mesmo estilo do site. */
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Raleway:wght@400;500;600&display=swap");
+body.single-post{background:#faf6f1;color:#33221b;font-family:Raleway,system-ui,Arial,sans-serif}
+body.single-post .nv-single-post-wrap,body.single-post .nv-content-wrap{max-width:740px;margin:0 auto}
+body.single-post h1,body.single-post h2,body.single-post h3,body.single-post .entry-title{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;color:#5c3b2e;line-height:1.08}
+body.single-post .entry-title{font-size:clamp(38px,5vw,60px)}
+body.single-post h2{font-size:clamp(28px,3.2vw,38px);margin-top:1.6em}
+body.single-post .nv-content-wrap p,body.single-post .nv-content-wrap li{font-size:18px;line-height:1.75}
+body.single-post a{color:#b26d47}
+body.single-post blockquote{border-left:3px solid #b26d47;background:#fff;padding:18px 24px;font-family:"Cormorant Garamond",Georgia,serif;font-size:24px;color:#5c3b2e}
+body.single-post .nv-meta-list,body.single-post .nv-meta-list a{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#b26d47}
+body.single-post .header-main,body.single-post .site-footer{background:#2b1c16}
+body.single-post .header-main a,body.single-post .site-footer a,body.single-post .site-footer{color:#f4e9df}

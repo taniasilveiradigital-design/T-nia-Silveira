@@ -3660,6 +3660,117 @@
       }
     },
     {
+      "caminho": "/blog/",
+      "url": "https://taniasilveira.pt/blog/",
+      "titulo_seo": "Blog · Estratégia para marcas de moda e têxtil · Tânia Silveira",
+      "descricao_seo": "Artigos de Tânia Silveira sobre marcas de moda e indústria têxtil: preço, margem, fornecedores, coleção, posicionamento e decisão.",
+      "seccoes": [
+        {
+          "tipo": "page-head",
+          "id": null,
+          "conteudo": [
+            {
+              "titulo": "Notas do chão de fábrica."
+            },
+            {
+              "texto": "Preço, margem, fornecedores, coleção e decisão. Para quem lidera marcas de moda e empresas têxteis e quer decidir com critério."
+            }
+          ]
+        },
+        {
+          "tipo": "alt",
+          "id": null,
+          "conteudo": [
+            {
+              "titulo": "Antes de produzir, responde a isto."
+            },
+            {
+              "texto": "As 10 perguntas que separam uma coleção com margem de uma coleção parada no armazém."
+            },
+            {
+              "campo": "Nome"
+            },
+            {
+              "campo": "Email"
+            },
+            {
+              "campo": "Aceito receber o guia e emails da Tânia Silveira. Posso sair quando quiser. Privacidade."
+            },
+            {
+              "texto": "Pronto. Descarregar o guia (PDF)"
+            }
+          ]
+        },
+        {
+          "tipo": "dark final",
+          "id": null,
+          "conteudo": [
+            {
+              "titulo": "Antes de mudar tudo, percebe o que está errado."
+            },
+            {
+              "texto": "O Diagnóstico Alinhavar identifica onde está o problema real da tua marca e o que tens de fazer primeiro."
+            },
+            {
+              "texto": "Tens uma empresa têxtil? Começa por uma consultoria à empresa →"
+            }
+          ]
+        }
+      ],
+      "ligacoes": [
+        "/assets/guia-10-perguntas-antes-de-produzir.pdf",
+        "/diagnostico-alinhavar/",
+        "/empresas/",
+        "/guias/como-calcular-preco-e-margem-de-uma-peca-de-roupa/",
+        "/guias/como-escolher-fornecedor-textil-em-portugal/",
+        "/guias/revenda-ou-marca-propria/",
+        "/politica-de-privacidade/",
+        "https://wa.me/351936582165?text=Ol%C3%A1%20T%C3%A2nia%2C%20vim%20pelo%20site."
+      ],
+      "dados_estruturados": {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Início",
+                "item": "https://taniasilveira.pt/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Blog",
+                "item": "https://taniasilveira.pt/blog/"
+              }
+            ]
+          },
+          {
+            "@type": "Blog",
+            "name": "Blog Tânia Silveira",
+            "url": "https://taniasilveira.pt/blog/",
+            "inLanguage": "pt-PT",
+            "author": {
+              "@id": "https://taniasilveira.pt/#tania"
+            },
+            "blogPost": [
+              {
+                "@id": "https://taniasilveira.pt/guias/como-calcular-preco-e-margem-de-uma-peca-de-roupa/#artigo"
+              },
+              {
+                "@id": "https://taniasilveira.pt/guias/como-escolher-fornecedor-textil-em-portugal/#artigo"
+              },
+              {
+                "@id": "https://taniasilveira.pt/guias/revenda-ou-marca-propria/#artigo"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
       "caminho": "/calculadora-de-margem/",
       "url": "https://taniasilveira.pt/calculadora-de-margem/",
       "titulo_seo": "Calculadora de margem para marcas de roupa · Tânia Silveira",

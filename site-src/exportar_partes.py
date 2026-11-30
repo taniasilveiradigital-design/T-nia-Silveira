@@ -20,7 +20,7 @@ ORDEM = [("00-inicio", "Início", "inicio", ""), ("marcas-de-moda", "Marcas de m
          ("ferramentas", "Ferramentas", "ferramentas", ""), ("calculadora-de-margem", "Calculadora de margem", "calculadora-de-margem", ""),
          ("autodiagnostico", "Autodiagnóstico", "autodiagnostico", ""), ("guia-10-perguntas", "Guia grátis", "guia-10-perguntas", ""),
          ("lista-estrategica-de-fornecedores", "Lista de Fornecedores", "lista-estrategica-de-fornecedores", ""),
-         ("servicos", "Serviços", "servicos", ""), ("guias", "Guias", "guias", ""),
+         ("servicos", "Serviços", "servicos", ""), ("blog", "Blog", "blog", ""), ("guias", "Guias", "guias", ""),
          ("guias__como-calcular-preco-e-margem-de-uma-peca-de-roupa", "Guia: preço e margem", "como-calcular-preco-e-margem-de-uma-peca-de-roupa", "Guias"),
          ("guias__como-escolher-fornecedor-textil-em-portugal", "Guia: fornecedor têxtil", "como-escolher-fornecedor-textil-em-portugal", "Guias"),
          ("guias__revenda-ou-marca-propria", "Guia: revenda ou marca própria", "revenda-ou-marca-propria", "Guias"),

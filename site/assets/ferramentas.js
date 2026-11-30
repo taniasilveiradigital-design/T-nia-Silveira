@@ -245,3 +245,37 @@
     Cal.ns[ns]('ui', { theme: 'light', hideEventTypeDetails: true, layout: 'month_view', cssVarsPerTheme: { light: { 'cal-brand': '#5c3b2e', 'cal-bg': '#faf6f1', 'cal-bg-emphasis': '#f3ebe2', 'cal-text': '#33221b', 'cal-border': '#e2d4c7' } } });
   });
 })();
+
+/* ---------- Blog: filtros + artigos do WordPress ---------- */
+(function () {
+  var box = document.getElementById('posts'); if (!box) return;
+  var esc = function (t) { var d = document.createElement('div'); d.textContent = t || ''; return d.innerHTML; };
+  var strip = function (h) { var d = document.createElement('div'); d.innerHTML = h || ''; return (d.textContent || '').trim(); };
+  function filtros() {
+    document.querySelectorAll('.blog-f button').forEach(function (b) {
+      b.onclick = function () {
+        document.querySelectorAll('.blog-f button').forEach(function (x) { x.classList.toggle('on', x === b); });
+        box.querySelectorAll('.post').forEach(function (p) { p.hidden = b.dataset.f && p.dataset.cat !== b.dataset.f; });
+      };
+    });
+  }
+  filtros();
+  fetch(box.dataset.api).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (posts) {
+    if (!Array.isArray(posts) || !posts.length) return;
+    var bar = document.querySelector('.blog-f'), known = {};
+    bar.querySelectorAll('button').forEach(function (b) { known[b.dataset.f] = 1; });
+    var html = posts.map(function (p) {
+      var emb = p._embedded || {}, img = (((emb['wp:featuredmedia'] || [])[0] || {}).media_details || {}).sizes;
+      var src = img ? ((img.medium_large || img.large || img.full || {}).source_url) : '';
+      var cat = (((emb['wp:term'] || [])[0] || [])[0] || {}).name || 'Artigo';
+      if (!known[cat]) { known[cat] = 1; bar.insertAdjacentHTML('beforeend', '<button type="button" data-f="' + esc(cat) + '">' + esc(cat) + '</button>'); }
+      var ex = strip(p.excerpt && p.excerpt.rendered); if (ex.length > 160) ex = ex.slice(0, 157) + '…';
+      var data = new Date(p.date).toLocaleDateString('pt-PT', { day: 'numeric', month: 'long', year: 'numeric' });
+      return '<a class="post" href="' + esc(p.link) + '" data-cat="' + esc(cat) + '">' +
+        (src ? '<span class="post-img"><img src="' + esc(src) + '" alt="" loading="lazy"></span>' : '<span class="post-img ph" aria-hidden="true"><span>' + esc(cat) + '</span></span>') +
+        '<span class="post-b"><span class="tag">' + esc(cat) + ' · ' + esc(data) + '</span><b>' + strip(p.title && p.title.rendered) + '</b><span class="post-d">' + esc(ex) + '</span><span class="go">Ler →</span></span></a>';
+    }).join('');
+    box.insertAdjacentHTML('afterbegin', html);
+    filtros();
+  }).catch(function () {});
+})();
