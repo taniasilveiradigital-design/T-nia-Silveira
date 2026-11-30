@@ -59,7 +59,7 @@ EMAIL_AGENDA = "contacto@taniasilveira.pt"
 AGENDA_API = ""
 
 # Pagamento do Método FIBRA, tal como aparece na candidatura. CONFIRMAR valores.
-FIBRA_PAGAMENTO = ["6 prestações de 300 € por mês", "1.500 € a pronto"]
+FIBRA_PAGAMENTO = ["6 prestações de 350 € por mês", "2.000 € a pronto"]
 
 CLIENTES = ["Nicau Couture", "ROMEO", "Little Lefkot", "Traços D'Amor", "Henza Estúdio Costura", "Belloria", "Hosmos.co", "S.Carvalho", "AudioSync"]
 OG = SITE + "/assets/img/og.jpg"
@@ -1316,7 +1316,7 @@ p += f"""<section class="hero2 cd-hero"><div class="wrap h2grid">
 <div class="cd-nav"><button class="btn ghost" type="button" data-prev>Voltar</button><button class="btn" type="button" data-next>Continuar</button></div></fieldset>
 <fieldset class="cd-step" hidden><legend>Início e investimento</legend>
 <p class="cd-q">Se a candidatura avançar, quando pretendes começar?</p>{radios("inicio", ["Imediatamente", "Na próxima semana", "No próximo mês"])}
-<p class="cd-q">O investimento na FIBRA é de 6 prestações de 300 € ou 1.500 € a pronto. Como preferes pagar?<small class="cd-hint">Por MB Way ou transferência bancária</small></p>{radios("pagamento", FIBRA_PAGAMENTO)}
+<p class="cd-q">O investimento na FIBRA é de 6 prestações de 350 € ou 2.000 € a pronto. Como preferes pagar?<small class="cd-hint">Por MB Way ou transferência bancária</small></p>{radios("pagamento", FIBRA_PAGAMENTO)}
 <label class="chk"><input type="checkbox" name="consentimento" value="sim" required><span>Aceito que os meus dados sejam usados para avaliar esta candidatura, conforme a <a href="/politica-de-privacidade/">política de privacidade</a>.</span></label>
 <div class="cd-nav"><button class="btn ghost" type="button" data-prev>Voltar</button><button class="btn" type="submit">Enviar candidatura</button></div>
 <p class="cd-msg" role="status"></p></fieldset>
