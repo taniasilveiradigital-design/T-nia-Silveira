@@ -137,7 +137,7 @@ PAGES = []  # (path, prioridade)
 PERSON = {
     "@type": "Person", "@id": SITE + "/#tania",
     "name": "Tânia Silveira",
-    "jobTitle": "Estrategista de marcas de moda e negócios têxteis",
+    "jobTitle": "Estrategista de marcas de moda e empresas têxteis",
     "description": f"Estrategista de produto e estrutura para marcas de moda, com {ANOS} anos de experiência na indústria têxtil: chão de fábrica, produção, planeamento, produto e gestão comercial.",
     "image": FOTO, "url": SITE + "/sobre/",
     "homeLocation": {"@type": "Place", "name": "Guimarães, Portugal"},
@@ -153,7 +153,7 @@ BUSINESS = {
     "@type": "ProfessionalService", "@id": SITE + "/#negocio",
     "name": "Tânia Silveira — Estratégia para marcas de moda",
     "url": SITE + "/", "image": FOTO, "logo": SITE + "/assets/img/icon-512.png",
-    "description": "Estratégia, estrutura de produto e margem para marcas de moda e negócios têxteis em Portugal. Diagnóstico Alinhavar, Método FIBRA e Consultoria Tafetá 360.",
+    "description": "Estratégia, estrutura de produto e margem para marcas de moda e empresas têxteis em Portugal. Diagnóstico Alinhavar, Método FIBRA, Consultoria Tafetá 360 e consultoria para empresas têxteis.",
     "founder": {"@id": SITE + "/#tania"},
     "address": {"@type": "PostalAddress", "addressLocality": "Guimarães", "addressRegion": "Braga", "addressCountry": "PT"},
     "areaServed": [{"@type": "Country", "name": "Portugal"}, {"@type": "Place", "name": "Online"}],
@@ -221,7 +221,8 @@ FOOT = f"""</main>
 <footer class="foot"><div class="wrap">
 <div class="grid">
 <div><a class="brand" href="/">Tânia Silveira<small>Estratégia para moda e têxtil</small></a>
-<p style="margin-top:22px;max-width:320px">Estrutura, margem e estratégia para marcas de moda crescerem com previsibilidade. Guimarães, Portugal. Trabalho com marcas de todo o país, presencial e online.</p></div>
+<p style="margin-top:22px;max-width:320px">Estrutura, margem e estratégia para marcas de moda e empresas têxteis crescerem com previsibilidade.</p><p style="max-width:320px">Guimarães, no centro do têxtil português. Trabalho com marcas e empresas de todo o país, presencial e online.</p>
+<p class="foot-paths"><a href="/marcas-de-moda/">Tenho uma marca de moda →</a><a href="/empresas/">Tenho uma empresa têxtil →</a></p></div>
 <div><h4>Marcas de moda</h4><ul>
 <li><a href="/marcas-de-moda/">O caminho para marcas</a></li>
 <li><a href="/diagnostico-alinhavar/">Diagnóstico Alinhavar</a></li>
@@ -290,6 +291,7 @@ def final_cta(titulo="Antes de mudar tudo, <em>percebe o que está errado.</em>"
 <h2>{titulo}</h2>
 <p class="lead">{texto}</p>
 <div class="btns"><a class="btn light" href="/diagnostico-alinhavar/">Pedir o Diagnóstico Alinhavar</a></div>
+<p class="final-emp">Tens uma empresa têxtil? <a href="/empresas/">Começa por uma consultoria à empresa →</a></p>
 </div></section>"""
 
 # =====================================================================
@@ -1286,9 +1288,9 @@ Allow: /
 Sitemap: {SITE}/sitemap.xml
 """)
 
-llms = f"""# Tânia Silveira — Estratégia para marcas de moda e negócios têxteis
+llms = f"""# Tânia Silveira — Estratégia para marcas de moda e empresas têxteis
 
-> Tânia Silveira é estrategista de marcas de moda em Portugal (Guimarães), com {ANOS} anos de experiência na indústria têxtil: chão de fábrica, produção, planeamento, desenvolvimento de produto e gestão comercial. Ajuda marcas de moda a ter estrutura, margem e direção para crescer com previsibilidade. Não faz conteúdo nem design: trabalha produto, preço, margem, coleção, posicionamento e decisão.
+> Tânia Silveira é estrategista de marcas de moda em Portugal (Guimarães), com {ANOS} anos de experiência na indústria têxtil: chão de fábrica, produção, planeamento, desenvolvimento de produto e gestão comercial. Ajuda marcas de moda e empresas têxteis (fábricas, confeções, retalho) a ter estrutura, margem e direção para crescer com previsibilidade. Não faz conteúdo nem design: trabalha produto, preço, margem, coleção, posicionamento e decisão.
 
 Língua: português de Portugal. Atende marcas de todo o país, online e presencial.
 
