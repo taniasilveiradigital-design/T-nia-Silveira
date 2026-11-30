@@ -6137,103 +6137,207 @@
     {
       "caminho": "/servicos/",
       "url": "https://taniasilveira.pt/servicos/",
-      "titulo_seo": "Serviços · Estratégia para marcas de moda · Tânia Silveira",
-      "descricao_seo": "Diagnóstico Alinhavar, Método FIBRA, Consultoria Tafetá 360 e Lista Estratégica de Fornecedores. Escolhe o ponto de entrada certo para a fase da tua marca de moda.",
+      "titulo_seo": "Serviços · Estratégia para marcas de moda e empresas têxteis · Tânia Silveira",
+      "descricao_seo": "Os serviços de Tânia Silveira: Lista de Fornecedores, Diagnóstico Alinhavar, Consultoria Tafetá 360, Método FIBRA, consultoria para empresas têxteis e palestras.",
       "seccoes": [
         {
-          "tipo": "page-head",
+          "tipo": "sv-hero",
           "id": null,
           "conteudo": [
             {
-              "titulo": "Um ponto de entrada para cada fase."
+              "titulo": "Seis serviços. Uma direção: estrutura."
             },
             {
-              "texto": "Não são serviços soltos. É um caminho: da clareza à estrutura."
+              "texto": "Não vendo a mesma solução a toda a gente. Vendo a que faz sentido para a fase da tua marca ou da tua empresa: dar-te a informação, mostrar-te o problema, fazer contigo ou levar ao teu público."
             }
           ]
         },
         {
-          "tipo": "seccao",
+          "tipo": "sv-sec",
           "id": null,
           "conteudo": [
             {
-              "celula": "Serviço"
+              "subtitulo": "Lista Estratégica de Fornecedores"
             },
             {
-              "celula": "Para quem"
+              "texto": "Acesso digital · desde 49 €"
             },
             {
-              "celula": "Formato"
+              "texto": "Contactos do setor têxtil para revenda e para criar produto próprio, organizados por categoria. Para quem tem a ideia e precisa de saber com quem avançar."
             },
             {
-              "celula": "Lista de Fornecedores"
+              "item": "Revenda e Marca do Zero"
             },
             {
-              "celula": "Quem está a começar e procura parceiros"
+              "item": "Tecidos, malhas, confeções, estampados, etiquetas"
             },
             {
-              "celula": "Acesso digital, 6 meses"
+              "item": "6 meses de acesso"
             },
             {
-              "celula": "Diagnóstico Alinhavar"
+              "item": "Combo com 1 hora comigo"
             },
             {
-              "celula": "Marcas a operar que não sabem o que as trava"
+              "subtitulo": "Diagnóstico Alinhavar"
             },
             {
-              "celula": "30 minutos, por candidatura"
+              "texto": "30 minutos · sessão gratuita"
             },
             {
-              "celula": "Consultoria Tafetá 360"
+              "texto": "Uma sessão para nomear o que trava a tua marca: produto, margem, posicionamento ou decisão. Sais a saber o que decidir primeiro."
             },
             {
-              "celula": "Marcas que já vendem e precisam de afinar"
+              "item": "Candidatura antes da sessão"
             },
             {
-              "celula": "2 horas + 1 hora ao fim de um mês"
+              "item": "Leitura do estado da marca"
             },
             {
-              "celula": "Método FIBRA"
+              "item": "O gargalo real, nomeado"
             },
             {
-              "celula": "Marcas que precisam de estrutura para crescer"
+              "item": "O próximo passo, por ordem"
             },
             {
-              "celula": "6 meses, 1:1, por candidatura"
+              "subtitulo": "Consultoria Tafetá 360"
             },
             {
-              "celula": "Consultoria para empresas"
+              "texto": "2 horas + 1 hora de seguimento"
             },
             {
-              "celula": "Fábricas, confeções e marcas com equipa"
+              "texto": "Para marcas que já vendem e precisam de afinar produto, margem e estratégia comercial, sem um acompanhamento longo."
             },
             {
-              "celula": "Consultoria inicial + plano à medida"
+              "item": "Formulário antes da sessão"
+            },
+            {
+              "item": "2 horas de consultoria online"
+            },
+            {
+              "item": "Plano de correção, por prioridades"
+            },
+            {
+              "item": "Seguimento de 1 hora ao fim de um mês"
+            },
+            {
+              "subtitulo": "Método FIBRA"
+            },
+            {
+              "texto": "6 meses · 12 sessões 1:1 · por candidatura"
+            },
+            {
+              "texto": "O acompanhamento para estruturar a marca inteira: mentalidade, produto e digital a funcionar como um só sistema."
+            },
+            {
+              "item": "Diagnóstico de partida e de chegada"
+            },
+            {
+              "item": "Coleção, preço e margem"
+            },
+            {
+              "item": "Posicionamento e comunicação"
+            },
+            {
+              "item": "Acompanhamento por mensagem"
+            },
+            {
+              "subtitulo": "Consultoria para empresas"
+            },
+            {
+              "texto": "Consultoria inicial · plano sob proposta"
+            },
+            {
+              "texto": "Para fábricas, confeções, empresas têxteis e retalho. Primeiro conheço a empresa por dentro, depois proponho o plano."
+            },
+            {
+              "item": "Produto, custo e preço"
+            },
+            {
+              "item": "Mercado e posicionamento"
+            },
+            {
+              "item": "Processos, decisão e IA"
+            },
+            {
+              "item": "Acompanho a execução"
+            },
+            {
+              "subtitulo": "Palestras e formação"
+            },
+            {
+              "texto": "Palestra, workshop, aula ou equipa"
+            },
+            {
+              "texto": "Para eventos, escolas, associações e equipas de empresas têxteis. Casos reais do chão de fábrica, sem teoria."
+            },
+            {
+              "item": "5 temas, adaptados ao público"
+            },
+            {
+              "item": "Presencial ou online"
+            },
+            {
+              "item": "Workshops práticos com números reais"
+            },
+            {
+              "item": "Formação à medida para equipas"
             }
           ]
         },
         {
-          "tipo": "dark final",
+          "tipo": "sv-proc",
           "id": null,
           "conteudo": [
             {
-              "titulo": "Não sabes qual é o teu? Começa pelo diagnóstico."
+              "titulo": "Como vamos trabalhar."
             },
             {
-              "texto": "Em 30 minutos digo-te onde está o problema e qual o caminho certo para a tua marca."
+              "subtitulo": "Diagnóstico"
             },
             {
-              "texto": "Tens uma empresa têxtil? Começa por uma consultoria à empresa →"
+              "texto": "Gratuito, 30 minutos. Vemos se faz sentido."
+            },
+            {
+              "subtitulo": "Leitura"
+            },
+            {
+              "texto": "Mostro-te onde está o gargalo: produto, margem, posicionamento ou decisão."
+            },
+            {
+              "subtitulo": "Proposta clara"
+            },
+            {
+              "texto": "Âmbito, prazos e investimento. Sem rodeios."
+            },
+            {
+              "subtitulo": "Execução"
+            },
+            {
+              "texto": "Seguimos o plano. Vês decisões e números, não slides."
+            }
+          ]
+        },
+        {
+          "tipo": "sv-final",
+          "id": null,
+          "conteudo": [
+            {
+              "titulo": "Não sabes qual escolher? Vamos descobrir."
+            },
+            {
+              "texto": "Faz a candidatura ao diagnóstico. Saímos com clareza, mesmo que seja para perceberes que ainda não precisas de mim."
             }
           ]
         }
       ],
       "ligacoes": [
-        "/consultoria-tafeta-360/",
-        "/diagnostico-alinhavar/",
-        "/empresas/",
+        "/autodiagnostico/",
+        "/consultoria-tafeta-360/#agendar",
+        "/diagnostico-alinhavar/candidatura/",
+        "/empresas/#pedido",
         "/lista-estrategica-de-fornecedores/",
         "/metodo-fibra/",
+        "/palestras/#pedido",
         "https://wa.me/351936582165?text=Ol%C3%A1%20T%C3%A2nia%2C%20vim%20pelo%20site."
       ],
       "dados_estruturados": {
@@ -6262,27 +6366,38 @@
               {
                 "@type": "ListItem",
                 "position": 1,
-                "url": "https://taniasilveira.pt/diagnostico-alinhavar/"
+                "name": "Lista Estratégica de Fornecedores",
+                "url": "https://taniasilveira.pt/lista-estrategica-de-fornecedores/"
               },
               {
                 "@type": "ListItem",
                 "position": 2,
-                "url": "https://taniasilveira.pt/metodo-fibra/"
+                "name": "Diagnóstico Alinhavar",
+                "url": "https://taniasilveira.pt/diagnostico-alinhavar/candidatura/"
               },
               {
                 "@type": "ListItem",
                 "position": 3,
+                "name": "Consultoria Tafetá 360",
                 "url": "https://taniasilveira.pt/consultoria-tafeta-360/"
               },
               {
                 "@type": "ListItem",
                 "position": 4,
-                "url": "https://taniasilveira.pt/lista-estrategica-de-fornecedores/"
+                "name": "Método FIBRA",
+                "url": "https://taniasilveira.pt/metodo-fibra/"
               },
               {
                 "@type": "ListItem",
                 "position": 5,
+                "name": "Consultoria para empresas",
                 "url": "https://taniasilveira.pt/empresas/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 6,
+                "name": "Palestras e formação",
+                "url": "https://taniasilveira.pt/palestras/"
               }
             ]
           }

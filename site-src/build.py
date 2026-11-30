@@ -838,26 +838,51 @@ service_page("/consultoria-tafeta-360/", "Consultoria Tafetá 360",
      ("A Tafetá 360 serve para marcas que estão a começar?", "Não é o ideal. É pensada para marcas com base criada que já vendem. Se estás a começar, o <a href=\"/diagnostico-alinhavar/\">Diagnóstico Alinhavar</a> ou a <a href=\"/lista-estrategica-de-fornecedores/\">Lista de Fornecedores</a> fazem mais sentido.")])
 
 # Serviços (visão geral)
+SERV = [
+    ("Dou-te a informação", "Lista Estratégica de Fornecedores", "Acesso digital · desde 49 €",
+     "Contactos do setor têxtil para revenda e para criar produto próprio, organizados por categoria. Para quem tem a ideia e precisa de saber com quem avançar.",
+     ["Revenda e Marca do Zero", "Tecidos, malhas, confeções, estampados, etiquetas", "6 meses de acesso", "Combo com 1 hora comigo"], "Ver a lista", "/lista-estrategica-de-fornecedores/", False),
+    ("Mostro-te o problema", "Diagnóstico Alinhavar", "30 minutos · sessão gratuita",
+     "Uma sessão para nomear o que trava a tua marca: produto, margem, posicionamento ou decisão. Sais a saber o que decidir primeiro.",
+     ["Candidatura antes da sessão", "Leitura do estado da marca", "O gargalo real, nomeado", "O próximo passo, por ordem"], "Candidatar-me", "/diagnostico-alinhavar/candidatura/", False),
+    ("Afino contigo", "Consultoria Tafetá 360", "2 horas + 1 hora de seguimento",
+     "Para marcas que já vendem e precisam de afinar produto, margem e estratégia comercial, sem um acompanhamento longo.",
+     ["Formulário antes da sessão", "2 horas de consultoria online", "Plano de correção, por prioridades", "Seguimento de 1 hora ao fim de um mês"], "Marcar a sessão", "/consultoria-tafeta-360/#agendar", False),
+    ("Estruturo contigo", "Método FIBRA", "6 meses · 12 sessões 1:1 · por candidatura",
+     "O acompanhamento para estruturar a marca inteira: mentalidade, produto e digital a funcionar como um só sistema.",
+     ["Diagnóstico de partida e de chegada", "Coleção, preço e margem", "Posicionamento e comunicação", "Acompanhamento por mensagem"], "Candidatar-me ao FIBRA", "/metodo-fibra/", True),
+    ("Para a tua empresa", "Consultoria para empresas", "Consultoria inicial · plano sob proposta",
+     "Para fábricas, confeções, empresas têxteis e retalho. Primeiro conheço a empresa por dentro, depois proponho o plano.",
+     ["Produto, custo e preço", "Mercado e posicionamento", "Processos, decisão e IA", "Acompanho a execução"], "Pedir consultoria", "/empresas/#pedido", True),
+    ("Para o teu público", "Palestras e formação", "Palestra, workshop, aula ou equipa",
+     "Para eventos, escolas, associações e equipas de empresas têxteis. Casos reais do chão de fábrica, sem teoria.",
+     ["5 temas, adaptados ao público", "Presencial ou online", "Workshops práticos com números reais", "Formação à medida para equipas"], "Convidar a Tânia", "/palestras/#pedido", False),
+]
 c_h, c_s = crumbs([("Serviços", "/servicos/")])
-p = head("/servicos/", "Serviços · Estratégia para marcas de moda · Tânia Silveira",
-         "Diagnóstico Alinhavar, Método FIBRA, Consultoria Tafetá 360 e Lista Estratégica de Fornecedores. Escolhe o ponto de entrada certo para a fase da tua marca de moda.",
-         [c_s, {"@type": "ItemList", "itemListElement": [
-             {"@type": "ListItem", "position": i + 1, "url": SITE + u} for i, u in enumerate(
-                 ["/diagnostico-alinhavar/", "/metodo-fibra/", "/consultoria-tafeta-360/", "/lista-estrategica-de-fornecedores/", "/empresas/"])]}])
-p += f"""<section class="page-head"><div class="wrap">{c_h}
-<span class="eyebrow">Serviços</span><h1>Um ponto de entrada <em>para cada fase.</em></h1>
-<p class="lead">Não são serviços soltos. É um caminho: da clareza à estrutura.</p></div></section>
-<section style="padding-top:0"><div class="wrap">
-<table class="prose" style="max-width:none;width:100%;border-collapse:collapse;background:#fff;font-size:15px">
-<tr style="background:var(--paper2)"><th style="padding:14px;border:1px solid var(--line);text-align:left">Serviço</th><th style="padding:14px;border:1px solid var(--line);text-align:left">Para quem</th><th style="padding:14px;border:1px solid var(--line);text-align:left">Formato</th></tr>
-<tr><td style="padding:14px;border:1px solid var(--line)"><a class="link" href="/lista-estrategica-de-fornecedores/">Lista de Fornecedores</a></td><td style="padding:14px;border:1px solid var(--line)">Quem está a começar e procura parceiros</td><td style="padding:14px;border:1px solid var(--line)">Acesso digital, 6 meses</td></tr>
-<tr><td style="padding:14px;border:1px solid var(--line)"><a class="link" href="/diagnostico-alinhavar/">Diagnóstico Alinhavar</a></td><td style="padding:14px;border:1px solid var(--line)">Marcas a operar que não sabem o que as trava</td><td style="padding:14px;border:1px solid var(--line)">30 minutos, por candidatura</td></tr>
-<tr><td style="padding:14px;border:1px solid var(--line)"><a class="link" href="/consultoria-tafeta-360/">Consultoria Tafetá 360</a></td><td style="padding:14px;border:1px solid var(--line)">Marcas que já vendem e precisam de afinar</td><td style="padding:14px;border:1px solid var(--line)">2 horas + 1 hora ao fim de um mês</td></tr>
-<tr><td style="padding:14px;border:1px solid var(--line)"><a class="link" href="/metodo-fibra/">Método FIBRA</a></td><td style="padding:14px;border:1px solid var(--line)">Marcas que precisam de estrutura para crescer</td><td style="padding:14px;border:1px solid var(--line)">6 meses, 1:1, por candidatura</td></tr>
-<tr><td style="padding:14px;border:1px solid var(--line)"><a class="link" href="/empresas/">Consultoria para empresas</a></td><td style="padding:14px;border:1px solid var(--line)">Fábricas, confeções e marcas com equipa</td><td style="padding:14px;border:1px solid var(--line)">Consultoria inicial + plano à medida</td></tr>
-</table>
+p = head("/servicos/", "Serviços · Estratégia para marcas de moda e empresas têxteis · Tânia Silveira",
+         "Os serviços de Tânia Silveira: Lista de Fornecedores, Diagnóstico Alinhavar, Consultoria Tafetá 360, Método FIBRA, consultoria para empresas têxteis e palestras.",
+         [c_s, {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": k + 1, "name": x[1], "url": SITE + x[6].split("#")[0]} for k, x in enumerate(SERV)]}])
+cards = "".join(f"""<article class="sv{' hl' if hl else ''}"><div class="sv-top"><span class="sv-tag">{e(tag)}</span><span class="sv-n">{k+1:02d}</span></div>
+<h3>{e(nome)}</h3><p class="sv-fmt">{e(fmt)}</p><p class="sv-d">{e(desc)}</p>
+<ul>{"".join(f"<li>{e(x)}</li>" for x in itens)}</ul>
+<a class="sv-cta" href="{href}">{e(cta)}<span aria-hidden="true">↗</span></a></article>""" for k, (tag, nome, fmt, desc, itens, cta, href, hl) in enumerate(SERV))
+p += f"""<section class="sv-hero"><div class="wrap">{c_h.replace('class="crumbs"','class="crumbs light"')}
+<h1><span>Seis serviços.</span> <em>Uma direção:</em> <span>estrutura.</span></h1>
+<p class="lead">Não vendo a mesma solução a toda a gente. Vendo a que faz sentido para a fase da tua marca ou da tua empresa: dar-te a informação, mostrar-te o problema, fazer contigo ou levar ao teu público.</p>
 </div></section>
-{final_cta("Não sabes qual é o teu? <em>Começa pelo diagnóstico.</em>", "Em 30 minutos digo-te onde está o problema e qual o caminho certo para a tua marca.")}""" + FOOT
+<section class="sv-sec"><div class="wrap"><div class="svs">{cards}</div></div></section>
+<section class="sv-proc"><div class="wrap">
+<span class="eyebrow">// Processo</span><h2>Como vamos <em>trabalhar.</em></h2>
+<div class="proc"><div><b>01</b><h3>Diagnóstico</h3><p>Gratuito, 30 minutos. Vemos se faz sentido.</p></div>
+<div><b>02</b><h3>Leitura</h3><p>Mostro-te onde está o gargalo: produto, margem, posicionamento ou decisão.</p></div>
+<div><b>03</b><h3>Proposta clara</h3><p>Âmbito, prazos e investimento. Sem rodeios.</p></div>
+<div><b>04</b><h3>Execução</h3><p>Seguimos o plano. Vês decisões e números, não slides.</p></div></div>
+</div></section>
+<section class="sv-final"><div class="wrap">
+<h2>Não sabes qual escolher? <em>Vamos descobrir.</em></h2>
+<p class="lead">Faz a candidatura ao diagnóstico. Saímos com clareza, mesmo que seja para perceberes que ainda não precisas de mim.</p>
+<div class="btns"><a class="btn" href="/diagnostico-alinhavar/candidatura/">Candidatar-me ao diagnóstico</a><a class="btn ghost" href="/autodiagnostico/">Fazer o autodiagnóstico</a></div>
+</div></section>""" + FOOT
 write("/servicos/", p, "0.9")
 
 # Lista de fornecedores (mesmo URL do site atual)
