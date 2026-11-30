@@ -322,7 +322,7 @@ home += f"""
 <section class="hero2"><div class="wrap h2grid">
 <div class="h2text">
 <span class="ref">Ref. TS-2027 &nbsp;·&nbsp; Estratégia para marcas de moda &amp; negócios têxteis</span>
-<h1>Não és ignorada por falta de qualidade. <em>És ignorada por falta de posicionamento.</em></h1>
+<h1>A tua marca não é ignorada por falta de qualidade. <em>É ignorada por falta de posicionamento.</em></h1>
 <p class="lead">Sou a Tânia Silveira. {ANOS} anos no têxtil, do chão de fábrica ao produto. Ponho estrutura, margem e direção em marcas de moda e em empresas têxteis que trabalham muito e crescem pouco.</p>
 <div class="btns"><a class="btn light" href="/marcas-de-moda/">Tenho uma marca de moda</a><a class="btn outline-light" href="/empresas/">Tenho uma empresa têxtil</a></div>
 </div>
@@ -350,7 +350,7 @@ home += f"""
 <a class="fk rise" href="/marcas-de-moda/">
 <div class="fk-img">{pic("moodboard-colecao-moda", "Moodboards e esboços de coleção", sizes="(max-width:860px) 92vw, 46vw")}</div>
 <div class="fk-body"><span class="tag">Caminho 01</span><h3>Tenho uma <em>marca de moda</em></h3>
-<p class="who">És a dona da marca e decides tudo, sozinha ou com uma equipa pequena.</p>
+<p class="who">Lideras a marca e decides tudo, com ou sem equipa.</p>
 <ul><li>Começar uma marca com base</li><li>Coleção, preço e margem</li><li>Posicionamento e decisão</li></ul>
 <p class="svcs">Diagnóstico Alinhavar · Tafetá 360 · Método FIBRA · Lista de Fornecedores</p>
 <span class="btn">Ver o caminho para marcas</span></div></a>
@@ -749,7 +749,7 @@ service_page("/metodo-fibra/", "Método FIBRA",
 <section class="offer-wrap"><div class="wrap">
 <div class="head"><span class="eyebrow">O que está incluído</span><h2>Tudo o que o FIBRA <em>põe na tua mesa.</em></h2></div>
 <div class="offer">
-<ol class="offer-list"><li><span class="rn">I</span><div><b>Diagnóstico de partida e de chegada</b><p>A tua marca no primeiro dia e no último, lado a lado. Vês o que mudou, preto no branco.</p></div><em>Incluído</em></li><li><span class="rn">II</span><div><b>12 sessões estratégicas 1:1</b><p>De 15 em 15 dias, durante 6 meses. Cada sessão prepara-se antes: o trabalho começa antes de entrares.</p></div><em>Incluído</em></li><li><span class="rn">III</span><div><b>O teu espaço de trabalho FIBRA</b><p>Um Notion só teu, com conteúdos, exercícios, registos e todas as decisões tomadas ao longo do método.</p></div><em>Incluído</em></li><li><span class="rn">IV</span><div><b>Coleção e lógica de produto</b><p>Que peças ficam, que peças saem, que peças faltam. Cada uma com um papel e uma margem.</p></div><em>Incluído</em></li><li><span class="rn">V</span><div><b>Preço e margem</b><p>Custos reais, preço com critério e uma margem que paga a estrutura da marca.</p></div><em>Incluído</em></li><li><span class="rn">VI</span><div><b>Posicionamento e comunicação</b><p>Para quem é a marca, porque compram a ti, e como o dizes sem te perderes.</p></div><em>Incluído</em></li><li><span class="rn">VII</span><div><b>Mentalidade de decisão</b><p>Sais do operacional e passas a gerir como CEO. A última sessão é sobre isso: o que mudou em ti.</p></div><em>Incluído</em></li><li><span class="rn">VIII</span><div><b>Acompanhamento por mensagem</b><p>Entre sessões, falas comigo por escrito, nos canais definidos. Não ficas sozinha com as dúvidas.</p></div><em>Incluído</em></li></ol>
+<ol class="offer-list"><li><span class="rn">I</span><div><b>Diagnóstico de partida e de chegada</b><p>A tua marca no primeiro dia e no último, lado a lado. Vês o que mudou, preto no branco.</p></div><em>Incluído</em></li><li><span class="rn">II</span><div><b>12 sessões estratégicas 1:1</b><p>De 15 em 15 dias, durante 6 meses. Cada sessão prepara-se antes: o trabalho começa antes de entrares.</p></div><em>Incluído</em></li><li><span class="rn">III</span><div><b>O teu espaço de trabalho FIBRA</b><p>Um Notion só teu, com conteúdos, exercícios, registos e todas as decisões tomadas ao longo do método.</p></div><em>Incluído</em></li><li><span class="rn">IV</span><div><b>Coleção e lógica de produto</b><p>Que peças ficam, que peças saem, que peças faltam. Cada uma com um papel e uma margem.</p></div><em>Incluído</em></li><li><span class="rn">V</span><div><b>Preço e margem</b><p>Custos reais, preço com critério e uma margem que paga a estrutura da marca.</p></div><em>Incluído</em></li><li><span class="rn">VI</span><div><b>Posicionamento e comunicação</b><p>Para quem é a marca, porque compram a ti, e como o dizes sem te perderes.</p></div><em>Incluído</em></li><li><span class="rn">VII</span><div><b>Mentalidade de decisão</b><p>Sais do operacional e passas a gerir como CEO. A última sessão é sobre isso: o que mudou em ti.</p></div><em>Incluído</em></li><li><span class="rn">VIII</span><div><b>Acompanhamento por mensagem</b><p>Entre sessões, falas comigo por escrito, nos canais definidos. Não ficas com dúvidas por resolver.</p></div><em>Incluído</em></li></ol>
 <div class="offer-side">
 <h3>Seis meses para a tua marca <em>deixar de depender de improviso.</em></h3>
 <div class="offer-facts"><div><b>6</b><span>meses</span></div><div><b>12</b><span>sessões 1:1</span></div><div><b>3</b><span>pilares</span></div></div>
@@ -774,7 +774,7 @@ service_page("/metodo-fibra/", "Método FIBRA",
 <section class="dark profs"><div class="wrap">
 <div class="head" style="text-align:center;margin:0 auto clamp(36px,5vw,60px)"><span class="eyebrow">Para quem é</span><h2>Para quem quer parar de <em>crescer por esforço.</em></h2>
 <p class="lead" style="margin:0 auto">Três perfis, o mesmo problema: a marca depende demasiado de ti e do improviso.</p></div>
-<div class="prof-grid"><article class="prof"><span class="pn">01</span><span class="pt">Donas de marca que já vendem</span><p class="pq">“Vendo todos os meses, mas no fim não sobra nada.”</p>
+<div class="prof-grid"><article class="prof"><span class="pn">01</span><span class="pt">Marcas que já vendem</span><p class="pq">“Vendo todos os meses, mas no fim não sobra nada.”</p>
 <details><summary>Porque é para ti</summary><div><span class="pl">O que trava</span><p>Trabalhas o dia inteiro, dependes de descontos e a margem desaparece entre a confeção, os portes e as promoções.</p><span class="pl">Porque o Método FIBRA</span><p class="strong">Fazemos a conta peça a peça, reorganizamos a coleção e definimos um preço que paga a estrutura. A margem passa a ser decidida, não o que sobra.</p></div></details></article><article class="prof mid"><span class="pn">02</span><span class="pt">Marcas que cresceram</span><p class="pq">“A marca cresceu e ficou presa a mim.”</p>
 <details><summary>Porque é para ti</summary><div><span class="pl">O que trava</span><p>Já vendes bem, mas tudo passa por ti: coleção, fornecedores, Instagram, clientes. Quanto mais fazes, mais parece que andas para trás.</p><span class="pl">Porque o Método FIBRA</span><p class="strong">Crias critérios para decidir sem estar em tudo. A marca ganha estrutura para escalar e deixa de girar à tua volta.</p></div></details></article><article class="prof"><span class="pn">03</span><span class="pt">Marcas a criar produto próprio</span><p class="pq">“Quero criar produto meu, mas não quero errar a primeira coleção.”</p>
 <details><summary>Porque é para ti</summary><div><span class="pl">O que trava</span><p>Tens a ideia e alguma experiência, talvez em revenda. Falta saber que peças fazer, com que fornecedores, em que quantidades e a que preço.</p><span class="pl">Porque o Método FIBRA</span><p class="strong">Acompanho o pensamento, a estrutura e as decisões até à primeira coleção, com olho de quem conhece o chão de fábrica.</p></div></details></article></div>
@@ -1095,7 +1095,7 @@ p = head("/ferramentas/", "Ferramentas para marcas de moda · Tânia Silveira",
          [c_s, {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": SITE + u} for i, u in enumerate(["/calculadora-de-margem/", "/autodiagnostico/", "/lista-estrategica-de-fornecedores/"])]}])
 p += f"""<section class="page-head"><div class="wrap">{c_h}
 <span class="eyebrow">Ferramentas</span><h1>Decide com <em>números,</em> não com palpites.</h1>
-<p class="lead">Três ferramentas grátis e uma lista paga. Para usares sozinha, quando quiseres.</p></div></section>
+<p class="lead">Três ferramentas grátis e uma lista paga. Para usares por tua conta, quando quiseres.</p></div></section>
 <section style="padding-top:0"><div class="wrap"><div class="cards two">
 <a class="card" href="/calculadora-de-margem/"><span class="tag">Grátis · 2 minutos</span><h3>Calculadora de margem real</h3><p>Produção, aviamentos, portes, taxas, devoluções, descontos e IVA. Vês quanto ganhas de facto por peça e o preço certo para 60% de margem.</p><span class="go">Fazer a conta →</span></a>
 <a class="card" href="/autodiagnostico/"><span class="tag">Grátis · 9 perguntas</span><h3>Autodiagnóstico da marca</h3><p>Produto, margem, posicionamento ou decisão: descobre o que está a travar a tua marca e os primeiros 3 passos.</p><span class="go">Começar →</span></a>
@@ -1116,11 +1116,11 @@ mf_h, mf_s = faq_block([
     ("Tenho uma empresa têxtil, não uma marca. É aqui?", "Não. O teu caminho é o das <a href=\"/empresas/\">empresas</a>: começa por uma consultoria e segue com um plano à medida."),
 ])
 p = head("/marcas-de-moda/", "Estratégia para marcas de moda · Tânia Silveira",
-         f"O caminho para donas de marcas de moda: começar com base, encontrar o que trava a marca, afinar preço e margem, ou estruturar tudo em 6 meses com o Método FIBRA. {ANOS} anos de chão de fábrica.",
+         f"O caminho para quem lidera uma marca de moda: começar com base, encontrar o que trava a marca, afinar preço e margem, ou estruturar tudo em 6 meses com o Método FIBRA. {ANOS} anos de chão de fábrica.",
          [c_s, mf_s, {"@type": "OfferCatalog", "name": "Serviços para marcas de moda", "itemListElement": [{"@id": SITE + u + "#servico"} for u in ["/diagnostico-alinhavar/", "/consultoria-tafeta-360/", "/metodo-fibra/"]]}, PERSON])
 p += f"""<section class="page-head"><div class="wrap split">
 <div>{c_h}<span class="eyebrow">Caminho 01 · Para marcas de moda</span><h1>A tua marca, <em>com estrutura.</em></h1>
-<p class="lead">És a dona da marca e decides tudo, sozinha ou com uma equipa pequena. Trabalho coleção, preço, margem, posicionamento e decisão, para cresceres com previsibilidade.</p>
+<p class="lead">Lideras a marca e decides tudo, com ou sem equipa. Trabalho coleção, preço, margem, posicionamento e decisão, para cresceres com previsibilidade.</p>
 <div class="btns" style="margin-top:28px"><a class="btn" href="/autodiagnostico/">Fazer o autodiagnóstico</a><a class="btn ghost" href="/diagnostico-alinhavar/">Pedir o Diagnóstico Alinhavar</a></div>
 <p class="switch-note" style="margin-top:22px">Tens uma empresa têxtil? <a class="link" href="/empresas/">O teu caminho é este →</a></p></div>
 <figure class="portrait" style="max-width:420px">{pic("moodboard-colecao-moda", "Moodboards e esboços de coleção de uma marca de moda", lazy=False, sizes="(max-width:860px) 90vw, 36vw")}</figure>
@@ -1176,7 +1176,7 @@ p += f"""<section class="hero2 cd-hero"><div class="wrap h2grid">
 <div class="h2text">{c_h.replace('class="crumbs"','class="crumbs light"')}
 <span class="ref">Candidatura · Sessão gratuita · 30 minutos</span>
 <h1>Diagnóstico Alinhavar. <em>Antes de mudar tudo, percebe o que está errado.</em></h1>
-<p class="lead">Para donas de marcas de moda e negócios têxteis que já estão a operar e não sabem o que trava o crescimento. Leio cada candidatura antes de dizer que sim.</p>
+<p class="lead">Para quem lidera marcas de moda e empresas têxteis que já estão a operar e não sabem o que trava o crescimento. Leio cada candidatura antes de dizer que sim.</p>
 <ul class="cd-what"><li><b>1</b>Respondes a esta candidatura. Leva 3 minutos.</li><li><b>2</b>Leio e, se fizer sentido, envio-te o link para marcares.</li><li><b>3</b>Em 30 minutos, nomeamos o gargalo real da tua marca.</li></ul>
 </div>
 <form class="cd" id="cand" name="candidatura-diagnostico" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-api="{AGENDA_API}">
@@ -1214,9 +1214,9 @@ write("/diagnostico-alinhavar/candidatura/", p, "0.7")
 # =====================================================================
 TEMAS = [
     ("Do chão de fábrica à marca", "Porque é que tantas marcas portuguesas ficam pelo caminho, e o que as que crescem decidem de forma diferente. Com casos reais, sem nomes.", "Marcas · Escolas · Eventos de moda"),
-    ("Margem antes de Instagram", "A conta que as marcas de moda não fazem: custo real, preço, descontos e devoluções. O público sai com a calculadora feita.", "Empreendedoras · Incubadoras"),
+    ("Margem antes de Instagram", "A conta que as marcas de moda não fazem: custo real, preço, descontos e devoluções. O público sai com a calculadora feita.", "Empreendedores · Incubadoras"),
     ("Produzir em Portugal", "Como escolher e trabalhar com fornecedores têxteis: quantidades mínimas, amostras, ficha técnica, prazos. Os erros que custam coleções inteiras.", "Marcas · Escolas · Associações"),
-    ("Estrutura antes do crescimento", "Decidir como CEO numa marca pequena: critérios, prioridades e o que deixar de fazer para a marca deixar de depender de ti.", "Empreendedoras · Redes de mulheres"),
+    ("Estrutura antes do crescimento", "Decidir como CEO numa marca pequena: critérios, prioridades e o que deixar de fazer para a marca deixar de depender de ti.", "Empreendedores · Redes de negócio"),
     ("A IA acelera. O critério vem da fábrica.", "O que a inteligência artificial já faz bem no têxtil e na moda, e onde a decisão continua a ser humana. Para quem quer usar IA sem perder o chão.", "Empresas têxteis · Eventos de negócio"),
 ]
 FORMATOS = [("Palestra", "45 a 60 minutos", "Para eventos, conferências e feiras. Uma ideia forte, histórias reais e perguntas no fim."),
@@ -1255,7 +1255,7 @@ p += f"""<section class="hero2 pal-hero"><div class="wrap h2grid">
 <div class="fmts">{formatos}</div></div></section>
 <section class="alt"><div class="wrap split">
 <div><span class="eyebrow">Para quem</span><h2>Quem me <em>convida.</em></h2></div>
-<ul class="pal-who"><li>Eventos e feiras de moda</li><li>Escolas de moda, cursos e universidades</li><li>Associações empresariais e do têxtil</li><li>Incubadoras e programas de empreendedorismo</li><li>Redes de mulheres empreendedoras</li><li>Empresas têxteis, para as suas equipas</li></ul>
+<ul class="pal-who"><li>Eventos e feiras de moda</li><li>Escolas de moda, cursos e universidades</li><li>Associações empresariais e do têxtil</li><li>Incubadoras e programas de empreendedorismo</li><li>Redes de empreendedores e de empresárias</li><li>Empresas têxteis, para as suas equipas</li></ul>
 </div></section>
 <section id="pedido"><div class="wrap split top">
 <div><span class="eyebrow">Convidar</span><h2>Bora levar isto <em>ao teu público?</em></h2>
@@ -1271,7 +1271,7 @@ p += f"""<section class="hero2 pal-hero"><div class="wrap h2grid">
 <div><label for="pl-tema">Tema</label><select id="pl-tema" name="tema">{"".join(f"<option>{e(t)}</option>" for t, _, _ in TEMAS)}<option>Outro, à medida</option></select></div>
 <div><label for="pl-data">Data prevista</label><input id="pl-data" name="data" placeholder="ex.: março de 2027"></div>
 <div><label for="pl-local">Local</label><input id="pl-local" name="local" placeholder="Cidade, ou online"></div>
-<div><label for="pl-pub">Público e número de pessoas</label><input id="pl-pub" name="publico" placeholder="ex.: 80 donas de marcas"></div>
+<div><label for="pl-pub">Público e número de pessoas</label><input id="pl-pub" name="publico" placeholder="ex.: 80 fundadores de marcas"></div>
 <div><label for="pl-msg">Mais detalhes</label><textarea id="pl-msg" name="mensagem"></textarea></div>
 <p style="font-size:13px;color:var(--muted);margin:0">Ao enviar, aceitas a <a href="/politica-de-privacidade/">política de privacidade</a>.</p>
 <div><button class="btn" type="submit">Enviar pedido</button></div>
@@ -1288,9 +1288,9 @@ p = head("/metodo-fibra/candidatura/", "Candidatura ao Método FIBRA · Tânia S
 p += f"""<section class="hero2 cd-hero"><div class="wrap h2grid">
 <div class="h2text">{c_h.replace('class="crumbs"','class="crumbs light"')}
 <span class="ref">Processo de seleção · Método FIBRA · 6 meses</span>
-<h1>Olá, <em>Mulher de Fibra.</em></h1>
-<p class="lead">Esta candidatura não é para recolher dados. É para eu perceber o teu momento atual e se faz sentido avançarmos juntas. Leio cada uma com muito cuidado.</p>
-<ul class="cd-what"><li><b>1</b>Respondes a esta candidatura. Leva 5 minutos.</li><li><b>2</b>Analiso tudo e envio-te uma mensagem, quer sejas ou não selecionada.</li><li><b>3</b>Se avançarmos, falamos sobre o início e o pagamento.</li></ul>
+<h1>Bem-vindo à <em>FIBRA.</em></h1>
+<p class="lead">Esta candidatura não é para recolher dados. É para eu perceber o teu momento atual e se faz sentido trabalharmos lado a lado. Leio cada uma com muito cuidado.</p>
+<ul class="cd-what"><li><b>1</b>Respondes a esta candidatura. Leva 5 minutos.</li><li><b>2</b>Analiso tudo e envio-te uma mensagem, com resposta sim ou não.</li><li><b>3</b>Se avançarmos, falamos sobre o início e o pagamento.</li></ul>
 <p class="cd-note">O preenchimento não garante a entrada no Método.</p>
 </div>
 <form class="cd" id="cand" name="candidatura-fibra" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-api="{AGENDA_API}">
@@ -1312,16 +1312,16 @@ p += f"""<section class="hero2 cd-hero"><div class="wrap h2grid">
 <label>Qual é o teu maior objetivo hoje, e porque queres fazer parte da FIBRA?<textarea name="objetivo" rows="3" required></textarea></label>
 <label>Qual é a maior dificuldade que tens no teu negócio?<textarea name="dificuldade" rows="3" required></textarea></label>
 <label>O que gostavas de alcançar nos próximos 6 meses?<textarea name="seis_meses" rows="2"></textarea></label>
-<label>Daqui a 6 meses estamos juntas no fim do Método. O que tem de ter acontecido para te sentires feliz com o resultado?<textarea name="sucesso" rows="3"></textarea></label>
+<label>Daqui a 6 meses chegamos ao fim do Método. O que tem de ter acontecido para te sentires feliz com o resultado?<textarea name="sucesso" rows="3"></textarea></label>
 <div class="cd-nav"><button class="btn ghost" type="button" data-prev>Voltar</button><button class="btn" type="button" data-next>Continuar</button></div></fieldset>
 <fieldset class="cd-step" hidden><legend>Início e investimento</legend>
-<p class="cd-q">Se fores selecionada, quando pretendes começar?</p>{radios("inicio", ["Imediatamente", "Na próxima semana", "No próximo mês"])}
+<p class="cd-q">Se a candidatura avançar, quando pretendes começar?</p>{radios("inicio", ["Imediatamente", "Na próxima semana", "No próximo mês"])}
 <p class="cd-q">Como preferes fazer o pagamento?<small class="cd-hint">Por MB Way ou transferência bancária</small></p>{radios("pagamento", FIBRA_PAGAMENTO)}
 <label class="chk"><input type="checkbox" name="consentimento" value="sim" required><span>Aceito que os meus dados sejam usados para avaliar esta candidatura, conforme a <a href="/politica-de-privacidade/">política de privacidade</a>.</span></label>
 <div class="cd-nav"><button class="btn ghost" type="button" data-prev>Voltar</button><button class="btn" type="submit">Enviar candidatura</button></div>
 <p class="cd-msg" role="status"></p></fieldset>
 <div class="cd-step cd-done" hidden><span class="bk-ok" aria-hidden="true">✓</span><b>Obrigada.</b>
-<p>Obrigada por partilhares comigo o teu momento atual e os teus desafios. Vou analisar tudo com atenção e vais receber uma mensagem minha, quer sejas ou não selecionada.</p>
+<p>Obrigada por partilhares comigo o teu momento atual e os teus desafios. Vou analisar tudo com atenção e vais receber uma mensagem minha, seja qual for a resposta.</p>
 <p class="sig" style="margin:6px 0 0">Tânia Silveira</p></div>
 </form>
 </div></section>""" + FOOT
@@ -1466,7 +1466,7 @@ llms = f"""# Tânia Silveira — Estratégia para marcas de moda e empresas têx
 Língua: português de Portugal. Atende marcas de todo o país, online e presencial.
 
 ## Serviços
-- [Marcas de moda]({SITE}/marcas-de-moda/): o caminho para donas de marcas de moda, da ideia à escala: Lista de Fornecedores, Diagnóstico Alinhavar, Consultoria Tafetá 360 e Método FIBRA.
+- [Marcas de moda]({SITE}/marcas-de-moda/): o caminho para quem lidera marcas de moda, da ideia à escala: Lista de Fornecedores, Diagnóstico Alinhavar, Consultoria Tafetá 360 e Método FIBRA.
 - [Diagnóstico Alinhavar]({SITE}/diagnostico-alinhavar/): sessão estratégica de 30 minutos, por candidatura, para identificar o gargalo de uma marca de moda (produto, margem, posicionamento ou decisão).
 - [Método FIBRA]({SITE}/metodo-fibra/): acompanhamento estratégico 1:1 de 6 meses para marcas de moda. Pilares: Mentalidade, Produto, Digital. Inclui coleção, lógica de produto, margem, posicionamento e mentalidade de decisão.
 - [Consultoria Tafetá 360]({SITE}/consultoria-tafeta-360/): sessão estratégica de 2 horas + seguimento de 1 hora ao fim de um mês, para marcas que já vendem e precisam de afinar produto, margem e estratégia comercial.

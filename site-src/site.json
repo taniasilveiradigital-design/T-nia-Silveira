@@ -271,7 +271,7 @@
           "id": null,
           "conteudo": [
             {
-              "titulo": "Não és ignorada por falta de qualidade. És ignorada por falta de posicionamento."
+              "titulo": "A tua marca não é ignorada por falta de qualidade. É ignorada por falta de posicionamento."
             },
             {
               "texto": "Sou a Tânia Silveira. 10 anos no têxtil, do chão de fábrica ao produto. Ponho estrutura, margem e direção em marcas de moda e em empresas têxteis que trabalham muito e crescem pouco."
@@ -312,7 +312,7 @@
               "subtitulo": "Tenho uma marca de moda"
             },
             {
-              "texto": "És a dona da marca e decides tudo, sozinha ou com uma equipa pequena."
+              "texto": "Lideras a marca e decides tudo, com ou sem equipa."
             },
             {
               "item": "Começar uma marca com base"
@@ -954,7 +954,7 @@
       "caminho": "/marcas-de-moda/",
       "url": "https://taniasilveira.pt/marcas-de-moda/",
       "titulo_seo": "Estratégia para marcas de moda · Tânia Silveira",
-      "descricao_seo": "O caminho para donas de marcas de moda: começar com base, encontrar o que trava a marca, afinar preço e margem, ou estruturar tudo em 6 meses com o Método FIBRA. 10 anos de chão de fábrica.",
+      "descricao_seo": "O caminho para quem lidera uma marca de moda: começar com base, encontrar o que trava a marca, afinar preço e margem, ou estruturar tudo em 6 meses com o Método FIBRA. 10 anos de chão de fábrica.",
       "seccoes": [
         {
           "tipo": "page-head",
@@ -964,7 +964,7 @@
               "titulo": "A tua marca, com estrutura."
             },
             {
-              "texto": "És a dona da marca e decides tudo, sozinha ou com uma equipa pequena. Trabalho coleção, preço, margem, posicionamento e decisão, para cresceres com previsibilidade."
+              "texto": "Lideras a marca e decides tudo, com ou sem equipa. Trabalho coleção, preço, margem, posicionamento e decisão, para cresceres com previsibilidade."
             },
             {
               "texto": "Tens uma empresa têxtil? O teu caminho é este →"
@@ -1771,7 +1771,7 @@
               "item": "VIIIAcompanhamento por mensagem"
             },
             {
-              "texto": "Entre sessões, falas comigo por escrito, nos canais definidos. Não ficas sozinha com as dúvidas."
+              "texto": "Entre sessões, falas comigo por escrito, nos canais definidos. Não ficas com dúvidas por resolver."
             },
             {
               "subtitulo": "Seis meses para a tua marca deixar de depender de improviso."
@@ -2534,7 +2534,7 @@
               "titulo": "Diagnóstico Alinhavar. Antes de mudar tudo, percebe o que está errado."
             },
             {
-              "texto": "Para donas de marcas de moda e negócios têxteis que já estão a operar e não sabem o que trava o crescimento. Leio cada candidatura antes de dizer que sim."
+              "texto": "Para quem lidera marcas de moda e empresas têxteis que já estão a operar e não sabem o que trava o crescimento. Leio cada candidatura antes de dizer que sim."
             },
             {
               "item": "1Respondes a esta candidatura. Leva 3 minutos."
@@ -3088,7 +3088,7 @@
               "item": "Incubadoras e programas de empreendedorismo"
             },
             {
-              "item": "Redes de mulheres empreendedoras"
+              "item": "Redes de empreendedores e de empresárias"
             },
             {
               "item": "Empresas têxteis, para as suas equipas"
@@ -3290,7 +3290,7 @@
               "titulo": "Decide com números, não com palpites."
             },
             {
-              "texto": "Três ferramentas grátis e uma lista paga. Para usares sozinha, quando quiseres."
+              "texto": "Três ferramentas grátis e uma lista paga. Para usares por tua conta, quando quiseres."
             }
           ]
         },
@@ -5152,16 +5152,16 @@
           "id": null,
           "conteudo": [
             {
-              "titulo": "Olá, Mulher de Fibra."
+              "titulo": "Bem-vindo à FIBRA."
             },
             {
-              "texto": "Esta candidatura não é para recolher dados. É para eu perceber o teu momento atual e se faz sentido avançarmos juntas. Leio cada uma com muito cuidado."
+              "texto": "Esta candidatura não é para recolher dados. É para eu perceber o teu momento atual e se faz sentido trabalharmos lado a lado. Leio cada uma com muito cuidado."
             },
             {
               "item": "1Respondes a esta candidatura. Leva 5 minutos."
             },
             {
-              "item": "2Analiso tudo e envio-te uma mensagem, quer sejas ou não selecionada."
+              "item": "2Analiso tudo e envio-te uma mensagem, com resposta sim ou não."
             },
             {
               "item": "3Se avançarmos, falamos sobre o início e o pagamento."
@@ -5251,13 +5251,13 @@
               "campo": "O que gostavas de alcançar nos próximos 6 meses?"
             },
             {
-              "campo": "Daqui a 6 meses estamos juntas no fim do Método. O que tem de ter acontecido para te sentires feliz com o resultado?"
+              "campo": "Daqui a 6 meses chegamos ao fim do Método. O que tem de ter acontecido para te sentires feliz com o resultado?"
             },
             {
               "titulo_form": "Início e investimento"
             },
             {
-              "texto": "Se fores selecionada, quando pretendes começar?"
+              "texto": "Se a candidatura avançar, quando pretendes começar?"
             },
             {
               "campo": "Imediatamente"
@@ -5281,7 +5281,7 @@
               "campo": "Aceito que os meus dados sejam usados para avaliar esta candidatura, conforme a política de privacidade."
             },
             {
-              "texto": "Obrigada por partilhares comigo o teu momento atual e os teus desafios. Vou analisar tudo com atenção e vais receber uma mensagem minha, quer sejas ou não selecionada."
+              "texto": "Obrigada por partilhares comigo o teu momento atual e os teus desafios. Vou analisar tudo com atenção e vais receber uma mensagem minha, seja qual for a resposta."
             },
             {
               "texto": "Tânia Silveira"

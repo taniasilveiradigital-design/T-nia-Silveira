@@ -4,7 +4,7 @@ const { enviar, moldura, linha, esc } = require('./_email');
 
 const TIPOS = {
   diagnostico: { nome: 'Diagnóstico Alinhavar', resposta: 'Se a tua marca for para este diagnóstico, respondo-te nos próximos dias com o link para marcares a sessão.' },
-  fibra: { nome: 'Método FIBRA', resposta: 'Vou analisar tudo com atenção e vais receber uma mensagem minha, quer sejas ou não selecionada.' }
+  fibra: { nome: 'Método FIBRA', resposta: 'Vou analisar tudo com atenção e vais receber uma mensagem minha, seja qual for a resposta.' }
 };
 const INTERNOS = new Set(['form-name', 'bot-field', 'tipo', 'indicativo', 'tel', 'consentimento']);
 const ROTULOS = {
