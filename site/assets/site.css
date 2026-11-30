@@ -755,3 +755,31 @@ body.has-bar .wa{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 .tbl{overflow-x:auto;margin:0 0 1.4em;-webkit-overflow-scrolling:touch}.tbl table{min-width:680px;margin:0}
 .legal-links{display:flex;flex-wrap:wrap;gap:6px 22px}
 .legal-links a{font:600 11px/1.6 var(--sans);letter-spacing:.16em;text-transform:uppercase}
+
+/* ---------- Rodapé claro ---------- */
+.foot{background:#2b1c16;color:#efe4da;font-size:15.5px;padding:clamp(56px,7vw,84px) 0 30px}
+.f-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:28px;padding-bottom:40px;border-bottom:1px solid rgba(244,233,223,.16);margin-bottom:44px}
+.f-id .brand{font-size:32px;color:#fff}
+.f-id .brand small{color:#d9a17e}
+.f-id p{margin:16px 0 0;max-width:440px;color:#e3d2c4}
+.f-cta{display:flex;flex-wrap:wrap;gap:12px}
+.foot .grid{grid-template-columns:repeat(4,1fr);gap:32px}
+.foot h4{font:600 11.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#d9a17e;margin:0 0 18px}
+.foot li{margin-bottom:12px}
+.foot a{color:#f4e9df;text-decoration:none}
+.foot a:hover{color:#d9a17e;text-decoration:underline;text-underline-offset:4px}
+.f-contact li{color:#f4e9df}
+.foot .base{border-top:1px solid rgba(244,233,223,.16);margin-top:44px;padding-top:22px;font-size:13.5px;color:#d6c4b6;align-items:center}
+.legal-links{gap:8px 26px}
+.legal-links a{font:600 12px/1.6 var(--sans);letter-spacing:.12em;color:#efe4da}
+@media (max-width:860px){.foot .grid{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.foot .grid{grid-template-columns:1fr}.f-cta .btn{width:100%;justify-content:center}.foot .base{flex-direction:column;align-items:flex-start}}
+.f-simple{display:grid;justify-items:center;text-align:center;gap:22px}
+.f-simple .brand{font-size:34px;color:#fff}
+.f-simple .brand small{color:#d9a17e}
+.f-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 34px}
+.f-nav a{font:500 22px/1.2 var(--serif);color:#fff}
+.f-ct{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 12px;margin:0;color:#d6c4b6}
+.foot .base{justify-content:space-between}
+@media (max-width:520px){.foot .base{align-items:center;text-align:center}.legal-links{justify-content:center}}
+@media (max-width:520px){.foot{padding-bottom:96px}}
