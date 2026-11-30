@@ -10,7 +10,7 @@ HOJE = "2026-11-20"
 ANOS = "10"  # anos de experiência no têxtil
 LINKS = {
     "diagnostico": "/diagnostico-alinhavar/candidatura/",
-    "fibra": "https://metodofibra.base44.app/",
+    "fibra": "/metodo-fibra/candidatura/",
     "tafeta": "https://calendar.app.google/B5q9q8hBqUVsdThx7",
     "lista_revenda": "https://checkout.salespark.io/11FRP51MWJH0IFW/",
     "lista_zero": "https://checkout.salespark.io/1577ZC1MWEXNZ71/",
@@ -57,6 +57,9 @@ CAL = {"tafeta": ""}
 EMAIL_AGENDA = "contacto@taniasilveira.pt"
 # Vazio = os pedidos chegam por formulário e confirmas tu. "/.netlify/functions" = automático com o Google.
 AGENDA_API = ""
+
+# Pagamento do Método FIBRA, tal como aparece na candidatura. CONFIRMAR valores.
+FIBRA_PAGAMENTO = ["6 prestações mensais", "A pronto"]
 
 CLIENTES = ["Nicau Couture", "ROMEO", "Little Lefkot", "Traços D'Amor", "Henza Estúdio Costura", "Belloria", "Hosmos.co", "S.Carvalho", "AudioSync"]
 OG = SITE + "/assets/img/og.jpg"
@@ -752,11 +755,11 @@ service_page("/metodo-fibra/", "Método FIBRA",
 <div class="offer-facts"><div><b>6</b><span>meses</span></div><div><b>12</b><span>sessões 1:1</span></div><div><b>3</b><span>pilares</span></div></div>
 <p class="offer-status"><i></i>Entrada por candidatura</p>
 <p class="offer-price">O investimento é apresentado na conversa, depois de eu ler a tua candidatura. Só aceito marcas onde sei que posso fazer diferença.</p>
-<a class="btn" href="{LINKS['fibra']}" target="_blank" rel="noopener">Candidatar-me ao Método FIBRA</a>
+<a class="btn" href="{LINKS['fibra']}">Candidatar-me ao Método FIBRA</a>
 <p class="offer-note">Somos uma parceria. Mas a liderança do teu negócio é tua.</p>
 <div class="offer-sig"><span>Vai ser um prazer ter-te comigo.</span><b>Tânia Silveira</b></div>
 </div></div></div></section>
-<div class="stickybar" id="stickybar" hidden><div><b>Método FIBRA · candidaturas abertas</b><span>6 meses · 12 sessões 1:1 · entrada por candidatura</span></div><a class="btn" href="{LINKS['fibra']}" target="_blank" rel="noopener">Candidatar-me</a></div>
+<div class="stickybar" id="stickybar" hidden><div><b>Método FIBRA · candidaturas abertas</b><span>6 meses · 12 sessões 1:1 · entrada por candidatura</span></div><a class="btn" href="{LINKS['fibra']}">Candidatar-me</a></div>
 <section><div class="wrap split top">
 <div><span class="eyebrow">O que trabalhamos</span><h2>Seis meses. <em>A marca inteira.</em></h2>
 <p class="lead">Cada marca tem o seu ritmo. Esta é a lógica do percurso.</p>
@@ -1177,7 +1180,7 @@ p += f"""<section class="hero2 cd-hero"><div class="wrap h2grid">
 <ul class="cd-what"><li><b>1</b>Respondes a esta candidatura. Leva 3 minutos.</li><li><b>2</b>Leio e, se fizer sentido, envio-te o link para marcares.</li><li><b>3</b>Em 30 minutos, nomeamos o gargalo real da tua marca.</li></ul>
 </div>
 <form class="cd" id="cand" name="candidatura-diagnostico" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-api="{AGENDA_API}">
-<input type="hidden" name="form-name" value="candidatura-diagnostico"><input type="hidden" name="telemovel">
+<input type="hidden" name="form-name" value="candidatura-diagnostico"><input type="hidden" name="tipo" value="diagnostico"><input type="hidden" name="telemovel">
 <p class="hp"><label>Não preencher <input name="bot-field"></label></p>
 <ol class="cd-prog" aria-hidden="true"><li class="on">Tu</li><li>A marca</li><li>O desafio</li><li>Enviado</li></ol>
 <fieldset class="cd-step"><legend>Sobre ti</legend>
@@ -1276,6 +1279,53 @@ p += f"""<section class="hero2 pal-hero"><div class="wrap h2grid">
 <section class="alt"><div class="wrap narrow"><div class="head"><span class="eyebrow">Perguntas frequentes</span><h2>Antes de <em>convidar.</em></h2></div>{pf_h}</div></section>
 """ + FOOT
 write("/palestras/", p, "0.8")
+
+
+# Candidatura ao Método FIBRA
+c_h, c_s = crumbs([("Marcas de moda", "/marcas-de-moda/"), ("Método FIBRA", "/metodo-fibra/"), ("Candidatura", "/metodo-fibra/candidatura/")])
+p = head("/metodo-fibra/candidatura/", "Candidatura ao Método FIBRA · Tânia Silveira",
+         "Candidata-te ao Método FIBRA: acompanhamento estratégico 1:1 de 6 meses para marcas de moda, com Tânia Silveira.", [c_s])
+p += f"""<section class="hero2 cd-hero"><div class="wrap h2grid">
+<div class="h2text">{c_h.replace('class="crumbs"','class="crumbs light"')}
+<span class="ref">Processo de seleção · Método FIBRA · 6 meses</span>
+<h1>Olá, <em>Mulher de Fibra.</em></h1>
+<p class="lead">Esta candidatura não é para recolher dados. É para eu perceber o teu momento atual e se faz sentido avançarmos juntas. Leio cada uma com muito cuidado.</p>
+<ul class="cd-what"><li><b>1</b>Respondes a esta candidatura. Leva 5 minutos.</li><li><b>2</b>Analiso tudo e envio-te uma mensagem, quer sejas ou não selecionada.</li><li><b>3</b>Se avançarmos, falamos sobre o início e o pagamento.</li></ul>
+<p class="cd-note">O preenchimento não garante a entrada no Método.</p>
+</div>
+<form class="cd" id="cand" name="candidatura-fibra" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-api="{AGENDA_API}">
+<input type="hidden" name="form-name" value="candidatura-fibra"><input type="hidden" name="tipo" value="fibra"><input type="hidden" name="telemovel">
+<p class="hp"><label>Não preencher <input name="bot-field"></label></p>
+<ol class="cd-prog" aria-hidden="true"><li class="on">Tu</li><li>A marca</li><li>Objetivos</li><li>Início</li><li>Enviado</li></ol>
+<fieldset class="cd-step"><legend>Sobre ti</legend>
+<label>Qual é o teu nome?<input name="nome" required autocomplete="name"></label>
+<label>O teu email<small class="cd-hint">O que consultas com mais frequência</small><input name="email" type="email" required autocomplete="email"></label>
+<label>Contacto telefónico<span class="cd-tel"><select name="indicativo" aria-label="Indicativo"><option>+351</option><option>+34</option><option>+55</option><option>+44</option><option>+33</option><option>+41</option><option>+352</option><option>+1</option></select><input name="tel" type="tel" required autocomplete="tel-national" inputmode="tel"></span></label>
+<label>Que função ocupas no negócio?<input name="funcao" placeholder="ex.: fundadora, responsável de produto"></label>
+<div class="cd-nav"><button class="btn" type="button" data-next>Continuar</button></div></fieldset>
+<fieldset class="cd-step" hidden><legend>A tua marca</legend>
+<label>Instagram da marca<small class="cd-hint">O @ ou o link direto</small><input name="instagram" required placeholder="@amarca"></label>
+<p class="cd-q">Há quanto tempo existe a tua marca?</p>{radios("idade_marca", ["Ainda não criei", "Menos de 3 meses", "1 a 2 anos", "Mais de 2 anos"])}
+<p class="cd-q">Faturação mensal</p>{radios("faturacao", ["Menos de 1.500 € por mês", "1.500 € a 3.000 € por mês", "3.000 € a 5.000 € por mês", "5.000 € a 10.000 € por mês", "Mais de 10.000 € por mês"])}
+<div class="cd-nav"><button class="btn ghost" type="button" data-prev>Voltar</button><button class="btn" type="button" data-next>Continuar</button></div></fieldset>
+<fieldset class="cd-step" hidden><legend>O teu momento</legend>
+<label>Qual é o teu maior objetivo hoje, e porque queres fazer parte da FIBRA?<textarea name="objetivo" rows="3" required></textarea></label>
+<label>Qual é a maior dificuldade que tens no teu negócio?<textarea name="dificuldade" rows="3" required></textarea></label>
+<label>O que gostavas de alcançar nos próximos 6 meses?<textarea name="seis_meses" rows="2"></textarea></label>
+<label>Daqui a 6 meses estamos juntas no fim do Método. O que tem de ter acontecido para te sentires feliz com o resultado?<textarea name="sucesso" rows="3"></textarea></label>
+<div class="cd-nav"><button class="btn ghost" type="button" data-prev>Voltar</button><button class="btn" type="button" data-next>Continuar</button></div></fieldset>
+<fieldset class="cd-step" hidden><legend>Início e investimento</legend>
+<p class="cd-q">Se fores selecionada, quando pretendes começar?</p>{radios("inicio", ["Imediatamente", "Na próxima semana", "No próximo mês"])}
+<p class="cd-q">Como preferes fazer o pagamento?<small class="cd-hint">Por MB Way ou transferência bancária</small></p>{radios("pagamento", FIBRA_PAGAMENTO)}
+<label class="chk"><input type="checkbox" name="consentimento" value="sim" required><span>Aceito que os meus dados sejam usados para avaliar esta candidatura, conforme a <a href="/politica-de-privacidade/">política de privacidade</a>.</span></label>
+<div class="cd-nav"><button class="btn ghost" type="button" data-prev>Voltar</button><button class="btn" type="submit">Enviar candidatura</button></div>
+<p class="cd-msg" role="status"></p></fieldset>
+<div class="cd-step cd-done" hidden><span class="bk-ok" aria-hidden="true">✓</span><b>Obrigada.</b>
+<p>Obrigada por partilhares comigo o teu momento atual e os teus desafios. Vou analisar tudo com atenção e vais receber uma mensagem minha, quer sejas ou não selecionada.</p>
+<p class="sig" style="margin:6px 0 0">Tânia Silveira</p></div>
+</form>
+</div></section>""" + FOOT
+write("/metodo-fibra/candidatura/", p, "0.7")
 
 # =====================================================================
 # SOBRE

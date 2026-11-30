@@ -85,7 +85,7 @@
         "Produto",
         "Digital"
       ],
-      "candidatura": "https://metodofibra.base44.app/"
+      "candidatura": "/metodo-fibra/candidatura/"
     },
     {
       "nome": "Consultoria para empresas",
@@ -2131,7 +2131,7 @@
       "ligacoes": [
         "/autodiagnostico/",
         "/diagnostico-alinhavar/",
-        "https://metodofibra.base44.app/",
+        "/metodo-fibra/candidatura/",
         "https://wa.me/351936582165?text=Ol%C3%A1%20T%C3%A2nia%2C%20vim%20pelo%20site."
       ],
       "dados_estruturados": {
@@ -2150,7 +2150,7 @@
             "serviceType": "Consultoria estratégica para marcas de moda",
             "offers": {
               "@type": "Offer",
-              "url": "https://metodofibra.base44.app/",
+              "url": "/metodo-fibra/candidatura/",
               "availability": "https://schema.org/LimitedAvailability"
             }
           },
@@ -5137,6 +5137,193 @@
               "url": "https://checkout.salespark.io/11FRP51MWJH6557/?offer=mwjh6564",
               "availability": "https://schema.org/InStock"
             }
+          }
+        ]
+      }
+    },
+    {
+      "caminho": "/metodo-fibra/candidatura/",
+      "url": "https://taniasilveira.pt/metodo-fibra/candidatura/",
+      "titulo_seo": "Candidatura ao Método FIBRA · Tânia Silveira",
+      "descricao_seo": "Candidata-te ao Método FIBRA: acompanhamento estratégico 1:1 de 6 meses para marcas de moda, com Tânia Silveira.",
+      "seccoes": [
+        {
+          "tipo": "hero2 cd-hero",
+          "id": null,
+          "conteudo": [
+            {
+              "titulo": "Olá, Mulher de Fibra."
+            },
+            {
+              "texto": "Esta candidatura não é para recolher dados. É para eu perceber o teu momento atual e se faz sentido avançarmos juntas. Leio cada uma com muito cuidado."
+            },
+            {
+              "item": "1Respondes a esta candidatura. Leva 5 minutos."
+            },
+            {
+              "item": "2Analiso tudo e envio-te uma mensagem, quer sejas ou não selecionada."
+            },
+            {
+              "item": "3Se avançarmos, falamos sobre o início e o pagamento."
+            },
+            {
+              "texto": "O preenchimento não garante a entrada no Método."
+            },
+            {
+              "item": "Tu"
+            },
+            {
+              "item": "A marca"
+            },
+            {
+              "item": "Objetivos"
+            },
+            {
+              "item": "Início"
+            },
+            {
+              "item": "Enviado"
+            },
+            {
+              "titulo_form": "Sobre ti"
+            },
+            {
+              "campo": "Qual é o teu nome?"
+            },
+            {
+              "campo": "O teu emailO que consultas com mais frequência"
+            },
+            {
+              "campo": "Contacto telefónico+351+34+55+44+33+41+352+1"
+            },
+            {
+              "campo": "Que função ocupas no negócio?"
+            },
+            {
+              "titulo_form": "A tua marca"
+            },
+            {
+              "campo": "Instagram da marcaO @ ou o link direto"
+            },
+            {
+              "texto": "Há quanto tempo existe a tua marca?"
+            },
+            {
+              "campo": "Ainda não criei"
+            },
+            {
+              "campo": "Menos de 3 meses"
+            },
+            {
+              "campo": "1 a 2 anos"
+            },
+            {
+              "campo": "Mais de 2 anos"
+            },
+            {
+              "texto": "Faturação mensal"
+            },
+            {
+              "campo": "Menos de 1.500 € por mês"
+            },
+            {
+              "campo": "1.500 € a 3.000 € por mês"
+            },
+            {
+              "campo": "3.000 € a 5.000 € por mês"
+            },
+            {
+              "campo": "5.000 € a 10.000 € por mês"
+            },
+            {
+              "campo": "Mais de 10.000 € por mês"
+            },
+            {
+              "titulo_form": "O teu momento"
+            },
+            {
+              "campo": "Qual é o teu maior objetivo hoje, e porque queres fazer parte da FIBRA?"
+            },
+            {
+              "campo": "Qual é a maior dificuldade que tens no teu negócio?"
+            },
+            {
+              "campo": "O que gostavas de alcançar nos próximos 6 meses?"
+            },
+            {
+              "campo": "Daqui a 6 meses estamos juntas no fim do Método. O que tem de ter acontecido para te sentires feliz com o resultado?"
+            },
+            {
+              "titulo_form": "Início e investimento"
+            },
+            {
+              "texto": "Se fores selecionada, quando pretendes começar?"
+            },
+            {
+              "campo": "Imediatamente"
+            },
+            {
+              "campo": "Na próxima semana"
+            },
+            {
+              "campo": "No próximo mês"
+            },
+            {
+              "texto": "Como preferes fazer o pagamento?Por MB Way ou transferência bancária"
+            },
+            {
+              "campo": "6 prestações mensais"
+            },
+            {
+              "campo": "A pronto"
+            },
+            {
+              "campo": "Aceito que os meus dados sejam usados para avaliar esta candidatura, conforme a política de privacidade."
+            },
+            {
+              "texto": "Obrigada por partilhares comigo o teu momento atual e os teus desafios. Vou analisar tudo com atenção e vais receber uma mensagem minha, quer sejas ou não selecionada."
+            },
+            {
+              "texto": "Tânia Silveira"
+            }
+          ]
+        }
+      ],
+      "ligacoes": [
+        "/politica-de-privacidade/",
+        "https://wa.me/351936582165?text=Ol%C3%A1%20T%C3%A2nia%2C%20vim%20pelo%20site."
+      ],
+      "dados_estruturados": {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Início",
+                "item": "https://taniasilveira.pt/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Marcas de moda",
+                "item": "https://taniasilveira.pt/marcas-de-moda/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Método FIBRA",
+                "item": "https://taniasilveira.pt/metodo-fibra/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 4,
+                "name": "Candidatura",
+                "item": "https://taniasilveira.pt/metodo-fibra/candidatura/"
+              }
+            ]
           }
         ]
       }
