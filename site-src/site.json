@@ -239,7 +239,9 @@
     "dias_a_mostrar": 90,
     "horario": {
       "4": [
-        "10:00"
+        "10:00",
+        "11:00",
+        "12:00"
       ]
     },
     "bloqueados": [],
@@ -2713,7 +2715,7 @@
               "item": "ConfirmaçãoPor email, de contacto@taniasilveira.pt"
             },
             {
-              "item": "QuandoQuintas-feiras, das 10:00 às 12:00"
+              "item": "QuandoQuintas-feiras de manhã, a começar às 10:00, 11:00 ou 12:00"
             },
             {
               "item": "AntecedênciaMarcação com pelo menos 2 semanas"
@@ -5269,13 +5271,13 @@
               "campo": "No próximo mês"
             },
             {
-              "texto": "Como preferes fazer o pagamento?Por MB Way ou transferência bancária"
+              "texto": "O investimento na FIBRA é de 6 prestações de 300 € ou 1.500 € a pronto. Como preferes pagar?Por MB Way ou transferência bancária"
             },
             {
-              "campo": "6 prestações mensais"
+              "campo": "6 prestações de 300 € por mês"
             },
             {
-              "campo": "A pronto"
+              "campo": "1.500 € a pronto"
             },
             {
               "campo": "Aceito que os meus dados sejam usados para avaliar esta candidatura, conforme a política de privacidade."

@@ -59,7 +59,7 @@ EMAIL_AGENDA = "contacto@taniasilveira.pt"
 AGENDA_API = ""
 
 # Pagamento do Método FIBRA, tal como aparece na candidatura. CONFIRMAR valores.
-FIBRA_PAGAMENTO = ["6 prestações mensais", "A pronto"]
+FIBRA_PAGAMENTO = ["6 prestações de 300 € por mês", "1.500 € a pronto"]
 
 CLIENTES = ["Nicau Couture", "ROMEO", "Little Lefkot", "Traços D'Amor", "Henza Estúdio Costura", "Belloria", "Hosmos.co", "S.Carvalho", "AudioSync"]
 OG = SITE + "/assets/img/og.jpg"
@@ -126,7 +126,7 @@ def agenda_html(key, titulo, duracao, fallback):
 <script type="application/json" id="agenda-cfg">{json.dumps(cfg, ensure_ascii=False)}</script>"""
     return f"""<section class="agenda" id="agendar"><div class="wrap"><div class="ag">
 <div class="ag-info"><span class="eyebrow">Agendar</span><h2>{titulo}</h2>
-<ul class="ag-facts"><li><b>Duração</b><span>{duracao}</span></li><li><b>Formato</b><span>Online, por Google Meet</span></li><li><b>Confirmação</b><span>Por email, de {EMAIL_AGENDA}</span></li><li><b>Quando</b><span>Quintas-feiras, das 10:00 às 12:00</span></li><li><b>Antecedência</b><span>Marcação com pelo menos 2 semanas</span></li></ul>
+<ul class="ag-facts"><li><b>Duração</b><span>{duracao}</span></li><li><b>Formato</b><span>Online, por Google Meet</span></li><li><b>Confirmação</b><span>Por email, de {EMAIL_AGENDA}</span></li><li><b>Quando</b><span>Quintas-feiras de manhã, a começar às 10:00, 11:00 ou 12:00</span></li><li><b>Antecedência</b><span>Marcação com pelo menos 2 semanas</span></li></ul>
 <div class="ag-prep"><b>Como funciona</b><ol class="ag-steps"><li><b>Marcas</b> o dia e a hora aqui.</li><li><b>Envio-te o formulário</b> sobre a tua marca. Respondes.</li><li><b>Reunimos</b> com a consultoria já preparada a partir das tuas respostas.</li></ol></div>
 <p class="ag-mail">Dúvidas? <a href="mailto:{EMAIL_AGENDA}">{EMAIL_AGENDA}</a></p></div>
 <div class="ag-right">{widget}</div>
@@ -1316,7 +1316,7 @@ p += f"""<section class="hero2 cd-hero"><div class="wrap h2grid">
 <div class="cd-nav"><button class="btn ghost" type="button" data-prev>Voltar</button><button class="btn" type="button" data-next>Continuar</button></div></fieldset>
 <fieldset class="cd-step" hidden><legend>Início e investimento</legend>
 <p class="cd-q">Se a candidatura avançar, quando pretendes começar?</p>{radios("inicio", ["Imediatamente", "Na próxima semana", "No próximo mês"])}
-<p class="cd-q">Como preferes fazer o pagamento?<small class="cd-hint">Por MB Way ou transferência bancária</small></p>{radios("pagamento", FIBRA_PAGAMENTO)}
+<p class="cd-q">O investimento na FIBRA é de 6 prestações de 300 € ou 1.500 € a pronto. Como preferes pagar?<small class="cd-hint">Por MB Way ou transferência bancária</small></p>{radios("pagamento", FIBRA_PAGAMENTO)}
 <label class="chk"><input type="checkbox" name="consentimento" value="sim" required><span>Aceito que os meus dados sejam usados para avaliar esta candidatura, conforme a <a href="/politica-de-privacidade/">política de privacidade</a>.</span></label>
 <div class="cd-nav"><button class="btn ghost" type="button" data-prev>Voltar</button><button class="btn" type="submit">Enviar candidatura</button></div>
 <p class="cd-msg" role="status"></p></fieldset>
