@@ -176,7 +176,20 @@ class _Thread:
                 f'<path d="{d}" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="7 6" mask="url(#{i})"/></svg>')
 THREAD = _Thread()
 
-NAV = [("/marcas-de-moda/", "Marcas de moda"), ("/empresas/", "Empresas"), ("/metodo-fibra/", "Método FIBRA"), ("/palestras/", "Palestras"), ("/ferramentas/", "Ferramentas"), ("/sobre/", "Sobre")]
+NAV = [("/marcas-de-moda/", "Marcas de moda"), ("/empresas/", "Empresas"), ("/servicos/", "Serviços"), ("/ferramentas/", "Ferramentas"), ("/sobre/", "Sobre")]
+SERVICOS_MENU = [("/diagnostico-alinhavar/", "Diagnóstico Alinhavar", "Sessão de 30 min"), ("/consultoria-tafeta-360/", "Consultoria Tafetá 360", "2h + 1h de seguimento"),
+                 ("/metodo-fibra/", "Método FIBRA", "Acompanhamento de 6 meses"), ("/empresas/", "Consultoria para empresas", "Consultoria + plano à medida"),
+                 ("/palestras/", "Palestras e formação", "Eventos, escolas, equipas"), ("/lista-estrategica-de-fornecedores/", "Lista de Fornecedores", "Desde 49 €")]
+def nav_html(path):
+    out = []
+    for h, t in NAV:
+        cur = " aria-current=page" if path.startswith(h) or (h == "/servicos/" and any(path.startswith(x) for x, _, _ in SERVICOS_MENU if x != "/empresas/")) else ""
+        if h == "/servicos/":
+            sub = "".join(f'<a href="{x}"><b>{n}</b><span>{d}</span></a>' for x, n, d in SERVICOS_MENU)
+            out.append(f'<div class="dd"><a href="{h}"{cur} class="dd-t">{t}<span aria-hidden="true">▾</span></a><div class="dd-m">{sub}</div></div>')
+        else:
+            out.append(f'<a href="{h}"{cur}>{t}</a>')
+    return "".join(out)
 
 def head(path, title, desc, schema, kind="website", noindex=False):
     url = SITE + path
@@ -214,7 +227,7 @@ def head(path, title, desc, schema, kind="website", noindex=False):
 <a class="brand" href="/" aria-label="Tânia Silveira, página inicial">Tânia Silveira<small>Estratégia para moda e têxtil</small></a>
 <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
 <nav class="nav" id="nav" aria-label="Principal">
-{''.join(f'<a href="{h}"{" aria-current=page" if path.startswith(h) else ""}>{t}</a>' for h, t in NAV)}
+{nav_html(path)}
 <a class="btn" href="/diagnostico-alinhavar/">Pedir diagnóstico</a>
 </nav></div><div id="sew-progress" aria-hidden="true"></div></header>
 <main id="conteudo">
@@ -224,7 +237,7 @@ FOOT = f"""</main>
 <footer class="foot"><div class="wrap">
 <div class="f-simple">
 <a class="brand" href="/">Tânia Silveira<small>Estratégia para moda e têxtil</small></a>
-<nav class="f-nav" aria-label="Rodapé"><a href="/marcas-de-moda/">Marcas de moda</a><a href="/empresas/">Empresas</a><a href="/metodo-fibra/">Método FIBRA</a><a href="/contacto/">Contacto</a></nav>
+<nav class="f-nav" aria-label="Rodapé"><a href="/marcas-de-moda/">Marcas de moda</a><a href="/empresas/">Empresas</a><a href="/servicos/">Serviços</a><a href="/contacto/">Contacto</a></nav>
 <p class="f-ct"><a href="mailto:contacto@taniasilveira.pt">contacto@taniasilveira.pt</a><span>·</span><a href="https://wa.me/{WHATSAPP}" target="_blank" rel="noopener">WhatsApp</a><span>·</span><a href="{LINKS['instagram']}" rel="me noopener" target="_blank">Instagram</a></p>
 </div>
 <div class="base"><span>© 2026 Tânia Silveira · Guimarães</span><nav class="legal-links" aria-label="Informação legal"><a href="/politica-de-privacidade/">Privacidade</a><a href="/politica-de-cookies/">Cookies</a><a href="/termos-e-condicoes/">Termos</a><a href="/informacao-legal/">Informação legal</a><a href="https://www.livroreclamacoes.pt" target="_blank" rel="noopener">Livro de reclamações</a></nav></div>
@@ -411,7 +424,7 @@ home += f"""
 <div class="jp-foot"><span class="jp-price">2 sessões</span><a class="btn light" href="/consultoria-tafeta-360/">Conhecer a Tafetá 360</a></div></div></article><article class="jp on" data-j="3" tabindex="0" aria-expanded="true">
 <div class="jp-bg">{pic("moodboard-colecao-moda", "", sizes="(max-width:860px) 92vw, 60vw")}</div>
 <span class="jp-n">IV</span><span class="jp-v">Método FIBRA</span>
-<div class="jp-body"><span class="tag">Programa principal · 6 meses</span><h3>Método FIBRA</h3><p class="jq">Como estruturo a marca inteira?</p><p>Doze sessões 1:1 durante seis meses. Mentalidade, produto e digital a funcionar como um só sistema, lado a lado comigo.</p>
+<div class="jp-body"><span class="tag">Serviço principal · 6 meses</span><h3>Método FIBRA</h3><p class="jq">Como estruturo a marca inteira?</p><p>Doze sessões 1:1 durante seis meses. Mentalidade, produto e digital a funcionar como um só sistema, lado a lado comigo.</p>
 <div class="jp-foot"><span class="jp-price">Por candidatura</span><a class="btn light" href="/metodo-fibra/">Conhecer o FIBRA</a></div></div></article></div></div></section>
 
 <section class="dark" id="empresas-home"><div class="wrap split top">
@@ -674,7 +687,7 @@ def service_page(path, nome, titulo_seo, desc, eyebrow, h1, lead, resumo, cta_la
 service_page("/diagnostico-alinhavar/", "Diagnóstico Alinhavar",
     "Diagnóstico Alinhavar · Diagnóstico estratégico para marcas de moda",
     "Sessão de 30 minutos para identificar o que trava a tua marca de moda: produto, margem, posicionamento ou decisão. Com a estrategista têxtil Tânia Silveira.",
-    "Diagnóstico estratégico · 30 minutos",
+    "Serviço · Diagnóstico estratégico de 30 minutos",
     "Antes de mudar tudo, <em>percebe o que está errado.</em>",
     "Alinhavar é o ponto de costura provisório que segura a peça antes da costura final. É isso que esta sessão faz: alinha o que está solto antes de investires mais.",
     "<p>O Diagnóstico Alinhavar é uma sessão estratégica de 30 minutos para marcas de moda que já estão a operar e não percebem o que trava o crescimento. Saio da sessão com o gargalo identificado (produto, margem, posicionamento ou decisão) e tu sais com a prioridade clara. A entrada é por candidatura.</p>",
@@ -706,7 +719,7 @@ service_page("/diagnostico-alinhavar/", "Diagnóstico Alinhavar",
 service_page("/metodo-fibra/", "Método FIBRA",
     "Método FIBRA · Acompanhamento estratégico de 6 meses para marcas de moda",
     "Método FIBRA: acompanhamento estratégico 1:1 de 6 meses para marcas de moda. Coleção, produto, margem, posicionamento e mentalidade de decisão, com Tânia Silveira.",
-    "Programa principal · 6 meses · 1:1",
+    "Serviço · Acompanhamento 6 meses · 1:1",
     "O Método FIBRA não é mentoria de conteúdo. <em>É estrutura de negócio.</em>",
     "Em 6 meses, a tua marca passa a ter direção, margem e decisões com critério. Trabalhamos lado a lado, da coleção à forma como pensas o negócio.",
     "<p>O Método FIBRA é um acompanhamento estratégico individual de 6 meses para marcas de moda que já perceberam o problema e precisam de o resolver com estrutura. Assenta em três pilares: Mentalidade, Produto e Digital. Inclui organização de coleção, lógica de produto, ajuste de margem, direção de posicionamento e desenvolvimento de mentalidade de decisão. A entrada é por candidatura.</p>",
@@ -783,7 +796,7 @@ service_page("/metodo-fibra/", "Método FIBRA",
 service_page("/consultoria-tafeta-360/", "Consultoria Tafetá 360",
     "Consultoria Tafetá 360 · Consultoria estratégica para marcas de moda",
     "Consultoria Tafetá 360: sessão estratégica de 2 horas + seguimento de 1 hora ao fim de um mês, para marcas de moda que já vendem e precisam de afinar produto, margem e estratégia comercial.",
-    "Consultoria · 2 horas + 1 hora",
+    "Serviço · Consultoria de 2 horas + 1 hora de seguimento",
     "Para quem já tem a marca a funcionar <em>e quer afinar com precisão.</em>",
     "Uma intervenção estratégica para marcas com base criada. Corrigimos falhas estruturais, afinamos produto e margem e definimos uma direção comercial clara.",
     "<p>A Consultoria Tafetá 360 é uma sessão estratégica de 2 horas, seguida de uma sessão de seguimento de 1 hora ao fim de um mês. É para marcas de moda que já vendem e precisam de impacto sem o compromisso de um acompanhamento de 6 meses. Foco em produto, margem, falhas estruturais e estratégia comercial.</p>",
@@ -1135,7 +1148,7 @@ p += f"""<section class="page-head"><div class="wrap split">
 <div class="jp-foot"><span class="jp-price">2 sessões</span><a class="btn light" href="/consultoria-tafeta-360/">Conhecer a Tafetá 360</a></div></div></article><article class="jp on" data-j="3" tabindex="0" aria-expanded="true">
 <div class="jp-bg">{pic("moodboard-colecao-moda", "", sizes="(max-width:860px) 92vw, 60vw")}</div>
 <span class="jp-n">IV</span><span class="jp-v">Método FIBRA</span>
-<div class="jp-body"><span class="tag">Programa principal · 6 meses</span><h3>Método FIBRA</h3><p class="jq">Como estruturo a marca inteira?</p><p>Doze sessões 1:1 durante seis meses. Mentalidade, produto e digital a funcionar como um só sistema, lado a lado comigo.</p>
+<div class="jp-body"><span class="tag">Serviço principal · 6 meses</span><h3>Método FIBRA</h3><p class="jq">Como estruturo a marca inteira?</p><p>Doze sessões 1:1 durante seis meses. Mentalidade, produto e digital a funcionar como um só sistema, lado a lado comigo.</p>
 <div class="jp-foot"><span class="jp-price">Por candidatura</span><a class="btn light" href="/metodo-fibra/">Conhecer o FIBRA</a></div></div></article></div></div></section>
 <section class="alt"><div class="wrap"><div class="head"><span class="eyebrow">Casos reais</span><h2>Marcas que <em>já passaram por cá.</em></h2></div>{casos_html()}</div></section>
 {feedbacks_html()}
