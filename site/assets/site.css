@@ -753,3 +753,5 @@ body.has-bar .wa{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 .cd-done .sig{color:var(--terra)}
 .cd-prog li{letter-spacing:.08em;white-space:nowrap;font-size:9.5px}
 .tbl{overflow-x:auto;margin:0 0 1.4em;-webkit-overflow-scrolling:touch}.tbl table{min-width:680px;margin:0}
+.legal-links{display:flex;flex-wrap:wrap;gap:6px 22px}
+.legal-links a{font:600 11px/1.6 var(--sans);letter-spacing:.16em;text-transform:uppercase}

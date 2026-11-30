@@ -245,7 +245,7 @@ FOOT = f"""</main>
 <li><a href="{LINKS['instagram']}" rel="me noopener" target="_blank">Instagram</a></li>
 <li><a href="{LINKS['linkedin']}" rel="me noopener" target="_blank">LinkedIn</a></li></ul></div>
 </div>
-<div class="base"><span>© 2026 Tânia Silveira · Estratégia Têxtil</span><span><a href="/politica-de-privacidade/">Política de privacidade</a></span></div>
+<div class="base"><span>© 2026 Tânia Silveira · Estratégia Têxtil</span><nav class="legal-links" aria-label="Informação legal"><a href="/politica-de-privacidade/">Privacidade</a><a href="/politica-de-cookies/">Cookies</a><a href="/termos-e-condicoes/">Termos</a><a href="/informacao-legal/">Informação legal</a><a href="https://www.livroreclamacoes.pt" target="_blank" rel="noopener">Livro de reclamações</a></nav></div>
 </div></footer>
 <a class="wa" href="https://wa.me/{WHATSAPP}?text=Ol%C3%A1%20T%C3%A2nia%2C%20vim%20pelo%20site." target="_blank" rel="noopener" aria-label="Falar com a Tânia no WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.1c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.7 12.7-12.7S23 3 16 3zm0 23.2c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.2 1.2-4-.3-.4a10.4 10.4 0 1 1 9 4.9zm5.7-7.8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.5 8.5 0 0 1-4.2-3.7c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.7 1.2 3.2 1.4 3.4 2.4 3.6 5.7 5c2.1.9 2.9 1 4 .8.6-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5-.3-.2-.6-.3z"/></svg><span>WhatsApp</span></a>
 <script src="/assets/site.js" defer></script>
@@ -1494,7 +1494,7 @@ p += f"""<section class="page-head"><div class="wrap prose"><span class="eyebrow
 <li><b>Estatística:</b> se o site usar Google Analytics, só é ativado depois de aceitares no aviso de cookies. Podes recusar sem perder acesso ao site.</li>
 <li><b>Conteúdos externos:</b> Google Fonts e os vídeos do site são servidos sem cookies de publicidade.</li>
 </ul>
-<p>Podes apagar ou bloquear cookies nas definições do teu navegador e mudar a tua escolha a qualquer momento no aviso de cookies.</p>
+<p>Podes apagar ou bloquear cookies nas definições do teu navegador e mudar a tua escolha a qualquer momento no aviso de cookies. Detalhes na <a href="/politica-de-cookies/">política de cookies</a>.</p>
 
 <h2>10. Informação ao consumidor</h2>
 <p><b>Livro de Reclamações Eletrónico:</b> <a href="https://www.livroreclamacoes.pt" target="_blank" rel="noopener">www.livroreclamacoes.pt</a> (Decreto-Lei n.º 156/2005, na redação atual).</p>
@@ -1504,6 +1504,61 @@ p += f"""<section class="page-head"><div class="wrap prose"><span class="eyebrow
 <p>Esta política pode ser atualizada. A data no topo indica a última versão. Alterações relevantes são comunicadas no site.</p>
 </div></section>""" + FOOT
 write("/politica-de-privacidade/", p, "0.2")
+
+
+def legal_page(path, titulo, h1, desc, corpo):
+    p = head(path, f"{titulo} · Tânia Silveira", desc, [])
+    p += f"""<section class="page-head"><div class="wrap prose"><span class="eyebrow">Legal</span><h1 style="font-size:clamp(40px,5vw,64px)">{h1}</h1>
+<p><b>Última atualização:</b> {L['atualizado']}</p>{corpo}</div></section>""" + FOOT
+    write(path, p, "0.2")
+
+legal_page("/politica-de-cookies/", "Política de cookies", "Política de <em>cookies</em>",
+    "Que cookies usa taniasilveira.pt, para quê e como os aceitar ou recusar, nos termos da Lei n.º 41/2004.",
+    f"""<p>Esta política explica que cookies e tecnologias semelhantes são usados em taniasilveira.pt, nos termos da Lei n.º 41/2004, de 18 de agosto, na redação da Lei n.º 46/2012, e do RGPD.</p>
+<h2>1. O que são cookies</h2><p>São pequenos ficheiros de texto que um site guarda no teu dispositivo. Servem para o site funcionar, lembrar escolhas ou medir visitas.</p>
+<h2>2. Que cookies usamos</h2>
+<div class="tbl"><table><tr><th>Tipo</th><th>Para quê</th><th>Consentimento</th><th>Duração</th></tr>
+<tr><td>Estritamente necessários (WordPress, alojamento, segurança)</td><td>O site funcionar, ser seguro e lembrar a tua escolha sobre cookies</td><td>Não é necessário</td><td>Sessão a 12 meses</td></tr>
+<tr><td>Estatística (Google Analytics, através do Site Kit)</td><td>Contar visitas e perceber que páginas são úteis, de forma agregada</td><td>Só com o teu consentimento</td><td>Até 2 anos</td></tr>
+<tr><td>Conteúdos de terceiros (Google Fonts, WhatsApp)</td><td>Mostrar os tipos de letra e abrir a conversa no WhatsApp quando carregas no botão</td><td>Google Fonts não grava cookies; o WhatsApp só é aberto se carregares</td><td>Conforme o serviço</td></tr>
+</table></div>
+<p>Não usamos cookies de publicidade nem de perfis para anúncios.</p>
+<h2>3. Como aceitar, recusar ou mudar de ideias</h2><p>Na primeira visita aparece um aviso onde podes aceitar ou recusar os cookies não necessários. Podes mudar a escolha a qualquer momento no mesmo aviso, ou apagar os cookies nas definições do teu navegador. Recusar não impede o uso do site.</p>
+<h2>4. Mais informação</h2><p>Sobre como são tratados os teus dados pessoais, lê a <a href="/politica-de-privacidade/">política de privacidade</a>. Dúvidas: <a href="mailto:{L['email']}">{L['email']}</a>.</p>""")
+
+legal_page("/termos-e-condicoes/", "Termos e condições", "Termos e <em>condições</em>",
+    "Condições de utilização do site e de contratação dos serviços de Tânia Silveira: candidaturas, preços, pagamento, reagendamento, livre resolução e litígios.",
+    f"""<p>Estes termos regulam a utilização de taniasilveira.pt e a contratação dos serviços e produtos de {L['nome']} (NIF {L['nif']}). Ao usar o site ou contratar um serviço, aceitas estes termos.</p>
+<h2>1. Serviços</h2><ul>
+<li><b>Diagnóstico Alinhavar:</b> sessão estratégica de 30 minutos, por candidatura.</li>
+<li><b>Consultoria Tafetá 360:</b> sessão de 2 horas e seguimento de 1 hora ao fim de um mês, online.</li>
+<li><b>Método FIBRA:</b> acompanhamento estratégico individual de 6 meses, por candidatura.</li>
+<li><b>Consultoria para empresas:</b> consultoria inicial e plano à medida, com proposta própria.</li>
+<li><b>Palestras e workshops:</b> com proposta própria.</li>
+<li><b>Lista Estratégica de Fornecedores:</b> conteúdo digital com acesso individual de 6 meses.</li></ul>
+<p>A descrição de cada serviço está na respetiva página. Propostas escritas enviadas a cada cliente prevalecem sobre o site.</p>
+<h2>2. Candidaturas</h2><p>O envio de uma candidatura não garante a aceitação. Cada candidatura é analisada e respondida, seja qual for a decisão.</p>
+<h2>3. Preços e pagamento</h2><p>Os preços indicados incluem IVA à taxa legal em vigor, salvo indicação em contrário. O Método FIBRA pode ser pago a pronto ou em prestações mensais, por MB Way ou transferência bancária. A Lista de Fornecedores é paga através da plataforma de pagamento SalesPark. A fatura é emitida nos termos da lei.</p>
+<h2>4. Marcações, reagendamento e faltas</h2><p>As sessões são marcadas com antecedência mínima de duas semanas. O reagendamento é possível com aviso de pelo menos 72 horas. Faltas sem aviso, ou com aviso inferior a 72 horas, contam como sessão realizada.</p>
+<h2>5. Direito de livre resolução</h2><p>Se fores consumidor e contratares à distância, tens 14 dias para desistir sem indicar motivo, nos termos do Decreto-Lei n.º 24/2014, de 14 de fevereiro. Para o exercer, envia um email para <a href="mailto:{L['email']}">{L['email']}</a>.</p>
+<p>Este direito não se aplica, ou perde-se, quando: o serviço foi integralmente prestado com o teu acordo prévio e reconhecimento de que perdes o direito; ou, no caso de conteúdos digitais como a Lista de Fornecedores, o acesso começou com o teu consentimento prévio e reconhecimento de que perdes o direito. Se pedires que um serviço comece durante os 14 dias e depois desistires, pagas a parte já prestada.</p>
+<p>Os serviços contratados por empresas e profissionais, no âmbito da sua atividade, não estão abrangidos por este direito.</p>
+<h2>6. Natureza do serviço</h2><p>Os serviços são de consultoria e acompanhamento estratégico. Não garantem resultados financeiros. As decisões sobre o negócio são sempre de quem o lidera.</p>
+<h2>7. Confidencialidade</h2><p>A informação partilhada sobre o teu negócio é tratada com confidencialidade e não é divulgada sem autorização. Os casos e testemunhos publicados no site têm o acordo dos clientes ou não identificam a marca.</p>
+<h2>8. Propriedade intelectual</h2><p>Os textos, métodos, materiais, guias, ferramentas e imagens do site e dos serviços pertencem a {L['nome']}. O acesso à Lista de Fornecedores e aos materiais do Método FIBRA é pessoal e intransmissível; não podem ser copiados, partilhados ou revendidos.</p>
+<h2>9. Utilização do site</h2><p>As ferramentas gratuitas (calculadora de margem, autodiagnóstico e guias) dão indicações gerais e não substituem uma análise ao teu negócio. Os contactos de fornecedores devem ser confirmados diretamente com cada fornecedor.</p>
+<h2>10. Dados pessoais</h2><p>O tratamento de dados segue a <a href="/politica-de-privacidade/">política de privacidade</a>.</p>
+<h2>11. Lei aplicável e litígios</h2><p>Aplica-se a lei portuguesa. Em caso de litígio de consumo, podes recorrer ao Livro de Reclamações Eletrónico ou a uma entidade de resolução alternativa de litígios, indicadas na página de <a href="/informacao-legal/">informação legal</a>. Fora desses casos, é competente o tribunal da comarca de Braga, sem prejuízo das regras legais imperativas.</p>""")
+
+legal_page("/informacao-legal/", "Informação legal", "Informação <em>legal</em>",
+    "Identificação de Tânia Silveira, Livro de Reclamações Eletrónico e entidades de resolução alternativa de litígios de consumo.",
+    f"""<h2>Identificação</h2><p>{L['nome']}<br>NIF: {L['nif']}<br>Morada: {L['morada']}<br>Email: <a href="mailto:{L['email']}">{L['email']}</a><br>WhatsApp: +351 936 582 165<br>Atividade: consultoria estratégica para marcas de moda e empresas têxteis</p>
+<h2>Livro de Reclamações Eletrónico</h2><p>Nos termos do Decreto-Lei n.º 156/2005, de 15 de setembro, na redação atual, podes apresentar reclamação no Livro de Reclamações Eletrónico: <a href="https://www.livroreclamacoes.pt" target="_blank" rel="noopener">www.livroreclamacoes.pt</a>.</p>
+<h2>Resolução alternativa de litígios de consumo</h2><p>Nos termos da Lei n.º 144/2015, de 8 de setembro, em caso de litígio de consumo podes recorrer a uma das seguintes entidades:</p>
+<ul><li><b>CIAB · Centro de Informação, Mediação e Arbitragem de Consumo</b> (Tribunal Arbitral de Consumo), Braga, <a href="https://www.ciab.pt" target="_blank" rel="noopener">www.ciab.pt</a></li>
+<li><b>CNIACC · Centro Nacional de Informação e Arbitragem de Conflitos de Consumo</b>, <a href="https://www.cniacc.pt" target="_blank" rel="noopener">www.cniacc.pt</a></li></ul>
+<p>Mais informação no Portal do Consumidor: <a href="https://www.consumidor.gov.pt" target="_blank" rel="noopener">www.consumidor.gov.pt</a>.</p>
+<h2>Documentos</h2><ul><li><a href="/politica-de-privacidade/">Política de privacidade</a></li><li><a href="/politica-de-cookies/">Política de cookies</a></li><li><a href="/termos-e-condicoes/">Termos e condições</a></li></ul>""")
 
 # 404
 p = head("/404.html", "Página não encontrada · Tânia Silveira", "Esta página não existe.", [], noindex=True)

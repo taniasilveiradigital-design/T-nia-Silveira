@@ -25,7 +25,7 @@ ORDEM = [("00-inicio", "Início", "inicio", ""), ("marcas-de-moda", "Marcas de m
          ("guias__como-escolher-fornecedor-textil-em-portugal", "Guia: fornecedor têxtil", "como-escolher-fornecedor-textil-em-portugal", "Guias"),
          ("guias__revenda-ou-marca-propria", "Guia: revenda ou marca própria", "revenda-ou-marca-propria", "Guias"),
          ("perguntas-frequentes", "Perguntas frequentes", "perguntas-frequentes", ""),
-         ("politica-de-privacidade", "Política de privacidade", "politica-de-privacidade", ""), ("obrigada", "Obrigada", "obrigada", "")]
+         ("politica-de-privacidade", "Política de privacidade", "politica-de-privacidade", ""), ("politica-de-cookies", "Política de cookies", "politica-de-cookies", ""), ("termos-e-condicoes", "Termos e condições", "termos-e-condicoes", ""), ("informacao-legal", "Informação legal", "informacao-legal", ""), ("obrigada", "Obrigada", "obrigada", "")]
 
 FIX = ("#ts .mast{position:fixed!important;left:0;right:0;top:0;z-index:60}"
        "body.admin-bar #ts .mast{top:32px}#ts .mast+main{padding-top:76px}"
