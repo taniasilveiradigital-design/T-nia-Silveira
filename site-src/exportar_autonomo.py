@@ -39,7 +39,7 @@ for name in pages:
         return 'src="' + data_uri(small.replace("/ts/", "")) + '"'
     h = re.sub(r'src="(/ts/img/[^"]+)"', img, h)
     h = re.sub(r'<source src="/ts/video/[^"]+\.webm" type="video/webm">', "", h)
-    h = re.sub(r'src="/ts/video/([a-z0-9]+)\.mp4"', lambda m: 'src="' + data_uri("video-leve/" + m.group(1) + ".mp4") + '"', h)
+    h = re.sub(r'src="/ts/video/([a-z0-9]+)\.mp4"', lambda m: 'src="' + "data:video/mp4;base64," + base64.b64encode(open(os.path.join(BASE, "video-leve", m.group(1) + ".mp4"), "rb").read()).decode() + '"', h)
     h = re.sub(r'(src|poster)="(/ts/(?:video|img)/[^"]+)"', lambda m: f'{m.group(1)}="{data_uri(m.group(2).replace("/ts/", ""))}"', h)
     h = h.replace('href="/ts/', 'href="https://taniasilveira.pt/ts/')
     h += "<script>" + js + "</script>"

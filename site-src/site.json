@@ -5519,61 +5519,300 @@
     {
       "caminho": "/politica-de-privacidade/",
       "url": "https://taniasilveira.pt/politica-de-privacidade/",
-      "titulo_seo": "Política de privacidade · Tânia Silveira",
-      "descricao_seo": "Como são tratados os dados pessoais enviados através de taniasilveira.pt.",
+      "titulo_seo": "Política de privacidade e cookies · Tânia Silveira",
+      "descricao_seo": "Como são tratados os dados pessoais em taniasilveira.pt, nos termos do RGPD, da Lei n.º 58/2019 e da Lei n.º 41/2004: dados, finalidades, prazos, direitos e cookies.",
       "seccoes": [
         {
           "tipo": "page-head",
           "id": null,
           "conteudo": [
             {
-              "titulo": "Política de privacidade"
+              "titulo": "Política de privacidade e cookies"
             },
             {
-              "texto": "Esta política explica como são tratados os dados pessoais recolhidos em taniasilveira.pt, nos termos do Regulamento Geral sobre a Proteção de Dados (RGPD)."
+              "texto": "Última atualização: 1 de dezembro de 2026"
             },
             {
-              "titulo": "Responsável"
+              "texto": "Esta política explica que dados pessoais são recolhidos em taniasilveira.pt, para quê, durante quanto tempo e que direitos tens. Cumpre o Regulamento (UE) 2016/679, Regulamento Geral sobre a Proteção de Dados (RGPD), a Lei n.º 58/2019, de 8 de agosto, que o executa em Portugal, e a Lei n.º 41/2004, de 18 de agosto, sobre privacidade nas comunicações eletrónicas e cookies."
             },
             {
-              "texto": "Tânia Silveira, Guimarães, Portugal. Contacto através da página de contacto."
+              "titulo": "1. Responsável pelo tratamento"
             },
             {
-              "titulo": "Que dados recolho"
+              "texto": "Tânia SilveiraNIF: [NIF a preencher]Morada: [morada fiscal a preencher], Guimarães, PortugalEmail: contacto@taniasilveira.pt"
             },
             {
-              "texto": "Nome, email, nome da marca e a mensagem que envias no formulário de contacto. Nas candidaturas e compras, os dados pedidos nas plataformas externas usadas para esse fim."
+              "texto": "Não está nomeado encarregado de proteção de dados, por não ser obrigatório nos termos do artigo 37.º do RGPD. Qualquer questão sobre os teus dados é tratada diretamente através do email acima."
             },
             {
-              "titulo": "Para quê"
+              "titulo": "2. Que dados recolho e para quê"
             },
             {
-              "texto": "Para responder ao teu pedido, analisar candidaturas e prestar os serviços contratados. Não vendo nem cedo os teus dados."
+              "celula": "Onde"
             },
             {
-              "titulo": "Quanto tempo"
+              "celula": "Dados"
             },
             {
-              "texto": "Durante o tempo necessário para responder ou prestar o serviço, e pelo prazo exigido por lei para efeitos fiscais."
+              "celula": "Finalidade"
             },
             {
-              "titulo": "Os teus direitos"
+              "celula": "Fundamento (art. 6.º RGPD)"
             },
             {
-              "texto": "Podes pedir acesso, retificação ou eliminação dos teus dados a qualquer momento. Podes também apresentar reclamação à Comissão Nacional de Proteção de Dados (CNPD)."
+              "celula": "Formulário de contacto"
             },
             {
-              "titulo": "Serviços externos"
+              "celula": "Nome, email, marca, fase da marca, mensagem"
             },
             {
-              "texto": "O site é alojado num fornecedor externo e usa Google Fonts. As candidaturas, agendamentos e pagamentos são feitos em plataformas de terceiros, com as suas próprias políticas de privacidade."
+              "celula": "Responder ao teu pedido"
+            },
+            {
+              "celula": "Diligências pré-contratuais a teu pedido (al. b)"
+            },
+            {
+              "celula": "Formulário para empresas"
+            },
+            {
+              "celula": "Nome, empresa, cargo, email, telefone, tipo de empresa, mensagem"
+            },
+            {
+              "celula": "Responder e preparar a consultoria"
+            },
+            {
+              "celula": "Diligências pré-contratuais (al. b)"
+            },
+            {
+              "celula": "Candidatura ao Diagnóstico Alinhavar"
+            },
+            {
+              "celula": "Nome, email, telemóvel, Instagram, site, fase e faturação mensal da marca, respostas sobre o negócio"
+            },
+            {
+              "celula": "Avaliar a candidatura e marcar a sessão"
+            },
+            {
+              "celula": "Diligências pré-contratuais (al. b)"
+            },
+            {
+              "celula": "Candidatura ao Método FIBRA"
+            },
+            {
+              "celula": "Nome, email, telefone, função, Instagram, idade e faturação da marca, objetivos, dificuldades, preferência de pagamento e de início"
+            },
+            {
+              "celula": "Avaliar a candidatura e propor o acompanhamento"
+            },
+            {
+              "celula": "Diligências pré-contratuais (al. b)"
+            },
+            {
+              "celula": "Marcação da Consultoria Tafetá 360"
+            },
+            {
+              "celula": "Nome, email, marca, dia e hora, o que queres trabalhar"
+            },
+            {
+              "celula": "Marcar e preparar a sessão, enviar o formulário de preparação"
+            },
+            {
+              "celula": "Execução de contrato e diligências pré-contratuais (al. b)"
+            },
+            {
+              "celula": "Guia grátis"
+            },
+            {
+              "celula": "Nome e email"
+            },
+            {
+              "celula": "Enviar o guia e comunicações sobre estratégia para marcas de moda"
+            },
+            {
+              "celula": "Consentimento (al. a), que podes retirar a qualquer momento"
+            },
+            {
+              "celula": "Autodiagnóstico (opcional)"
+            },
+            {
+              "celula": "Nome, email, marca e as respostas ao questionário"
+            },
+            {
+              "celula": "Responder ao teu resultado"
+            },
+            {
+              "celula": "Consentimento (al. a)"
+            },
+            {
+              "celula": "Convite para palestras"
+            },
+            {
+              "celula": "Nome, entidade, email, telefone, dados do evento"
+            },
+            {
+              "celula": "Responder ao convite e preparar proposta"
+            },
+            {
+              "celula": "Diligências pré-contratuais (al. b)"
+            },
+            {
+              "celula": "Clientes"
+            },
+            {
+              "celula": "Dados de faturação e da prestação do serviço"
+            },
+            {
+              "celula": "Prestar o serviço, faturar e cumprir obrigações fiscais"
+            },
+            {
+              "celula": "Execução de contrato (al. b) e obrigação legal (al. c)"
+            },
+            {
+              "texto": "A calculadora de margem funciona apenas no teu navegador: os números que introduzes não são enviados nem guardados."
+            },
+            {
+              "texto": "Não tomo decisões exclusivamente automatizadas com efeitos jurídicos sobre ti, nem crio perfis para esse fim (art. 22.º RGPD). O resultado do autodiagnóstico é uma indicação, não uma decisão."
+            },
+            {
+              "texto": "Não peço categorias especiais de dados (saúde, origem étnica, convicções, entre outras). Se as incluíres numa mensagem, não serão usadas."
+            },
+            {
+              "titulo": "3. Durante quanto tempo"
+            },
+            {
+              "item": "Pedidos de contacto e candidaturas não concretizados: até 12 meses após o último contacto."
+            },
+            {
+              "item": "Clientes: durante a prestação do serviço e até 5 anos depois, para defesa de direitos em caso de litígio."
+            },
+            {
+              "item": "Documentos de faturação: 10 anos, prazo de conservação exigido pela lei fiscal."
+            },
+            {
+              "item": "Guia grátis e comunicações: até retirares o consentimento, ou até 24 meses sem interação."
+            },
+            {
+              "texto": "Terminados estes prazos, os dados são apagados ou anonimizados."
+            },
+            {
+              "titulo": "4. Quem trata os dados por mim (subcontratantes)"
+            },
+            {
+              "texto": "Recorro a prestadores que tratam dados apenas por minha conta e segundo as minhas instruções, com contrato nos termos do artigo 28.º do RGPD:"
+            },
+            {
+              "item": "Alojamento do site: [empresa de alojamento do site a preencher]."
+            },
+            {
+              "item": "Envio dos formulários por email: FormSubmit (formsubmit.co)."
+            },
+            {
+              "item": "Email, calendário e videochamadas: Google (Gmail, Google Calendar e Google Meet)."
+            },
+            {
+              "item": "Pagamentos da Lista de Fornecedores: SalesPark, que trata os dados de pagamento. Não tenho acesso aos dados do teu cartão."
+            },
+            {
+              "item": "Mensagens: WhatsApp (Meta), apenas se escolheres falar comigo por lá."
+            },
+            {
+              "item": "Tipos de letra: Google Fonts, que recebe o endereço IP do teu dispositivo para entregar as letras do site."
+            },
+            {
+              "texto": "Não vendo, não alugo e não cedo os teus dados a terceiros para fins comerciais. Só os comunico a autoridades quando a lei o exige."
+            },
+            {
+              "titulo": "5. Transferências para fora da União Europeia"
+            },
+            {
+              "texto": "Alguns destes prestadores (Google, Meta, FormSubmit) podem tratar dados nos Estados Unidos. Nesses casos, a transferência assenta na decisão de adequação da Comissão Europeia relativa ao Quadro de Privacidade de Dados UE-EUA, para as empresas certificadas, ou em cláusulas contratuais-tipo aprovadas pela Comissão (art. 46.º RGPD)."
+            },
+            {
+              "titulo": "6. Os teus direitos"
+            },
+            {
+              "texto": "Nos termos dos artigos 15.º a 22.º do RGPD, podes a qualquer momento:"
+            },
+            {
+              "item": "Aceder aos dados que tenho sobre ti;"
+            },
+            {
+              "item": "Retificar dados incorretos ou incompletos;"
+            },
+            {
+              "item": "Apagar os teus dados, quando não haja obrigação legal de os conservar;"
+            },
+            {
+              "item": "Limitar o tratamento;"
+            },
+            {
+              "item": "Opor-te ao tratamento baseado em interesse legítimo ou para comunicações;"
+            },
+            {
+              "item": "Portabilidade: receber os teus dados num formato estruturado;"
+            },
+            {
+              "item": "Retirar o consentimento, sem afetar o tratamento feito até aí."
+            },
+            {
+              "texto": "Para exercer qualquer direito, escreve para contacto@taniasilveira.pt. Respondo no prazo máximo de um mês, prorrogável nos termos do artigo 12.º do RGPD. O exercício dos direitos é gratuito."
+            },
+            {
+              "texto": "Tens ainda o direito de apresentar reclamação à autoridade de controlo: Comissão Nacional de Proteção de Dados (CNPD), Av. D. Carlos I, 134, 1.º, 1200-651 Lisboa, www.cnpd.pt."
+            },
+            {
+              "titulo": "7. Menores"
+            },
+            {
+              "texto": "Os serviços destinam-se a profissionais e empresas. Não recolho intencionalmente dados de menores de 13 anos, idade mínima para o consentimento em serviços da sociedade da informação em Portugal (art. 16.º da Lei n.º 58/2019)."
+            },
+            {
+              "titulo": "8. Segurança"
+            },
+            {
+              "texto": "O site usa ligação cifrada (HTTPS). O acesso aos dados está limitado a mim e aos prestadores indicados, com palavras-passe fortes e verificação em dois passos sempre que disponível. Em caso de violação de dados com risco para ti, comunico-a à CNPD e, quando exigido, a ti, nos termos dos artigos 33.º e 34.º do RGPD."
+            },
+            {
+              "titulo": "9. Cookies"
+            },
+            {
+              "texto": "Cookies são pequenos ficheiros guardados no teu dispositivo. Nos termos da Lei n.º 41/2004, só uso sem consentimento os estritamente necessários ao funcionamento do site."
+            },
+            {
+              "item": "Necessários: os que o WordPress e o alojamento usam para o site funcionar e ser seguro. Não precisam de consentimento."
+            },
+            {
+              "item": "Estatística: se o site usar Google Analytics, só é ativado depois de aceitares no aviso de cookies. Podes recusar sem perder acesso ao site."
+            },
+            {
+              "item": "Conteúdos externos: Google Fonts e os vídeos do site são servidos sem cookies de publicidade."
+            },
+            {
+              "texto": "Podes apagar ou bloquear cookies nas definições do teu navegador e mudar a tua escolha a qualquer momento no aviso de cookies."
+            },
+            {
+              "titulo": "10. Informação ao consumidor"
+            },
+            {
+              "texto": "Livro de Reclamações Eletrónico: www.livroreclamacoes.pt (Decreto-Lei n.º 156/2005, na redação atual)."
+            },
+            {
+              "texto": "Resolução alternativa de litígios: em caso de litígio de consumo, podes recorrer a uma entidade de resolução alternativa de litígios. Mais informação no Portal do Consumidor, www.consumidor.gov.pt (Lei n.º 144/2015, de 8 de setembro)."
+            },
+            {
+              "titulo": "11. Alterações"
+            },
+            {
+              "texto": "Esta política pode ser atualizada. A data no topo indica a última versão. Alterações relevantes são comunicadas no site."
             }
           ]
         }
       ],
       "ligacoes": [
-        "/contacto/",
-        "https://wa.me/351936582165?text=Ol%C3%A1%20T%C3%A2nia%2C%20vim%20pelo%20site."
+        "https://wa.me/351936582165?text=Ol%C3%A1%20T%C3%A2nia%2C%20vim%20pelo%20site.",
+        "https://www.cnpd.pt",
+        "https://www.consumidor.gov.pt",
+        "https://www.livroreclamacoes.pt"
       ],
       "dados_estruturados": {
         "@context": "https://schema.org",
