@@ -4883,7 +4883,7 @@
       "caminho": "/informacao-legal/",
       "url": "https://taniasilveira.pt/informacao-legal/",
       "titulo_seo": "Informação legal · Tânia Silveira",
-      "descricao_seo": "Identificação de Tânia Silveira, Livro de Reclamações Eletrónico e entidades de resolução alternativa de litígios de consumo.",
+      "descricao_seo": "Identificação de Tânia Silveira nos termos do Decreto-Lei n.º 7/2004, Livro de Reclamações Eletrónico, resolução alternativa de litígios e propriedade intelectual.",
       "seccoes": [
         {
           "tipo": "page-head",
@@ -4896,43 +4896,70 @@
               "texto": "Última atualização: 1 de dezembro de 2026"
             },
             {
-              "titulo": "Identificação"
+              "texto": "Esta página reúne a informação de identificação exigida pelo Decreto-Lei n.º 7/2004, de 7 de janeiro, que regula o comércio eletrónico, e pela restante legislação aplicável à prestação de serviços a consumidores."
             },
             {
-              "texto": "Tânia SilveiraNIF: [NIF a preencher]Morada: [morada fiscal a preencher], Guimarães, PortugalEmail: contacto@taniasilveira.ptWhatsApp: +351 936 582 165Atividade: consultoria estratégica para marcas de moda e empresas têxteis"
+              "titulo": "1. Identificação do prestador de serviços"
             },
             {
-              "titulo": "Livro de Reclamações Eletrónico"
+              "texto": "Nome: Tânia SilveiraNIF: 248208012Morada: Rua de Santo André, n.º 223, 4810-846 Serzedo, GuimarãesEmail: contacto@taniasilveira.ptWebsite: taniasilveira.pt"
             },
             {
-              "texto": "Nos termos do Decreto-Lei n.º 156/2005, de 15 de setembro, na redação atual, podes apresentar reclamação no Livro de Reclamações Eletrónico: www.livroreclamacoes.pt."
+              "texto": "A atividade é exercida por pessoa singular, como trabalhadora independente com atividade aberta junto da Autoridade Tributária. Não existe sociedade comercial constituída, pelo que não se aplicam os elementos de identificação próprios das sociedades, como o número de matrícula na Conservatória do Registo Comercial e o capital social."
             },
             {
-              "titulo": "Resolução alternativa de litígios de consumo"
+              "titulo": "2. Atividade"
             },
             {
-              "texto": "Nos termos da Lei n.º 144/2015, de 8 de setembro, em caso de litígio de consumo podes recorrer a uma das seguintes entidades:"
+              "texto": "Consultoria estratégica para marcas de moda e empresas têxteis: diagnóstico, consultoria e acompanhamento estratégico (Diagnóstico Alinhavar, Consultoria Tafetá 360, Método FIBRA e consultoria para empresas), palestras e formação, e conteúdos digitais como a Lista Estratégica de Fornecedores."
             },
             {
-              "item": "CIAB · Centro de Informação, Mediação e Arbitragem de Consumo (Tribunal Arbitral de Consumo), Braga, www.ciab.pt"
+              "titulo": "3. Contactos"
             },
             {
-              "item": "CNIACC · Centro Nacional de Informação e Arbitragem de Conflitos de Consumo, www.cniacc.pt"
+              "texto": "Pedidos de informação, apoio, exercício de direitos de proteção de dados ou reclamações: contacto@taniasilveira.pt · WhatsApp +351 936 582 165."
             },
             {
-              "texto": "Mais informação no Portal do Consumidor: www.consumidor.gov.pt."
+              "texto": "Respondo em média em 48 horas, em dias úteis."
             },
             {
-              "titulo": "Documentos"
+              "titulo": "4. Livro de Reclamações Eletrónico"
             },
             {
-              "item": "Política de privacidade"
+              "texto": "Nos termos do Decreto-Lei n.º 156/2005, de 15 de setembro, na redação do Decreto-Lei n.º 74/2017, de 21 de junho, está disponível o Livro de Reclamações em formato eletrónico: www.livroreclamacoes.pt."
             },
             {
-              "item": "Política de cookies"
+              "titulo": "5. Resolução alternativa de litígios"
             },
             {
-              "item": "Termos e condições"
+              "texto": "Em caso de litígio de consumo, podes recorrer a uma entidade de resolução alternativa de litígios de consumo, nos termos da Lei n.º 144/2015, de 8 de setembro."
+            },
+            {
+              "texto": "Não aderi voluntariamente a nenhum centro de arbitragem de conflitos de consumo. Nos litígios de consumo de reduzido valor económico, quando o consumidor opte expressamente por os submeter a um tribunal arbitral de um centro de arbitragem de conflitos de consumo legalmente autorizado, fico vinculada a essa arbitragem, nos termos da lei."
+            },
+            {
+              "texto": "Para a área de Guimarães, o centro competente é o CIAB · Tribunal Arbitral de Consumo, em Braga (www.ciab.pt). A lista completa das entidades, com a área geográfica e o âmbito de cada uma, está no Portal do Consumidor: www.consumidor.gov.pt."
+            },
+            {
+              "titulo": "6. Condições de contratação"
+            },
+            {
+              "texto": "As condições aplicáveis aos serviços e produtos constam dos Termos e condições, disponíveis no website e aceites no momento da candidatura, marcação ou compra."
+            },
+            {
+              "titulo": "7. Proteção de dados"
+            },
+            {
+              "texto": "O tratamento de dados pessoais está descrito na Política de privacidade e na Política de cookies."
+            },
+            {
+              "titulo": "8. Propriedade intelectual"
+            },
+            {
+              "texto": "Os conteúdos do website e dos serviços, nomeadamente textos, imagens, vídeos, métodos, guias, ferramentas, gravações de sessões, materiais de apoio e elementos gráficos, são propriedade de Tânia Silveira ou de terceiros que autorizaram a sua utilização, e estão protegidos pela legislação sobre direitos de autor."
+            },
+            {
+              "texto": "Não é permitida a reprodução, distribuição, comunicação pública, partilha de acessos, revenda ou utilização para fins comerciais, no todo ou em parte, sem autorização prévia e escrita."
             }
           ]
         }
@@ -4941,9 +4968,9 @@
         "/politica-de-cookies/",
         "/politica-de-privacidade/",
         "/termos-e-condicoes/",
+        "https://taniasilveira.pt",
         "https://wa.me/351936582165?text=Ol%C3%A1%20T%C3%A2nia%2C%20vim%20pelo%20site.",
         "https://www.ciab.pt",
-        "https://www.cniacc.pt",
         "https://www.consumidor.gov.pt",
         "https://www.livroreclamacoes.pt"
       ],
@@ -5715,7 +5742,7 @@
               "titulo": "1. Responsável pelo tratamento"
             },
             {
-              "texto": "Tânia SilveiraNIF: [NIF a preencher]Morada: [morada fiscal a preencher], Guimarães, PortugalEmail: contacto@taniasilveira.pt"
+              "texto": "Tânia SilveiraNIF: 248208012Morada: Rua de Santo André, n.º 223, 4810-846 Serzedo, GuimarãesEmail: contacto@taniasilveira.pt"
             },
             {
               "texto": "Não está nomeado encarregado de proteção de dados, por não ser obrigatório nos termos do artigo 37.º do RGPD. Qualquer questão sobre os teus dados é tratada diretamente através do email acima."
@@ -6168,7 +6195,7 @@
               "texto": "Última atualização: 1 de dezembro de 2026"
             },
             {
-              "texto": "Estes termos regulam a utilização de taniasilveira.pt e a contratação dos serviços e produtos de Tânia Silveira (NIF [NIF a preencher]). Ao usar o site ou contratar um serviço, aceitas estes termos."
+              "texto": "Estes termos regulam a utilização de taniasilveira.pt e a contratação dos serviços e produtos de Tânia Silveira (NIF 248208012). Ao usar o site ou contratar um serviço, aceitas estes termos."
             },
             {
               "titulo": "1. Serviços"

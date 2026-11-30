@@ -1409,8 +1409,8 @@ write("/obrigada/", p, None)
 # Dados legais do responsável. PREENCHER antes de publicar.
 LEGAL = {
     "nome": "Tânia Silveira",
-    "nif": "[NIF a preencher]",
-    "morada": "[morada fiscal a preencher], Guimarães, Portugal",
+    "nif": "248208012",
+    "morada": "Rua de Santo André, n.º 223, 4810-846 Serzedo, Guimarães",
     "email": EMAIL_AGENDA,
     "alojamento": "[empresa de alojamento do site a preencher]",
     "atualizado": "1 de dezembro de 2026",
@@ -1551,14 +1551,29 @@ legal_page("/termos-e-condicoes/", "Termos e condições", "Termos e <em>condiç
 <h2>11. Lei aplicável e litígios</h2><p>Aplica-se a lei portuguesa. Em caso de litígio de consumo, podes recorrer ao Livro de Reclamações Eletrónico ou a uma entidade de resolução alternativa de litígios, indicadas na página de <a href="/informacao-legal/">informação legal</a>. Fora desses casos, é competente o tribunal da comarca de Braga, sem prejuízo das regras legais imperativas.</p>""")
 
 legal_page("/informacao-legal/", "Informação legal", "Informação <em>legal</em>",
-    "Identificação de Tânia Silveira, Livro de Reclamações Eletrónico e entidades de resolução alternativa de litígios de consumo.",
-    f"""<h2>Identificação</h2><p>{L['nome']}<br>NIF: {L['nif']}<br>Morada: {L['morada']}<br>Email: <a href="mailto:{L['email']}">{L['email']}</a><br>WhatsApp: +351 936 582 165<br>Atividade: consultoria estratégica para marcas de moda e empresas têxteis</p>
-<h2>Livro de Reclamações Eletrónico</h2><p>Nos termos do Decreto-Lei n.º 156/2005, de 15 de setembro, na redação atual, podes apresentar reclamação no Livro de Reclamações Eletrónico: <a href="https://www.livroreclamacoes.pt" target="_blank" rel="noopener">www.livroreclamacoes.pt</a>.</p>
-<h2>Resolução alternativa de litígios de consumo</h2><p>Nos termos da Lei n.º 144/2015, de 8 de setembro, em caso de litígio de consumo podes recorrer a uma das seguintes entidades:</p>
-<ul><li><b>CIAB · Centro de Informação, Mediação e Arbitragem de Consumo</b> (Tribunal Arbitral de Consumo), Braga, <a href="https://www.ciab.pt" target="_blank" rel="noopener">www.ciab.pt</a></li>
-<li><b>CNIACC · Centro Nacional de Informação e Arbitragem de Conflitos de Consumo</b>, <a href="https://www.cniacc.pt" target="_blank" rel="noopener">www.cniacc.pt</a></li></ul>
-<p>Mais informação no Portal do Consumidor: <a href="https://www.consumidor.gov.pt" target="_blank" rel="noopener">www.consumidor.gov.pt</a>.</p>
-<h2>Documentos</h2><ul><li><a href="/politica-de-privacidade/">Política de privacidade</a></li><li><a href="/politica-de-cookies/">Política de cookies</a></li><li><a href="/termos-e-condicoes/">Termos e condições</a></li></ul>""")
+    "Identificação de Tânia Silveira nos termos do Decreto-Lei n.º 7/2004, Livro de Reclamações Eletrónico, resolução alternativa de litígios e propriedade intelectual.",
+    f"""<p>Esta página reúne a informação de identificação exigida pelo Decreto-Lei n.º 7/2004, de 7 de janeiro, que regula o comércio eletrónico, e pela restante legislação aplicável à prestação de serviços a consumidores.</p>
+<h2>1. Identificação do prestador de serviços</h2>
+<p>Nome: {L['nome']}<br>NIF: {L['nif']}<br>Morada: {L['morada']}<br>Email: <a href="mailto:{L['email']}">{L['email']}</a><br>Website: <a href="https://taniasilveira.pt">taniasilveira.pt</a></p>
+<p>A atividade é exercida por pessoa singular, como trabalhadora independente com atividade aberta junto da Autoridade Tributária. Não existe sociedade comercial constituída, pelo que não se aplicam os elementos de identificação próprios das sociedades, como o número de matrícula na Conservatória do Registo Comercial e o capital social.</p>
+<h2>2. Atividade</h2>
+<p>Consultoria estratégica para marcas de moda e empresas têxteis: diagnóstico, consultoria e acompanhamento estratégico (Diagnóstico Alinhavar, Consultoria Tafetá 360, Método FIBRA e consultoria para empresas), palestras e formação, e conteúdos digitais como a Lista Estratégica de Fornecedores.</p>
+<h2>3. Contactos</h2>
+<p>Pedidos de informação, apoio, exercício de direitos de proteção de dados ou reclamações: <a href="mailto:{L['email']}">{L['email']}</a> · WhatsApp +351 936 582 165.</p>
+<p>Respondo em média em 48 horas, em dias úteis.</p>
+<h2>4. Livro de Reclamações Eletrónico</h2>
+<p>Nos termos do Decreto-Lei n.º 156/2005, de 15 de setembro, na redação do Decreto-Lei n.º 74/2017, de 21 de junho, está disponível o Livro de Reclamações em formato eletrónico: <a href="https://www.livroreclamacoes.pt" target="_blank" rel="noopener">www.livroreclamacoes.pt</a>.</p>
+<h2>5. Resolução alternativa de litígios</h2>
+<p>Em caso de litígio de consumo, podes recorrer a uma entidade de resolução alternativa de litígios de consumo, nos termos da Lei n.º 144/2015, de 8 de setembro.</p>
+<p>Não aderi voluntariamente a nenhum centro de arbitragem de conflitos de consumo. Nos litígios de consumo de reduzido valor económico, quando o consumidor opte expressamente por os submeter a um tribunal arbitral de um centro de arbitragem de conflitos de consumo legalmente autorizado, fico vinculada a essa arbitragem, nos termos da lei.</p>
+<p>Para a área de Guimarães, o centro competente é o <b>CIAB · Tribunal Arbitral de Consumo</b>, em Braga (<a href="https://www.ciab.pt" target="_blank" rel="noopener">www.ciab.pt</a>). A lista completa das entidades, com a área geográfica e o âmbito de cada uma, está no Portal do Consumidor: <a href="https://www.consumidor.gov.pt" target="_blank" rel="noopener">www.consumidor.gov.pt</a>.</p>
+<h2>6. Condições de contratação</h2>
+<p>As condições aplicáveis aos serviços e produtos constam dos <a href="/termos-e-condicoes/">Termos e condições</a>, disponíveis no website e aceites no momento da candidatura, marcação ou compra.</p>
+<h2>7. Proteção de dados</h2>
+<p>O tratamento de dados pessoais está descrito na <a href="/politica-de-privacidade/">Política de privacidade</a> e na <a href="/politica-de-cookies/">Política de cookies</a>.</p>
+<h2>8. Propriedade intelectual</h2>
+<p>Os conteúdos do website e dos serviços, nomeadamente textos, imagens, vídeos, métodos, guias, ferramentas, gravações de sessões, materiais de apoio e elementos gráficos, são propriedade de {L['nome']} ou de terceiros que autorizaram a sua utilização, e estão protegidos pela legislação sobre direitos de autor.</p>
+<p>Não é permitida a reprodução, distribuição, comunicação pública, partilha de acessos, revenda ou utilização para fins comerciais, no todo ou em parte, sem autorização prévia e escrita.</p>""")
 
 # 404
 p = head("/404.html", "Página não encontrada · Tânia Silveira", "Esta página não existe.", [], noindex=True)
