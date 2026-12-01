@@ -294,12 +294,16 @@
 /* Fases dinâmicas (marcas / empresas) */
 (function () {
   document.querySelectorAll('[data-fase]').forEach(function (box) {
-    var tabs = box.querySelectorAll('.fase-tab');
+    var tabs = box.querySelectorAll('.fase-tab, .fk[data-g]');
     tabs.forEach(function (t) {
-      t.addEventListener('click', function () {
+      function pick() {
         tabs.forEach(function (x) { x.setAttribute('aria-pressed', x === t ? 'true' : 'false'); });
         box.querySelectorAll('.fase-grp').forEach(function (g) { g.hidden = g.getAttribute('data-g') !== t.getAttribute('data-g'); });
-      });
+        var f = box.querySelector('.fk-fase');
+        if (f && t.classList.contains('fk')) { var r = f.getBoundingClientRect(); if (r.top > innerHeight * 0.7 || r.top < 0) window.scrollTo({ top: scrollY + r.top - 110, behavior: 'smooth' }); }
+      }
+      t.addEventListener('click', pick);
+      t.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); pick(); } });
     });
     box.querySelectorAll('.fase-grp').forEach(function (g) {
       var chips = g.querySelectorAll('.fase-chip');

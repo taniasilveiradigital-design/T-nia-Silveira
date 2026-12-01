@@ -346,18 +346,12 @@
             },
             {
               "texto": "Começa sempre por uma consultoria · Depois, um plano à medida"
-            }
-          ]
-        },
-        {
-          "tipo": "seccao",
-          "id": "marcas",
-          "conteudo": [
-            {
-              "titulo": "O problema muda de forma. A raiz é a mesma."
             },
             {
-              "texto": "Escolhe o teu caso e a tua fase. Eu digo-te por onde começar. Ou faz o autodiagnóstico em 2 minutos."
+              "subtitulo": "O problema muda de forma. A raiz é a mesma."
+            },
+            {
+              "texto": "Escolhe a tua fase. Eu digo-te por onde começar. Ou faz o autodiagnóstico em 2 minutos."
             },
             {
               "subtitulo": "Tenho a ideia, falta o caminho."
@@ -396,6 +390,9 @@
               "texto": "Por onde começar: Método FIBRA"
             },
             {
+              "texto": "Ver tudo para marcas de moda →"
+            },
+            {
               "subtitulo": "Produzimos muito, a margem não aparece."
             },
             {
@@ -430,13 +427,10 @@
             },
             {
               "texto": "Por onde começar: Consultoria de processos e decisão"
-            }
-          ]
-        },
-        {
-          "tipo": "alt",
-          "id": null,
-          "conteudo": [
+            },
+            {
+              "texto": "Ver tudo para empresas têxteis →"
+            },
             {
               "titulo": "Quanto ganhas, de verdade, em cada peça?"
             },
