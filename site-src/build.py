@@ -376,20 +376,21 @@ home += f"""
 <h2>Com quem <em>trabalho.</em></h2>
 <p class="lead" style="margin:0 auto">Marcas de moda e empresas têxteis têm problemas diferentes. A forma de trabalhar também é diferente.</p></div>
 <div class="forks">
-<div class="fk rise" data-g="marca" role="button" tabindex="0" aria-pressed="true">
+<div class="fk rise" data-g="marca" role="button" tabindex="0" aria-haspopup="dialog">
 <div class="fk-img">{pic("moodboard-colecao-moda", "Moodboards e esboços de coleção", sizes="(max-width:860px) 92vw, 46vw")}</div>
 <div class="fk-body"><span class="tag">Caminho 01</span><h3>Tenho uma <em>marca de moda</em></h3>
 <p class="who">Lideras a marca e decides tudo, com ou sem equipa.</p>
 <ul><li>Começar uma marca com base</li><li>Coleção, preço e margem</li><li>Posicionamento e decisão</li></ul>
 <p class="svcs">Diagnóstico Alinhavar · Tafetá 360 · Método FIBRA · Lista de Fornecedores</p>
-<span class="btn">Ver as fases da marca ↓</span></div></div>
-<div class="fk dark rise" data-g="empresa" role="button" tabindex="0" aria-pressed="false">
+<span class="btn">Ver as fases da marca</span></div></div>
+<div class="fk dark rise" data-g="empresa" role="button" tabindex="0" aria-haspopup="dialog">
 <div class="fk-img">{pic("mostruario-tecidos-ficha-tecnica", "Mostruário de tecidos e esboços técnicos", sizes="(max-width:860px) 92vw, 46vw")}</div>
 <div class="fk-body"><span class="tag">Caminho 02</span><h3>Tenho uma <em>empresa têxtil</em></h3>
 <p class="who">Fábrica, confeção, empresa têxtil ou retalho, com equipa e operação montada.</p>
 <ul><li>Produto, custo e preço</li><li>Mercado, clientes e posicionamento</li><li>Processos, decisão e IA</li></ul>
 <p class="svcs">Começa sempre por uma consultoria · Depois, um plano à medida</p>
-<span class="btn light">Ver as fases da empresa ↓</span></div></div></div>
+<span class="btn light">Ver as fases da empresa</span></div></div></div>
+<div class="fk-modal" hidden role="dialog" aria-modal="true" aria-label="Em que fase estás?"><div class="fk-modal-box"><button type="button" class="fk-close" aria-label="Fechar">×</button>
 <div class="fase fk-fase">
 <div class="fase-head"><span class="eyebrow">Em que fase estás?</span><h3>O problema muda de forma. <em>A raiz é a mesma.</em></h3><p>Escolhe a tua fase. Eu digo-te por onde começar. Ou <a class="link" href="/autodiagnostico/">faz o autodiagnóstico em 2 minutos</a>.</p></div>
 <div class="fase-grp" data-g="marca"><div class="fase-chips"><button type="button" class="fase-chip" aria-pressed="true" data-i="0"><span>01</span>A ideia</button><button type="button" class="fase-chip" aria-pressed="false" data-i="1"><span>02</span>Vendo pouco</button><button type="button" class="fase-chip" aria-pressed="false" data-i="2"><span>03</span>Quero afinar</button><button type="button" class="fase-chip" aria-pressed="false" data-i="3"><span>04</span>Virei o gargalo</button></div><div class="fase-panel" data-i="0"><span class="fase-n">01</span><div><h3>Tenho a ideia, falta o caminho.</h3><p>Queres criar a marca ou começar a vender e não sabes por onde pegar: fornecedores, quantidades, preço. Começa com base, não com pressa.</p><p class="fase-rec"><b>Por onde começar:</b> Lista de Fornecedores</p><a class="btn" href="/lista-estrategica-de-fornecedores/">Começar certo →</a></div></div><div class="fase-panel" data-i="1" hidden><span class="fase-n">02</span><div><h3>Já vendo, mas fica pouco.</h3><p>Trabalhas o dia inteiro, dependes de descontos e no fim do mês a conta não fecha. O problema está na margem ou no produto. Vamos encontrá-lo.</p><p class="fase-rec"><b>Por onde começar:</b> Diagnóstico Alinhavar</p><a class="btn" href="/diagnostico-alinhavar/">Encontrar o gargalo →</a></div></div><div class="fase-panel" data-i="2" hidden><span class="fase-n">03</span><div><h3>Vendo bem, quero afinar.</h3><p>A base está feita e a marca vende. Falta precisão: produto, margem e estratégia comercial afinados para crescer sem desperdício.</p><p class="fase-rec"><b>Por onde começar:</b> Consultoria Tafetá 360</p><a class="btn" href="/consultoria-tafeta-360/">Afinar com a Tafetá 360 →</a></div></div><div class="fase-panel" data-i="3" hidden><span class="fase-n">04</span><div><h3>Cresci e virei o gargalo.</h3><p>A marca vende, mas depende de ti para tudo. Cresceu e ficou pesada. Precisas de estrutura para escalar sem perder o controlo.</p><p class="fase-rec"><b>Por onde começar:</b> Método FIBRA</p><a class="btn" href="/metodo-fibra/">Estruturar para escalar →</a></div></div>
@@ -416,6 +417,7 @@ home += f"""
 </div>
 </form>
 </div>
+</div></div>
 </div></section>
 {THREAD}
 

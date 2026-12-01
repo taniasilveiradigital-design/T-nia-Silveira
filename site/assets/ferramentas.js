@@ -295,16 +295,28 @@
 (function () {
   document.querySelectorAll('[data-fase]').forEach(function (box) {
     var tabs = box.querySelectorAll('.fase-tab, .fk[data-g]');
+    var modal = box.querySelector('.fk-modal'), last = null;
+    function show(key) {
+      tabs.forEach(function (x) { if (x.classList.contains('fase-tab')) x.setAttribute('aria-pressed', x.getAttribute('data-g') === key ? 'true' : 'false'); });
+      box.querySelectorAll('.fase-grp').forEach(function (g) { g.hidden = g.getAttribute('data-g') !== key; });
+    }
+    function close() { if (!modal || modal.hidden) return; modal.hidden = true; document.documentElement.classList.remove('fk-lock'); if (last) last.focus(); }
     tabs.forEach(function (t) {
       function pick() {
-        tabs.forEach(function (x) { x.setAttribute('aria-pressed', x === t ? 'true' : 'false'); });
-        box.querySelectorAll('.fase-grp').forEach(function (g) { g.hidden = g.getAttribute('data-g') !== t.getAttribute('data-g'); });
-        var f = box.querySelector('.fk-fase');
-        if (f && t.classList.contains('fk')) { var r = f.getBoundingClientRect(); if (r.top > innerHeight * 0.7 || r.top < 0) window.scrollTo({ top: scrollY + r.top - 110, behavior: 'smooth' }); }
+        show(t.getAttribute('data-g'));
+        if (modal && t.classList.contains('fk')) {
+          last = t; modal.hidden = false; document.documentElement.classList.add('fk-lock');
+          modal.querySelector('.fk-modal-box').scrollTop = 0; modal.querySelector('.fk-close').focus();
+        }
       }
       t.addEventListener('click', pick);
       t.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); pick(); } });
     });
+    if (modal) {
+      modal.querySelector('.fk-close').addEventListener('click', close);
+      modal.addEventListener('click', function (ev) { if (ev.target === modal) close(); });
+      document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') close(); });
+    }
     box.querySelectorAll('.fase-grp').forEach(function (g) {
       var chips = g.querySelectorAll('.fase-chip');
       chips.forEach(function (c) {

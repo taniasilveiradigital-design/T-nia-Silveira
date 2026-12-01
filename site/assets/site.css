@@ -982,12 +982,8 @@ footer p{font-size:inherit;color:inherit}
 .fase-n,.fase-chip span{font-variant-numeric:lining-nums}
 /* caminhos: escolher o cartão abre as fases e a conta */
 .fk[data-g]{cursor:pointer;position:relative}
-.fk[data-g][aria-pressed="true"]{box-shadow:0 0 0 3px var(--terra)}
-.fk[data-g][aria-pressed="false"]{opacity:.72}
-.fk[data-g][aria-pressed="false"]:hover{opacity:1}
-.fk[data-g][aria-pressed="true"]::after{content:"";position:absolute;left:50%;bottom:-14px;width:24px;height:24px;background:var(--terra);transform:translateX(-50%) rotate(45deg);z-index:-1}
 .fk[data-g]:focus-visible{outline:2px solid var(--terra);outline-offset:4px}
-.fk-fase{max-width:none;margin:34px 0 0;background:var(--white);border:1px solid var(--line);border-top:3px solid var(--terra);padding:clamp(24px,4vw,46px)}
+.fk-fase{max-width:none;margin:0;background:var(--white);border:1px solid var(--line);border-top:3px solid var(--terra);padding:clamp(24px,4vw,46px)}
 .fase-head{text-align:center;max-width:720px;margin:0 auto 22px}
 .fase-head h3{font-size:clamp(28px,3.4vw,44px);margin:6px 0 10px}
 .fase-head h3 em{color:var(--terra)}
@@ -995,3 +991,15 @@ footer p{font-size:inherit;color:inherit}
 .fk-fase .fase-panel{border:1px solid var(--line);border-top:3px solid var(--terra);background:var(--paper2,#f4ece4)}
 .fase-more{text-align:center;margin:18px 0 0}
 .fk-calc{margin-top:22px;background:var(--paper2,#f4ece4);border:1px solid var(--line);padding:clamp(24px,4vw,46px)}
+/* janela das fases */
+.fk-modal{position:fixed;inset:0;z-index:2000;background:rgba(28,18,13,.72);display:flex;align-items:flex-start;justify-content:center;padding:clamp(12px,4vh,48px) 12px;animation:fkFade .25s ease}
+.fk-modal[hidden]{display:none}
+.fk-modal-box{position:relative;width:min(1040px,100%);max-height:calc(100vh - 2*clamp(12px,4vh,48px));overflow:auto;background:var(--paper,#faf6f1);box-shadow:0 40px 80px rgba(0,0,0,.45);animation:fkUp .3s ease;overscroll-behavior:contain}
+.fk-modal .fk-fase{border:0;border-top:3px solid var(--terra)}
+.fk-modal .fk-calc{margin:0;border:0;border-top:1px solid var(--line)}
+.fk-close{position:sticky;top:0;float:right;z-index:2;width:48px;height:48px;margin:8px 8px -56px 0;border:0;background:var(--brown);color:#fff;font:400 30px/1 var(--sans);cursor:pointer}
+.fk-close:hover{background:var(--terra)}
+html.fk-lock,html.fk-lock body{overflow:hidden}
+@keyframes fkFade{from{opacity:0}to{opacity:1}}
+@keyframes fkUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@media (max-width:620px){.fk-modal{padding:0}.fk-modal-box{max-height:100vh;height:100%}}
