@@ -6303,46 +6303,46 @@
           "id": null,
           "conteudo": [
             {
-              "subtitulo": "Lista Estratégica de Fornecedores"
+              "subtitulo": "Lista de Fornecedores"
             },
             {
               "texto": "Acesso digital · desde 49 €"
             },
             {
-              "texto": "Contactos do setor têxtil para revenda e para criar produto próprio, organizados por categoria. Para quem tem a ideia e precisa de saber com quem avançar."
+              "texto": "Contactos do setor têxtil para avançares com quem sabe produzir."
             },
             {
-              "item": "Revenda e Marca do Zero"
+              "item": "Organizada por categoria"
             },
             {
-              "item": "Tecidos, malhas, confeções, estampados, etiquetas"
+              "item": "Revenda e produção própria"
             },
             {
-              "item": "6 meses de acesso"
+              "item": "Acesso imediato"
             },
             {
-              "item": "Combo com 1 hora comigo"
+              "item": "Opção com 1 hora comigo"
             },
             {
               "subtitulo": "Diagnóstico Alinhavar"
             },
             {
-              "texto": "30 minutos · sessão gratuita"
+              "texto": "30 minutos · gratuito"
             },
             {
-              "texto": "Uma sessão para nomear o que trava a tua marca: produto, margem, posicionamento ou decisão. Sais a saber o que decidir primeiro."
+              "texto": "Uma conversa para perceber o que está a travar o teu negócio."
             },
             {
               "item": "Candidatura antes da sessão"
             },
             {
-              "item": "Leitura do estado da marca"
+              "item": "Leitura do momento atual"
             },
             {
-              "item": "O gargalo real, nomeado"
+              "item": "O ponto onde tudo trava"
             },
             {
-              "item": "O próximo passo, por ordem"
+              "item": "O próximo passo"
             },
             {
               "subtitulo": "Consultoria Tafetá 360"
@@ -6351,13 +6351,16 @@
               "texto": "2 horas + 1 hora de seguimento"
             },
             {
-              "texto": "Para marcas de moda e empresas têxteis que querem afinar o negócio com precisão, sem um acompanhamento longo."
+              "texto": "Uma intervenção pontual para afinar o que já existe."
             },
             {
-              "item": "2 horas de consultoria"
+              "item": "Formulário antes da sessão"
             },
             {
-              "item": "O que corrigir, por prioridades"
+              "item": "Duas horas de trabalho comigo"
+            },
+            {
+              "item": "Prioridades claras"
             },
             {
               "item": "Seguimento ao fim de um mês"
@@ -6366,61 +6369,64 @@
               "subtitulo": "Método FIBRA"
             },
             {
-              "texto": "6 meses · 12 sessões 1:1 · por candidatura"
+              "texto": "6 meses · por candidatura"
             },
             {
-              "texto": "Seis meses lado a lado para estruturar o negócio, seja uma marca de moda ou uma empresa têxtil."
+              "texto": "Acompanhamento lado a lado para estruturar o negócio."
             },
             {
-              "item": "12 sessões 1:1"
-            },
-            {
-              "item": "Mentalidade, produto e digital"
+              "item": "Sessões 1:1 regulares"
             },
             {
               "item": "Acompanhamento entre sessões"
             },
             {
+              "item": "Ritmo adaptado a ti"
+            },
+            {
+              "item": "Decisões com critério"
+            },
+            {
               "subtitulo": "Consultoria para empresas"
             },
             {
-              "texto": "Consultoria inicial · plano sob proposta"
+              "texto": "Sob proposta"
             },
             {
-              "texto": "Para fábricas, confeções, empresas têxteis e retalho. Primeiro conheço a empresa por dentro, depois proponho o plano."
+              "texto": "Para empresas que querem crescer com estrutura."
             },
             {
-              "item": "Produto, custo e preço"
+              "item": "Conversa inicial"
             },
             {
-              "item": "Mercado e posicionamento"
+              "item": "Leitura da empresa por dentro"
             },
             {
-              "item": "Processos, decisão e IA"
+              "item": "Plano à medida"
             },
             {
-              "item": "Acompanho a execução"
+              "item": "Acompanhamento da execução"
             },
             {
               "subtitulo": "Palestras e formação"
             },
             {
-              "texto": "Palestra, workshop, aula ou equipa"
+              "texto": "Presencial ou online"
             },
             {
-              "texto": "Para eventos, escolas, associações e equipas de empresas têxteis. Casos reais do chão de fábrica, sem teoria."
+              "texto": "Sessões para eventos, escolas e equipas."
             },
             {
-              "item": "5 temas, adaptados ao público"
+              "item": "Adaptadas ao público"
             },
             {
-              "item": "Presencial ou online"
+              "item": "Casos reais"
             },
             {
-              "item": "Workshops práticos com números reais"
+              "item": "Formatos curtos ou longos"
             },
             {
-              "item": "Formação à medida para equipas"
+              "item": "Formação à medida"
             }
           ]
         },
@@ -6476,7 +6482,7 @@
         "/diagnostico-alinhavar/candidatura/",
         "/empresas/#pedido",
         "/lista-estrategica-de-fornecedores/",
-        "/metodo-fibra/",
+        "/metodo-fibra/candidatura/",
         "/palestras/#pedido",
         "https://wa.me/351936582165?text=Ol%C3%A1%20T%C3%A2nia%2C%20vim%20pelo%20site."
       ],
@@ -6506,7 +6512,7 @@
               {
                 "@type": "ListItem",
                 "position": 1,
-                "name": "Lista Estratégica de Fornecedores",
+                "name": "Lista de Fornecedores",
                 "url": "https://taniasilveira.pt/lista-estrategica-de-fornecedores/"
               },
               {
@@ -6525,7 +6531,7 @@
                 "@type": "ListItem",
                 "position": 4,
                 "name": "Método FIBRA",
-                "url": "https://taniasilveira.pt/metodo-fibra/"
+                "url": "https://taniasilveira.pt/metodo-fibra/candidatura/"
               },
               {
                 "@type": "ListItem",
