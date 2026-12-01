@@ -23,15 +23,15 @@ Todas as páginas ficam sem página-mãe. No WordPress, o endereço é o campo '
     colar: metodo-fibra.html
 
 06. Candidatura Método FIBRA
-    endereço: candidatura-metodo-fibra
+    endereço: candidatura
     colar: candidatura-metodo-fibra.html
 
 07. Diagnóstico Alinhavar
     endereço: diagnostico-alinhavar
     colar: diagnostico-alinhavar.html
 
-08. Candidatura Diagnóstico
-    endereço: candidatura-diagnostico
+08. Candidatura Alinhavar
+    endereço: candidatura-2
     colar: candidatura-diagnostico.html
 
 09. Consultoria Tafetá 360
@@ -47,7 +47,7 @@ Todas as páginas ficam sem página-mãe. No WordPress, o endereço é o campo '
     colar: sobre.html
 
 12. Contacto
-    endereço: contacto
+    endereço: ontati
     colar: contacto.html
 
 13. Blog
@@ -67,7 +67,7 @@ Todas as páginas ficam sem página-mãe. No WordPress, o endereço é o campo '
     colar: autodiagnostico.html
 
 17. Guia grátis
-    endereço: guia-10-perguntas
+    endereço: guia-gratis
     colar: guia-10-perguntas.html
 
 18. Lista de Fornecedores
