@@ -913,3 +913,4 @@ body.has-bar .wa{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 .f-icons a{width:46px;height:46px;border-radius:50%;border:1px solid rgba(244,233,223,.35);display:grid;place-items:center;color:#f4e9df;transition:background .2s,border-color .2s,color .2s}
 .f-icons a:hover{background:#b26d47;border-color:#b26d47;color:#fff;text-decoration:none}
 .f-icons svg{width:20px;height:20px}
+@media (max-width:600px){.h2proof{grid-template-columns:1fr}.h2proof div{display:flex;align-items:baseline;gap:12px;padding:16px 0;border-bottom:1px solid rgba(244,233,223,.12)}.h2proof div:last-child{border-bottom:0}.h2proof b{font-size:28px;white-space:nowrap}.h2proof span{font-size:13px;line-height:1.4}}
