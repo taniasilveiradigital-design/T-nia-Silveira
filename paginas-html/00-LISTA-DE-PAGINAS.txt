@@ -1,0 +1,115 @@
+PÁGINAS DO SITE — título, endereço (slug) e ficheiro a colar
+
+Todas as páginas ficam sem página-mãe. No WordPress, o endereço é o campo 'Slug' (ou 'Ligação permanente').
+
+01. Início
+    endereço: (página inicial)
+    colar: inicio-bloco-1-de-5.html, inicio-bloco-2-de-5.html, inicio-bloco-3-de-5.html, inicio-bloco-4-de-5.html, inicio-bloco-5-de-5.html
+
+02. Marcas de moda
+    endereço: marcas-de-moda
+    colar: marcas-de-moda.html
+
+03. Empresas
+    endereço: empresas
+    colar: empresas.html
+
+04. Serviços
+    endereço: servicos
+    colar: servicos.html
+
+05. Método FIBRA
+    endereço: metodo-fibra
+    colar: metodo-fibra.html
+
+06. Candidatura Método FIBRA
+    endereço: candidatura-metodo-fibra
+    colar: candidatura-metodo-fibra.html
+
+07. Diagnóstico Alinhavar
+    endereço: diagnostico-alinhavar
+    colar: diagnostico-alinhavar.html
+
+08. Candidatura Diagnóstico
+    endereço: candidatura-diagnostico
+    colar: candidatura-diagnostico.html
+
+09. Consultoria Tafetá 360
+    endereço: consultoria-tafeta-360
+    colar: consultoria-tafeta-360.html
+
+10. Palestras
+    endereço: palestras
+    colar: palestras.html
+
+11. Sobre
+    endereço: sobre
+    colar: sobre.html
+
+12. Contacto
+    endereço: contacto
+    colar: contacto.html
+
+13. Blog
+    endereço: blog
+    colar: blog.html
+
+14. Ferramentas
+    endereço: ferramentas
+    colar: ferramentas.html
+
+15. Calculadora de margem
+    endereço: calculadora-de-margem
+    colar: calculadora-de-margem.html
+
+16. Autodiagnóstico
+    endereço: autodiagnostico
+    colar: autodiagnostico.html
+
+17. Guia grátis
+    endereço: guia-10-perguntas
+    colar: guia-10-perguntas.html
+
+18. Lista de Fornecedores
+    endereço: lista-estrategica-de-fornecedores
+    colar: lista-estrategica-de-fornecedores.html
+
+19. Guias
+    endereço: guias
+    colar: guias.html
+
+20. Como calcular preço e margem
+    endereço: como-calcular-preco-e-margem-de-uma-peca-de-roupa
+    colar: como-calcular-preco-e-margem-de-uma-peca-de-roupa.html
+
+21. Como escolher fornecedor têxtil
+    endereço: como-escolher-fornecedor-textil-em-portugal
+    colar: como-escolher-fornecedor-textil-em-portugal.html
+
+22. Revenda ou marca própria
+    endereço: revenda-ou-marca-propria
+    colar: revenda-ou-marca-propria.html
+
+23. Perguntas frequentes
+    endereço: perguntas-frequentes
+    colar: perguntas-frequentes.html
+
+24. Política de privacidade
+    endereço: politica-de-privacidade
+    colar: politica-de-privacidade.html
+
+25. Política de cookies
+    endereço: politica-de-cookies
+    colar: politica-de-cookies.html
+
+26. Termos e condições
+    endereço: termos-e-condicoes
+    colar: termos-e-condicoes.html
+
+27. Informação legal
+    endereço: informacao-legal
+    colar: informacao-legal.html
+
+28. Obrigada
+    endereço: obrigada
+    colar: obrigada.html
