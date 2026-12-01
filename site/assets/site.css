@@ -909,3 +909,7 @@ body.has-bar .wa{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 .next-big a{display:block;font:600 clamp(34px,5.4vw,72px)/1.08 var(--sans);text-transform:uppercase;letter-spacing:-.02em;color:#fff;text-decoration:none;margin-top:10px}
 .next-big a:hover{color:#d9a17e}
 .posts .post{border:0;border-bottom:1px solid var(--line);background:transparent}
+.f-icons{display:flex;justify-content:center;gap:14px;margin:0}
+.f-icons a{width:46px;height:46px;border-radius:50%;border:1px solid rgba(244,233,223,.35);display:grid;place-items:center;color:#f4e9df;transition:background .2s,border-color .2s,color .2s}
+.f-icons a:hover{background:#b26d47;border-color:#b26d47;color:#fff;text-decoration:none}
+.f-icons svg{width:20px;height:20px}
