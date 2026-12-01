@@ -924,3 +924,26 @@ footer p{font-size:inherit;color:inherit}
 .card:hover{transform:none}
 .card h3{font-family:var(--serif);margin-bottom:.4em;line-height:1.15}
 .reveal{opacity:1;transform:none}
+/* hero: assinatura, subtítulo e linhas de costura */
+.hero2 .h2sign{display:block;font-family:var(--script);font-size:clamp(30px,3.6vw,44px);line-height:1;color:#d9a17e;margin-bottom:14px}
+.home-hero h1{text-transform:uppercase;letter-spacing:-.01em;font-size:clamp(46px,6.8vw,104px);line-height:.92}
+.home-hero h1 em{text-transform:none;display:block}
+.hero2 .h2sub{font:500 clamp(17px,1.7vw,22px)/1.35 var(--sans);text-transform:uppercase;letter-spacing:.02em;color:#fff;margin:0 0 14px;max-width:560px}
+.hero2 .h2sub b{color:#d9a17e;font-weight:600}
+.sew-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.55}
+.sew-lines path{fill:none;stroke:#d9a17e;stroke-width:2;stroke-dasharray:10 9;vector-effect:non-scaling-stroke;animation:sewmove 30s linear infinite}
+@keyframes sewmove{to{stroke-dashoffset:-760}}
+@media (prefers-reduced-motion:reduce){.sew-lines path{animation:none}}
+/* o trabalho começa no teu negócio */
+.tsteps-sec{background:#2b1c16;color:#f4e9df;padding:clamp(60px,8vw,110px) 0}
+.tsteps-h{text-align:center;text-transform:uppercase;color:#d9a17e;font-size:clamp(34px,5vw,68px);line-height:1;max-width:980px;margin:0 auto}
+.tsteps-h em{color:#fff}
+.tsteps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:clamp(36px,5vw,60px)}
+.tstep{background:#b26d47;color:#fff;padding:32px 28px;display:grid;grid-template-columns:auto 1fr;gap:6px 20px;align-items:start;transition:transform .25s,background .25s}
+.tstep:hover{transform:translateY(-6px);background:#bd774f}
+.tstep .n{font:700 clamp(60px,6.5vw,92px)/.8 var(--sans);letter-spacing:-.05em;grid-row:span 3;color:#fff}
+.tstep h3{font:700 16px/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#1c120d;margin:0}
+.tstep p{font-size:15.5px;line-height:1.5;margin:0;color:#fff}
+.tstep small{font:600 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;opacity:.85;margin-top:10px}
+@media (max-width:900px){.tsteps{grid-template-columns:1fr}}
+@media (max-width:520px){.tstep{grid-template-columns:1fr}.tstep .n{grid-row:auto;margin-bottom:6px}}

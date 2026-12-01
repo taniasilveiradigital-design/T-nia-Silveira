@@ -143,14 +143,14 @@
     "casos_reais": [
       {
         "tipo": "Rebranding",
-        "titulo": "ROMEO: rebranding em cinco dias",
+        "titulo": "Rebranding em cinco dias",
         "texto": "A fundadora entrou para mudar a imagem. Em cinco dias o posicionamento ficou ajustado, a identidade clara e uma peça foi pensada de raiz.",
         "licao": "Não foi velocidade. Foi clareza."
       },
       {
         "tipo": "Marca do zero",
-        "titulo": "Little Lefkot: da ideia à primeira coleção",
-        "texto": "A Little Lefkot queria criar uma marca e não sabia por onde começar. Acompanhei o pensamento inicial, a estrutura e as decisões até à primeira coleção. Hoje caminha sozinha.",
+        "titulo": "Da ideia à primeira coleção",
+        "texto": "Queria criar uma marca e não sabia por onde começar. Acompanhei o pensamento inicial, a estrutura e as decisões até à primeira coleção. Hoje caminha sozinha.",
         "licao": "Não dei ideias soltas. Dei método."
       },
       {
@@ -266,14 +266,17 @@
       "descricao_seo": "Estrategista de marcas de moda em Portugal. 10 anos de chão de fábrica a pôr estrutura, margem e direção em marcas de moda. Método FIBRA, Consultoria Tafetá 360 e Diagnóstico Alinhavar.",
       "seccoes": [
         {
-          "tipo": "hero2",
+          "tipo": "hero2 home-hero",
           "id": null,
           "conteudo": [
             {
-              "titulo": "A tua marca não é ignorada por falta de qualidade. É ignorada por falta de posicionamento."
+              "titulo": "Estrutura antes do crescimento"
             },
             {
-              "texto": "Sou a Tânia Silveira. 10 anos no têxtil, do chão de fábrica ao produto. Ponho estrutura, margem e direção em marcas de moda e em empresas têxteis que trabalham muito e crescem pouco."
+              "texto": "Construo marcas de moda e empresas têxteis com margem, direção e decisão."
+            },
+            {
+              "texto": "10 anos de produto, produção e gestão comercial aplicados ao teu negócio. Sem teoria. Com critério."
             },
             {
               "video": "/assets/video/resumo.mp4",
@@ -290,6 +293,33 @@
           "conteudo": [
             {
               "texto": "Marcas com quem já trabalhei"
+            }
+          ]
+        },
+        {
+          "tipo": "tsteps-sec",
+          "id": null,
+          "conteudo": [
+            {
+              "titulo": "O trabalho começa no teu negócio. Não no teu feed."
+            },
+            {
+              "subtitulo": "Diagnóstico"
+            },
+            {
+              "texto": "Encontro o gargalo real: produto, margem, posicionamento ou decisão."
+            },
+            {
+              "subtitulo": "Estrutura"
+            },
+            {
+              "texto": "Desenho a lógica de coleção, preço, fornecedores e prioridades."
+            },
+            {
+              "subtitulo": "Implementação"
+            },
+            {
+              "texto": "Acompanho a execução até a decisão passar a ser tua."
             }
           ]
         },
@@ -554,13 +584,13 @@
           "id": null,
           "conteudo": [
             {
-              "titulo": "Bastidores, não promessas."
+              "titulo": "O método no terreno."
             },
             {
-              "texto": "Histórias de marcas que acompanhei. O produto raramente é o problema. As decisões são."
+              "texto": "Casos reais, contados como aconteceram. Sem números inventados."
             },
             {
-              "subtitulo": "ROMEO: rebranding em cinco dias"
+              "subtitulo": "Rebranding em cinco dias"
             },
             {
               "texto": "A fundadora entrou para mudar a imagem. Em cinco dias o posicionamento ficou ajustado, a identidade clara e uma peça foi pensada de raiz."
@@ -569,10 +599,10 @@
               "texto": "Não foi velocidade. Foi clareza."
             },
             {
-              "subtitulo": "Little Lefkot: da ideia à primeira coleção"
+              "subtitulo": "Da ideia à primeira coleção"
             },
             {
-              "texto": "A Little Lefkot queria criar uma marca e não sabia por onde começar. Acompanhei o pensamento inicial, a estrutura e as decisões até à primeira coleção. Hoje caminha sozinha."
+              "texto": "Queria criar uma marca e não sabia por onde começar. Acompanhei o pensamento inicial, a estrutura e as decisões até à primeira coleção. Hoje caminha sozinha."
             },
             {
               "texto": "Não dei ideias soltas. Dei método."
@@ -1066,7 +1096,7 @@
               "titulo": "Marcas que já passaram por cá."
             },
             {
-              "subtitulo": "ROMEO: rebranding em cinco dias"
+              "subtitulo": "Rebranding em cinco dias"
             },
             {
               "texto": "A fundadora entrou para mudar a imagem. Em cinco dias o posicionamento ficou ajustado, a identidade clara e uma peça foi pensada de raiz."
@@ -1075,10 +1105,10 @@
               "texto": "Não foi velocidade. Foi clareza."
             },
             {
-              "subtitulo": "Little Lefkot: da ideia à primeira coleção"
+              "subtitulo": "Da ideia à primeira coleção"
             },
             {
-              "texto": "A Little Lefkot queria criar uma marca e não sabia por onde começar. Acompanhei o pensamento inicial, a estrutura e as decisões até à primeira coleção. Hoje caminha sozinha."
+              "texto": "Queria criar uma marca e não sabia por onde começar. Acompanhei o pensamento inicial, a estrutura e as decisões até à primeira coleção. Hoje caminha sozinha."
             },
             {
               "texto": "Não dei ideias soltas. Dei método."
@@ -1893,7 +1923,7 @@
               "titulo": "O que muda com estrutura."
             },
             {
-              "subtitulo": "ROMEO: rebranding em cinco dias"
+              "subtitulo": "Rebranding em cinco dias"
             },
             {
               "texto": "A fundadora entrou para mudar a imagem. Em cinco dias o posicionamento ficou ajustado, a identidade clara e uma peça foi pensada de raiz."
@@ -1902,10 +1932,10 @@
               "texto": "Não foi velocidade. Foi clareza."
             },
             {
-              "subtitulo": "Little Lefkot: da ideia à primeira coleção"
+              "subtitulo": "Da ideia à primeira coleção"
             },
             {
-              "texto": "A Little Lefkot queria criar uma marca e não sabia por onde começar. Acompanhei o pensamento inicial, a estrutura e as decisões até à primeira coleção. Hoje caminha sozinha."
+              "texto": "Queria criar uma marca e não sabia por onde começar. Acompanhei o pensamento inicial, a estrutura e as decisões até à primeira coleção. Hoje caminha sozinha."
             },
             {
               "texto": "Não dei ideias soltas. Dei método."
@@ -5686,6 +5716,385 @@
           }
         ]
       }
+    },
+    {
+      "caminho": "/nova-estrutura/",
+      "url": null,
+      "titulo_seo": "Tânia Silveira · Estrutura antes do crescimento",
+      "descricao_seo": "",
+      "seccoes": [
+        {
+          "tipo": "seccao",
+          "id": null,
+          "conteudo": [
+            {
+              "titulo": "Estruturaantes do crescimento"
+            },
+            {
+              "texto": "Construo marcas de moda e empresas têxteis com margem, direção e decisão"
+            },
+            {
+              "texto": "10 anos de produto, produção e gestão comercial aplicados ao teu negócio. Sem teoria. Com critério."
+            }
+          ]
+        },
+        {
+          "tipo": "seccao",
+          "id": null,
+          "conteudo": [
+            {
+              "titulo": "O trabalho começa no teu negócio. Não no teu feed."
+            },
+            {
+              "subtitulo": "Diagnóstico"
+            },
+            {
+              "texto": "Encontro o gargalo real: produto, margem, posicionamento ou decisão."
+            },
+            {
+              "subtitulo": "Estrutura"
+            },
+            {
+              "texto": "Desenho a lógica de coleção, preço, fornecedores e prioridades."
+            },
+            {
+              "subtitulo": "Implementação"
+            },
+            {
+              "texto": "Acompanho a execução até a decisão passar a ser tua."
+            }
+          ]
+        },
+        {
+          "tipo": "now",
+          "id": null,
+          "conteudo": [
+            {
+              "titulo": "O têxtil está a mudar de regras. Quem não tem estrutura sente primeiro."
+            },
+            {
+              "item": "Preço esmagado. A moda ultra rápida baixou a fasquia. Competir no preço já não paga a produção."
+            },
+            {
+              "item": "Custos a subir. Matéria-prima, mão de obra e energia. Sem margem calculada, cada encomenda é um risco."
+            },
+            {
+              "item": "Regras europeias novas. As grandes empresas já não podem destruir roupa por vender e o passaporte digital do produto está a caminho. Stock parado passa a ser um problema maior."
+            },
+            {
+              "item": "Clientes mais exigentes. Querem saber onde, como e por quem foi feito. Isso pede produto e cadeia organizados."
+            },
+            {
+              "subtitulo": "Como a maioria tenta crescer:"
+            },
+            {
+              "item": "Coleção decidida por gosto"
+            },
+            {
+              "item": "Preço feito a olho"
+            },
+            {
+              "item": "Fornecedor escolhido à pressa"
+            },
+            {
+              "item": "Stock parado no armazém"
+            },
+            {
+              "item": "Mais seguidores, as mesmas vendas"
+            },
+            {
+              "subtitulo": "Como cresce uma marca com estrutura:"
+            },
+            {
+              "item": "Coleção com lógica de produto"
+            },
+            {
+              "item": "Preço com margem calculada"
+            },
+            {
+              "item": "Fornecedor certo para o volume certo"
+            },
+            {
+              "item": "Produção alinhada com a venda"
+            },
+            {
+              "item": "Comunicação com produto que a sustenta"
+            }
+          ]
+        },
+        {
+          "tipo": "seccao",
+          "id": null,
+          "conteudo": [
+            {
+              "titulo": "As minhas soluções"
+            },
+            {
+              "texto": "Para marcas de moda e empresas têxteis. Cada uma começa por perceber o teu negócio."
+            },
+            {
+              "texto": "O acompanhamento 1:1 para a tua marca ou empresa ganhar direção, margem e decisões com critério.Mentalidade · Produto · Digital"
+            },
+            {
+              "texto": "A consultoria para quem já tem base e quer saber exatamente onde afinar.Para marcas e empresas"
+            },
+            {
+              "texto": "Não sabes por onde começar? Começa pelo Diagnóstico Alinhavar."
+            }
+          ]
+        },
+        {
+          "tipo": "seccao",
+          "id": null,
+          "conteudo": [
+            {
+              "titulo": "Quem está contigo"
+            },
+            {
+              "texto": "Uma pessoa. Do primeiro diagnóstico à última decisão."
+            },
+            {
+              "subtitulo": "Tânia Silveira"
+            },
+            {
+              "texto": "Estrategista de marcas de moda e negócios têxteis."
+            },
+            {
+              "texto": "10 anos dentro da indústria: produto, produção, planeamento e gestão comercial. Sei como uma peça nasce, quanto custa e onde se perde dinheiro."
+            },
+            {
+              "texto": "Nasci em Chaves, cresci em Carrazedo de Montenegro e trabalho a partir de Guimarães. Não dou ideias soltas. Dou método."
+            },
+            {
+              "citacao": "“Tânia, o teu Método FIBRA ficou-me na cabeça: estrutura, margem e estratégia.”"
+            },
+            {
+              "texto": "Cliente"
+            },
+            {
+              "citacao": "“Quero ter o compromisso de, de 15 em 15 dias, reunir contigo.”"
+            },
+            {
+              "texto": "Cliente"
+            },
+            {
+              "citacao": "“Já temos data para gravação na RTP.”"
+            },
+            {
+              "texto": "Cliente em acompanhamento"
+            },
+            {
+              "citacao": "“Aquela feira que supostamente tinha as inscrições fechadas: afinal fomos aceites.”"
+            },
+            {
+              "texto": "Cliente do Método FIBRA"
+            },
+            {
+              "citacao": "“Ontem candidatei-me ao mercado e recebi o email agora. Fomos aceites. Para dia 30 e 31 de maio.”"
+            },
+            {
+              "texto": "Cliente em acompanhamento"
+            },
+            {
+              "citacao": "“Adorei todos, mas o primeiro está espetacular. Encheu o coração.”"
+            },
+            {
+              "texto": "Cliente"
+            },
+            {
+              "citacao": "“O conteúdo está a ser produzido a todo o vapor. Tanto vídeos como fotografias.”"
+            },
+            {
+              "texto": "Cliente em acompanhamento"
+            },
+            {
+              "citacao": "“Hoje já adiantei e cortei tudo. No domingo coso.”"
+            },
+            {
+              "texto": "Cliente em acompanhamento"
+            },
+            {
+              "citacao": "“Tânia, o teu Método FIBRA ficou-me na cabeça: estrutura, margem e estratégia.”"
+            },
+            {
+              "texto": "Cliente"
+            },
+            {
+              "citacao": "“Quero ter o compromisso de, de 15 em 15 dias, reunir contigo.”"
+            },
+            {
+              "texto": "Cliente"
+            },
+            {
+              "citacao": "“Já temos data para gravação na RTP.”"
+            },
+            {
+              "texto": "Cliente em acompanhamento"
+            },
+            {
+              "citacao": "“Aquela feira que supostamente tinha as inscrições fechadas: afinal fomos aceites.”"
+            },
+            {
+              "texto": "Cliente do Método FIBRA"
+            },
+            {
+              "citacao": "“Ontem candidatei-me ao mercado e recebi o email agora. Fomos aceites. Para dia 30 e 31 de maio.”"
+            },
+            {
+              "texto": "Cliente em acompanhamento"
+            },
+            {
+              "citacao": "“Adorei todos, mas o primeiro está espetacular. Encheu o coração.”"
+            },
+            {
+              "texto": "Cliente"
+            },
+            {
+              "citacao": "“O conteúdo está a ser produzido a todo o vapor. Tanto vídeos como fotografias.”"
+            },
+            {
+              "texto": "Cliente em acompanhamento"
+            },
+            {
+              "citacao": "“Hoje já adiantei e cortei tudo. No domingo coso.”"
+            },
+            {
+              "texto": "Cliente em acompanhamento"
+            }
+          ]
+        },
+        {
+          "tipo": "seccao",
+          "id": null,
+          "conteudo": [
+            {
+              "titulo": "O método no terreno"
+            },
+            {
+              "texto": "Casos reais, contados como aconteceram. Sem números inventados."
+            },
+            {
+              "subtitulo": "Rebranding em cinco dias"
+            },
+            {
+              "texto": "A fundadora entrou para mudar a imagem. Em cinco dias o posicionamento ficou ajustado, a identidade clara e uma peça foi pensada de raiz."
+            },
+            {
+              "texto": "Não foi velocidade. Foi clareza."
+            },
+            {
+              "subtitulo": "Da ideia à primeira coleção"
+            },
+            {
+              "texto": "Queria criar uma marca e não sabia por onde começar. Acompanhei o pensamento inicial, a estrutura e as decisões até à primeira coleção. Hoje caminha sozinha."
+            },
+            {
+              "texto": "Não dei ideias soltas. Dei método."
+            },
+            {
+              "subtitulo": "Do medo à revenda"
+            },
+            {
+              "texto": "Chegou insegura, sem saber se o negócio tinha pernas. Com estrutura e direção, organizou o processo e hoje revende com confiança."
+            },
+            {
+              "texto": "O crescimento foi interno antes de ser externo."
+            },
+            {
+              "subtitulo": "O pedido certo atrás do pedido errado"
+            },
+            {
+              "texto": "Muitos seguidores e investimento forte em comunicação. Parecia um problema de vendas. A pergunta real era se as peças podiam ser produzidas em Portugal."
+            },
+            {
+              "texto": "Alcance nunca substitui estrutura."
+            }
+          ]
+        },
+        {
+          "tipo": "seccao",
+          "id": null,
+          "conteudo": [
+            {
+              "titulo": "Queres perceber o que trava a tua marca?"
+            },
+            {
+              "texto": "Pede o Diagnóstico Alinhavar. Analiso o momento do teu negócio e mostro-te o gargalo real e o que tens de fazer primeiro."
+            },
+            {
+              "subtitulo": "O gargalo central"
+            },
+            {
+              "subtitulo": "Margem por peça"
+            },
+            {
+              "subtitulo": "Prioridades"
+            },
+            {
+              "item": "Rever custo e preço das 5 peças principais"
+            },
+            {
+              "item": "Cortar referências que não pagam o stock"
+            },
+            {
+              "item": "Renegociar mínimos com o fornecedor"
+            }
+          ]
+        },
+        {
+          "tipo": "seccao",
+          "id": null,
+          "conteudo": [
+            {
+              "titulo": "Tira as tuas dúvidas"
+            },
+            {
+              "pergunta": "01Trabalhas com marcas pequenas ou só com empresas?"
+            },
+            {
+              "texto": "Com as duas. Marcas de moda em arranque ou já a vender, e empresas têxteis que precisam de estrutura de produto e comercial."
+            },
+            {
+              "pergunta": "02Qual a diferença entre o Método FIBRA e a Tafetá 360?"
+            },
+            {
+              "texto": "O Método FIBRA são 6 meses lado a lado: construímos a estrutura juntos. A Tafetá 360 é uma sessão estratégica de 2 horas com seguimento ao fim de um mês, para quem já tem base e quer afinar."
+            },
+            {
+              "pergunta": "03Por onde começo?"
+            },
+            {
+              "texto": "Pelo Diagnóstico Alinhavar. Antes de mudar tudo, percebemos onde está o problema real e o que tens de fazer primeiro."
+            },
+            {
+              "pergunta": "04É presencial ou online?"
+            },
+            {
+              "texto": "Os dois. Presencial em Guimarães, online para todo o país."
+            },
+            {
+              "pergunta": "05Fazes o trabalho por mim?"
+            },
+            {
+              "texto": "Não. Dou método, direção e acompanho a execução. As decisões passam a ser tuas, com critério. É isso que fica quando o acompanhamento acaba."
+            },
+            {
+              "pergunta": "06Quanto custa?"
+            },
+            {
+              "texto": "O Método FIBRA são 6 prestações de 350 € por mês ou 2.000 € a pronto. A Tafetá 360 são 300 €. O valor certo para ti percebe-se no diagnóstico."
+            }
+          ]
+        }
+      ],
+      "ligacoes": [
+        "/consultoria-tafeta-360/",
+        "/diagnostico-alinhavar/",
+        "/diagnostico-alinhavar/candidatura/",
+        "/metodo-fibra/",
+        "https://www.instagram.com/taniasilveira.pt/"
+      ],
+      "dados_estruturados": null
     },
     {
       "caminho": "/perguntas-frequentes/",

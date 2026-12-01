@@ -34,11 +34,11 @@ FEEDBACKS = [
 
 # Casos reais, do arquivo "Histórias de Clientes" da Tânia
 CASOS = [
-    ("Rebranding", "ROMEO: rebranding em cinco dias",
+    ("Rebranding", "Rebranding em cinco dias",
      "A fundadora entrou para mudar a imagem. Em cinco dias o posicionamento ficou ajustado, a identidade clara e uma peça foi pensada de raiz.",
      "Não foi velocidade. Foi clareza."),
-    ("Marca do zero", "Little Lefkot: da ideia à primeira coleção",
-     "A Little Lefkot queria criar uma marca e não sabia por onde começar. Acompanhei o pensamento inicial, a estrutura e as decisões até à primeira coleção. Hoje caminha sozinha.",
+    ("Marca do zero", "Da ideia à primeira coleção",
+     "Queria criar uma marca e não sabia por onde começar. Acompanhei o pensamento inicial, a estrutura e as decisões até à primeira coleção. Hoje caminha sozinha.",
      "Não dei ideias soltas. Dei método."),
     ("Revenda", "Do medo à revenda",
      "Chegou insegura, sem saber se o negócio tinha pernas. Com estrutura e direção, organizou o processo e hoje revende com confiança.",
@@ -350,11 +350,12 @@ home = head("/", "Tânia Silveira · Estratégia para marcas de moda e negócios
             [BUSINESS, PERSON, {"@type": "WebSite", "@id": SITE + "/#site", "url": SITE + "/", "name": "Tânia Silveira",
                                 "inLanguage": "pt-PT", "publisher": {"@id": SITE + "/#tania"}}, faq_s])
 home += f"""
-<section class="hero2"><div class="wrap h2grid">
+<section class="hero2 home-hero"><svg class="sew-lines" aria-hidden="true" viewBox="0 0 1440 700" preserveAspectRatio="xMidYMid slice"><path d="M-20 170 C 300 70, 540 250, 780 140 S 1200 60, 1460 160"/><path d="M-20 560 C 260 650, 620 480, 880 590 S 1250 640, 1460 520"/></svg><div class="wrap h2grid">
 <div class="h2text">
-<span class="ref">Ref. TS-2027 &nbsp;·&nbsp; Estratégia para marcas de moda &amp; negócios têxteis</span>
-<h1>A tua marca não é ignorada por falta de qualidade. <em>É ignorada por falta de posicionamento.</em></h1>
-<p class="lead">Sou a Tânia Silveira. {ANOS} anos no têxtil, do chão de fábrica ao produto. Ponho estrutura, margem e direção em marcas de moda e em empresas têxteis que trabalham muito e crescem pouco.</p>
+<span class="h2sign">feito no chão de fábrica</span>
+<h1>Estrutura <em>antes do</em> crescimento</h1>
+<p class="h2sub">Construo marcas de moda e empresas têxteis com <b>margem, direção e decisão</b>.</p>
+<p class="lead">{ANOS} anos de produto, produção e gestão comercial aplicados ao teu negócio. Sem teoria. Com critério.</p>
 <div class="btns"><a class="btn light" href="/marcas-de-moda/">Tenho uma marca de moda</a><a class="btn outline-light" href="/empresas/">Tenho uma empresa têxtil</a></div>
 </div>
 <figure class="h2media">
@@ -372,6 +373,13 @@ home += f"""
 <div class="wrap h2proof"><div><b>+30</b><span>empreendedoras trocaram o improviso por estratégia</span></div><div><b>{ANOS} anos</b><span>de chão de fábrica</span></div><div><b>Moda e têxtil</b><span>de Guimarães para todo o país, presencial e online</span></div></div>
 </section>
 {marquee_html()}
+<section class="tsteps-sec"><div class="wrap">
+<h2 class="tsteps-h">O trabalho começa no teu negócio. <em>Não no teu feed.</em></h2>
+<div class="tsteps">
+<div class="tstep rise"><span class="n">01</span><h3>Diagnóstico</h3><p>Encontro o gargalo real: produto, margem, posicionamento ou decisão.</p><small>Primeiro passo</small></div>
+<div class="tstep rise"><span class="n">02</span><h3>Estrutura</h3><p>Desenho a lógica de coleção, preço, fornecedores e prioridades.</p><small>Plano com números</small></div>
+<div class="tstep rise"><span class="n">03</span><h3>Implementação</h3><p>Acompanho a execução até a decisão passar a ser tua.</p><small>Lado a lado</small></div>
+</div></div></section>
 {THREAD}
 <section class="fork" id="caminhos"><div class="wrap">
 <div class="head" style="text-align:center;margin-left:auto;margin-right:auto"><span class="eyebrow">Dois caminhos</span>
@@ -488,8 +496,8 @@ home += f"""
 </div></section>
 
 <section><div class="wrap">
-<div class="head"><span class="eyebrow">Casos reais</span><h2>Bastidores, <em>não promessas.</em></h2>
-<p class="lead">Histórias de marcas que acompanhei. O produto raramente é o problema. As decisões são.</p></div>
+<div class="head"><span class="eyebrow">Casos reais</span><h2>O método <em>no terreno.</em></h2>
+<p class="lead">Casos reais, contados como aconteceram. Sem números inventados.</p></div>
 {casos_html()}
 </div></section>
 {feedbacks_html()}
