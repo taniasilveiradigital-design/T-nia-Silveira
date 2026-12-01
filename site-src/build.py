@@ -369,7 +369,7 @@ home += f"""
 </figcaption>
 </figure>
 </div>
-<div class="wrap h2proof"><div><b>{ANOS} anos</b><span>de chão de fábrica</span></div><div><b>+30</b><span>donos de marcas e empresas acompanhados</span></div><div><b>Moda e têxtil</b><span>de Guimarães para todo o país, presencial e online</span></div></div>
+<div class="wrap h2proof"><div><b>{ANOS} anos</b><span>de chão de fábrica</span></div><div><b>+30</b><span>empreendedoras acompanhadas</span></div><div><b>Moda e têxtil</b><span>de Guimarães para todo o país, presencial e online</span></div></div>
 </section>
 {marquee_html()}
 {THREAD}
