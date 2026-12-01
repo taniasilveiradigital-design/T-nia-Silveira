@@ -27,6 +27,8 @@ def fb(t):
     return re.sub(r"\[\[(.*?)\]\]", r"<u>\1</u>", t)
 
 quotes = "".join(f'<figure><blockquote>“{fb(t)}”</blockquote><figcaption>{q}</figcaption></figure>' for t, q, _ in FEEDBACKS)
+CASOS = [(t, (lambda z: z[:1].upper() + z[1:])(re.sub(r"^(ROMEO|Little Lefkot): ", "", h)),
+          x.replace("A Little Lefkot queria", "Queria"), q) for t, h, x, q in CASOS]
 cases = "".join(f'<article class="clip rv"><div class="bar">{t}</div><h3>{h}</h3><p>{x}</p><p class="q">{q}</p></article>' for t, h, x, q in CASOS)
 FAQ = [
  ("Trabalhas com marcas pequenas ou só com empresas?", "Com as duas. Marcas de moda em arranque ou já a vender, e empresas têxteis que precisam de estrutura de produto e comercial."),
