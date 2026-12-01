@@ -738,12 +738,12 @@ service_page("/diagnostico-alinhavar/", "Diagnóstico Alinhavar",
 
 # FIBRA
 service_page("/metodo-fibra/", "Método FIBRA",
-    "Método FIBRA · Acompanhamento estratégico de 6 meses para marcas de moda",
-    "Método FIBRA: acompanhamento estratégico 1:1 de 6 meses para marcas de moda. Coleção, produto, margem, posicionamento e mentalidade de decisão, com Tânia Silveira.",
+    "Método FIBRA · Acompanhamento estratégico de 6 meses para marcas de moda e empresas têxteis",
+    "Método FIBRA: acompanhamento estratégico 1:1 de 6 meses para marcas de moda e empresas têxteis. Estrutura, produto, margem e decisão, com Tânia Silveira.",
     "Serviço · Acompanhamento 6 meses · 1:1",
     "O Método FIBRA não é mentoria de conteúdo. <em>É estrutura de negócio.</em>",
-    "Em 6 meses, a tua marca passa a ter direção, margem e decisões com critério. Trabalhamos lado a lado, da coleção à forma como pensas o negócio.",
-    "<p>O Método FIBRA é um acompanhamento estratégico individual de 6 meses para marcas de moda que já perceberam o problema e precisam de o resolver com estrutura. Assenta em três pilares: Mentalidade, Produto e Digital. Inclui organização de coleção, lógica de produto, ajuste de margem, direção de posicionamento e desenvolvimento de mentalidade de decisão. A entrada é por candidatura.</p>",
+    "Seis meses lado a lado para a tua marca ou empresa ganhar direção, margem e decisões com critério.",
+    "<p>O Método FIBRA é um acompanhamento estratégico individual de 6 meses para marcas de moda e empresas têxteis que precisam de estrutura para crescer. Assenta em três pilares: Mentalidade, Produto e Digital, e adapta-se ao negócio de cada um. A entrada é por candidatura.</p>",
     "Candidatar-me ao Método FIBRA", LINKS["fibra"],
     f"""<section class="dark venn-sec"><div class="wrap">
 <div class="head" style="text-align:center;margin:0 auto clamp(36px,5vw,60px)"><span class="eyebrow">Os três pilares</span><h2>A fibra por trás das <em>marcas que crescem.</em></h2>
@@ -767,7 +767,7 @@ service_page("/metodo-fibra/", "Método FIBRA",
 <div class="offer">
 <ol class="offer-list"><li><span class="rn">I</span><div><b>Diagnóstico de partida e de chegada</b><p>A tua marca no primeiro dia e no último, lado a lado. Vês o que mudou, preto no branco.</p></div><em>Incluído</em></li><li><span class="rn">II</span><div><b>12 sessões estratégicas 1:1</b><p>De 15 em 15 dias, durante 6 meses. Cada sessão prepara-se antes: o trabalho começa antes de entrares.</p></div><em>Incluído</em></li><li><span class="rn">III</span><div><b>O teu espaço de trabalho FIBRA</b><p>Um Notion só teu, com conteúdos, exercícios, registos e todas as decisões tomadas ao longo do método.</p></div><em>Incluído</em></li><li><span class="rn">IV</span><div><b>Coleção e lógica de produto</b><p>Que peças ficam, que peças saem, que peças faltam. Cada uma com um papel e uma margem.</p></div><em>Incluído</em></li><li><span class="rn">V</span><div><b>Preço e margem</b><p>Custos reais, preço com critério e uma margem que paga a estrutura da marca.</p></div><em>Incluído</em></li><li><span class="rn">VI</span><div><b>Posicionamento e comunicação</b><p>Para quem é a marca, porque compram a ti, e como o dizes sem te perderes.</p></div><em>Incluído</em></li><li><span class="rn">VII</span><div><b>Mentalidade de decisão</b><p>Sais do operacional e passas a gerir como CEO. A última sessão é sobre isso: o que mudou em ti.</p></div><em>Incluído</em></li><li><span class="rn">VIII</span><div><b>Acompanhamento por mensagem</b><p>Entre sessões, falas comigo por escrito, nos canais definidos. Não ficas com dúvidas por resolver.</p></div><em>Incluído</em></li></ol>
 <div class="offer-side">
-<h3>Seis meses para a tua marca <em>deixar de depender de improviso.</em></h3>
+<h3>Seis meses para o teu negócio <em>deixar de depender de improviso.</em></h3>
 <div class="offer-facts"><div><b>6</b><span>meses</span></div><div><b>12</b><span>sessões 1:1</span></div><div><b>3</b><span>pilares</span></div></div>
 <p class="offer-status"><i></i>Entrada por candidatura</p>
 <p class="offer-price">O investimento é apresentado na conversa, depois de eu ler a tua candidatura. Só aceito marcas onde sei que posso fazer diferença.</p>
@@ -789,11 +789,11 @@ service_page("/metodo-fibra/", "Método FIBRA",
 </ol></div></div></section>
 <section class="dark profs"><div class="wrap">
 <div class="head" style="text-align:center;margin:0 auto clamp(36px,5vw,60px)"><span class="eyebrow">Para quem é</span><h2>Para quem quer parar de <em>crescer por esforço.</em></h2>
-<p class="lead" style="margin:0 auto">Três perfis, o mesmo problema: a marca depende demasiado de ti e do improviso.</p></div>
+<p class="lead" style="margin:0 auto">Marcas de moda ou empresas têxteis. O mesmo problema: o negócio depende demasiado de ti e do improviso.</p></div>
 <div class="prof-grid"><article class="prof"><span class="pn">01</span><span class="pt">Marcas que já vendem</span><p class="pq">“Vendo todos os meses, mas no fim não sobra nada.”</p>
 <details><summary>Porque é para ti</summary><div><span class="pl">O que trava</span><p>Trabalhas o dia inteiro, dependes de descontos e a margem desaparece entre a confeção, os portes e as promoções.</p><span class="pl">Porque o Método FIBRA</span><p class="strong">Fazemos a conta peça a peça, reorganizamos a coleção e definimos um preço que paga a estrutura. A margem passa a ser decidida, não o que sobra.</p></div></details></article><article class="prof mid"><span class="pn">02</span><span class="pt">Marcas que cresceram</span><p class="pq">“A marca cresceu e ficou presa a mim.”</p>
-<details><summary>Porque é para ti</summary><div><span class="pl">O que trava</span><p>Já vendes bem, mas tudo passa por ti: coleção, fornecedores, Instagram, clientes. Quanto mais fazes, mais parece que andas para trás.</p><span class="pl">Porque o Método FIBRA</span><p class="strong">Crias critérios para decidir sem estar em tudo. A marca ganha estrutura para escalar e deixa de girar à tua volta.</p></div></details></article><article class="prof"><span class="pn">03</span><span class="pt">Marcas a criar produto próprio</span><p class="pq">“Quero criar produto meu, mas não quero errar a primeira coleção.”</p>
-<details><summary>Porque é para ti</summary><div><span class="pl">O que trava</span><p>Tens a ideia e alguma experiência, talvez em revenda. Falta saber que peças fazer, com que fornecedores, em que quantidades e a que preço.</p><span class="pl">Porque o Método FIBRA</span><p class="strong">Acompanho o pensamento, a estrutura e as decisões até à primeira coleção, com olho de quem conhece o chão de fábrica.</p></div></details></article></div>
+<details><summary>Porque é para ti</summary><div><span class="pl">O que trava</span><p>Já vendes bem, mas tudo passa por ti: coleção, fornecedores, Instagram, clientes. Quanto mais fazes, mais parece que andas para trás.</p><span class="pl">Porque o Método FIBRA</span><p class="strong">Crias critérios para decidir sem estar em tudo. A marca ganha estrutura para escalar e deixa de girar à tua volta.</p></div></details></article><article class="prof"><span class="pn">03</span><span class="pt">Empresas têxteis</span><p class="pq">“A empresa produz bem, mas não cresce como devia.”</p>
+<details><summary>Porque é para ti</summary><div><span class="pl">O que trava</span><p>A qualidade existe, mas o produto, o preço e a forma de chegar ao mercado não acompanham. As decisões dependem de poucas pessoas.</p><span class="pl">Porque o Método FIBRA</span><p class="strong">Seis meses para pôr estrutura na decisão, no produto e na comunicação, com olho de quem conhece a fábrica por dentro.</p></div></details></article></div>
 <p class="prof-not"><b>Não é para quem</b> procura atalhos, quer alguém que faça o conteúdo por si ou espera resultados sem mudar nada. O método pede decisão.</p>
 </div></section>
 <section><div class="wrap"><div class="head"><span class="eyebrow">Casos reais</span><h2>O que muda <em>com estrutura.</em></h2></div>{casos_html()}</div></section>
@@ -815,27 +815,27 @@ service_page("/metodo-fibra/", "Método FIBRA",
 
 # Tafetá
 service_page("/consultoria-tafeta-360/", "Consultoria Tafetá 360",
-    "Consultoria Tafetá 360 · Consultoria estratégica para marcas de moda",
-    "Consultoria Tafetá 360: sessão estratégica de 2 horas + seguimento de 1 hora ao fim de um mês, para marcas de moda que já vendem e precisam de afinar produto, margem e estratégia comercial.",
+    "Consultoria Tafetá 360 · Consultoria estratégica para marcas de moda e empresas têxteis",
+    "Consultoria Tafetá 360: sessão estratégica de 2 horas + seguimento de 1 hora ao fim de um mês, para marcas de moda e empresas têxteis que precisam de afinar o negócio com precisão.",
     "Serviço · Consultoria de 2 horas + 1 hora de seguimento",
-    "Para quem já tem a marca a funcionar <em>e quer afinar com precisão.</em>",
-    "Uma intervenção estratégica para marcas com base criada. Corrigimos falhas estruturais, afinamos produto e margem e definimos uma direção comercial clara.",
-    "<p>A Consultoria Tafetá 360 é uma sessão estratégica de 2 horas, seguida de uma sessão de seguimento de 1 hora ao fim de um mês. É para marcas de moda que já vendem e precisam de impacto sem o compromisso de um acompanhamento de 6 meses. Foco em produto, margem, falhas estruturais e estratégia comercial.</p>",
+    "Para marcas e empresas que já funcionam <em>e querem afinar com precisão.</em>",
+    "Uma intervenção estratégica pontual. Olhamos para o negócio inteiro, identificamos o que corrigir e definimos a direção.",
+    "<p>A Consultoria Tafetá 360 é uma sessão estratégica de 2 horas, seguida de uma sessão de seguimento de 1 hora ao fim de um mês. É para marcas de moda e empresas têxteis que precisam de impacto sem o compromisso de um acompanhamento de 6 meses.</p>",
     "Agendar a Tafetá 360", "#agendar",
     agenda_html("tafeta", "Consultoria Tafetá 360", "Sessão estratégica de 2 horas + seguimento de 1 hora ao fim de um mês", LINKS["tafeta"]) + """<section><div class="wrap split top">
 <div><span class="eyebrow">O que trabalhamos</span><h2>Visão 360. <em>Decisões concretas.</em></h2></div>
 <div><ol class="steps">
-<li><div><b>Sessão estratégica de 2 horas</b><p>Olhamos para a marca inteira: produto, margem, posicionamento, operação comercial.</p></div></li>
+<li><div><b>Sessão estratégica de 2 horas</b><p>Olhamos para o negócio inteiro e para o que o está a travar.</p></div></li>
 <li><div><b>Plano de correção</b><p>Sais com as falhas identificadas e as decisões que tens de tomar, por ordem.</p></div></li>
 <li><div><b>Um mês para aplicar</b><p>Implementas. É aqui que se vê o que funciona.</p></div></li>
 <li><div><b>Seguimento de 1 hora</b><p>Revemos o que mudou, ajustamos e definimos o passo seguinte.</p></div></li>
 </ol></div></div></section>
 <section class="alt"><div class="wrap"><div class="versus">
-<div><h3>Tafetá 360</h3><ul><li>Intervenção pontual</li><li>Para marcas que já funcionam</li><li>2 horas + 1 hora de seguimento</li><li>Afinar o que existe</li></ul></div>
-<div><h3>Método FIBRA</h3><ul><li>Acompanhamento de 6 meses</li><li>Para marcas que precisam de estrutura</li><li>Trabalho 1:1 contínuo</li><li>Reestruturar o negócio</li></ul></div>
+<div><h3>Tafetá 360</h3><ul><li>Intervenção pontual</li><li>2 horas + 1 hora de seguimento</li><li>Afinar o que existe</li></ul></div>
+<div><h3>Método FIBRA</h3><ul><li>Acompanhamento de 6 meses</li><li>Trabalho 1:1 contínuo</li><li>Estruturar o negócio</li></ul></div>
 </div><p style="margin-top:22px"><a class="link" href="/metodo-fibra/">Conhecer o Método FIBRA →</a></p></div></section>""",
     [("Quanto tempo dura a Consultoria Tafetá 360?", "Uma sessão de 2 horas e uma sessão de seguimento de 1 hora, um mês depois."),
-     ("A Tafetá 360 serve para marcas que estão a começar?", "Não é o ideal. É pensada para marcas com base criada que já vendem. Se estás a começar, o <a href=\"/diagnostico-alinhavar/\">Diagnóstico Alinhavar</a> ou a <a href=\"/lista-estrategica-de-fornecedores/\">Lista de Fornecedores</a> fazem mais sentido.")])
+     ("A Tafetá 360 é para marcas ou para empresas?", "Para as duas. Funciona para marcas de moda e para empresas têxteis com o negócio a funcionar. Não é o ideal para quem está a começar. Se estás a começar, o <a href=\"/diagnostico-alinhavar/\">Diagnóstico Alinhavar</a> ou a <a href=\"/lista-estrategica-de-fornecedores/\">Lista de Fornecedores</a> fazem mais sentido.")])
 
 # Serviços (visão geral)
 SERV = [
@@ -846,11 +846,11 @@ SERV = [
      "Uma sessão para nomear o que trava a tua marca: produto, margem, posicionamento ou decisão. Sais a saber o que decidir primeiro.",
      ["Candidatura antes da sessão", "Leitura do estado da marca", "O gargalo real, nomeado", "O próximo passo, por ordem"], "Candidatar-me", "/diagnostico-alinhavar/candidatura/", False),
     ("Afino contigo", "Consultoria Tafetá 360", "2 horas + 1 hora de seguimento",
-     "Para marcas que já vendem e precisam de afinar produto, margem e estratégia comercial, sem um acompanhamento longo.",
-     ["Formulário antes da sessão", "2 horas de consultoria online", "Plano de correção, por prioridades", "Seguimento de 1 hora ao fim de um mês"], "Marcar a sessão", "/consultoria-tafeta-360/#agendar", False),
+     "Para marcas de moda e empresas têxteis que querem afinar o negócio com precisão, sem um acompanhamento longo.",
+     ["2 horas de consultoria", "O que corrigir, por prioridades", "Seguimento ao fim de um mês"], "Marcar a sessão", "/consultoria-tafeta-360/#agendar", False),
     ("Estruturo contigo", "Método FIBRA", "6 meses · 12 sessões 1:1 · por candidatura",
-     "O acompanhamento para estruturar a marca inteira: mentalidade, produto e digital a funcionar como um só sistema.",
-     ["Diagnóstico de partida e de chegada", "Coleção, preço e margem", "Posicionamento e comunicação", "Acompanhamento por mensagem"], "Candidatar-me ao FIBRA", "/metodo-fibra/", True),
+     "Seis meses lado a lado para estruturar o negócio, seja uma marca de moda ou uma empresa têxtil.",
+     ["12 sessões 1:1", "Mentalidade, produto e digital", "Acompanhamento entre sessões"], "Candidatar-me ao FIBRA", "/metodo-fibra/", True),
     ("Para a tua empresa", "Consultoria para empresas", "Consultoria inicial · plano sob proposta",
      "Para fábricas, confeções, empresas têxteis e retalho. Primeiro conheço a empresa por dentro, depois proponho o plano.",
      ["Produto, custo e preço", "Mercado e posicionamento", "Processos, decisão e IA", "Acompanho a execução"], "Pedir consultoria", "/empresas/#pedido", True),
@@ -960,8 +960,8 @@ p += f"""<section class="page-head"><div class="wrap">{c_h}
 <p class="lead">Nenhuma empresa recebe um plano feito antes de eu a conhecer.</p></div>
 <div><ol class="steps">
 <li><div><b>Primeiro contacto</b><p>Contas-me o que se passa na empresa. Vemos se faz sentido avançar.</p></div></li>
-<li><div><b>Consultoria</b><p>Conheço a empresa por dentro: produto, operação, equipa, números e decisões.</p></div></li>
-<li><div><b>Plano à medida</b><p>Apresento o que encontrei e um plano com prioridades, formato e investimento.</p></div></li>
+<li><div><b>Consultoria</b><p>Conheço a empresa por dentro, numa <a href="/consultoria-tafeta-360/">Consultoria Tafetá 360</a> ou num formato à medida.</p></div></li>
+<li><div><b>Plano</b><p>Apresento o que encontrei e o caminho: um plano à medida ou o <a href="/metodo-fibra/">Método FIBRA</a>.</p></div></li>
 <li><div><b>Execução</b><p>Se o plano avançar, acompanho a implementação nos termos definidos.</p></div></li>
 </ol></div></div></section>
 <section class="dark"><div class="wrap">

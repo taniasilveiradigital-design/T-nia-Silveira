@@ -1420,13 +1420,13 @@
               "item": "Consultoria"
             },
             {
-              "texto": "Conheço a empresa por dentro: produto, operação, equipa, números e decisões."
+              "texto": "Conheço a empresa por dentro, numa Consultoria Tafetá 360 ou num formato à medida."
             },
             {
-              "item": "Plano à medida"
+              "item": "Plano"
             },
             {
-              "texto": "Apresento o que encontrei e um plano com prioridades, formato e investimento."
+              "texto": "Apresento o que encontrei e o caminho: um plano à medida ou o Método FIBRA."
             },
             {
               "item": "Execução"
@@ -1553,7 +1553,9 @@
         }
       ],
       "ligacoes": [
+        "/consultoria-tafeta-360/",
         "/marcas-de-moda/",
+        "/metodo-fibra/",
         "/politica-de-privacidade/",
         "https://wa.me/351936582165?text=Ol%C3%A1%20T%C3%A2nia%2C%20vim%20pelo%20site."
       ],
@@ -1681,8 +1683,8 @@
     {
       "caminho": "/metodo-fibra/",
       "url": "https://taniasilveira.pt/metodo-fibra/",
-      "titulo_seo": "Método FIBRA · Acompanhamento estratégico de 6 meses para marcas de moda",
-      "descricao_seo": "Método FIBRA: acompanhamento estratégico 1:1 de 6 meses para marcas de moda. Coleção, produto, margem, posicionamento e mentalidade de decisão, com Tânia Silveira.",
+      "titulo_seo": "Método FIBRA · Acompanhamento estratégico de 6 meses para marcas de moda e empresas têxteis",
+      "descricao_seo": "Método FIBRA: acompanhamento estratégico 1:1 de 6 meses para marcas de moda e empresas têxteis. Estrutura, produto, margem e decisão, com Tânia Silveira.",
       "seccoes": [
         {
           "tipo": "page-head",
@@ -1692,7 +1694,7 @@
               "titulo": "O Método FIBRA não é mentoria de conteúdo. É estrutura de negócio."
             },
             {
-              "texto": "Em 6 meses, a tua marca passa a ter direção, margem e decisões com critério. Trabalhamos lado a lado, da coleção à forma como pensas o negócio."
+              "texto": "Seis meses lado a lado para a tua marca ou empresa ganhar direção, margem e decisões com critério."
             }
           ]
         },
@@ -1701,7 +1703,7 @@
           "id": null,
           "conteudo": [
             {
-              "texto": "O Método FIBRA é um acompanhamento estratégico individual de 6 meses para marcas de moda que já perceberam o problema e precisam de o resolver com estrutura. Assenta em três pilares: Mentalidade, Produto e Digital. Inclui organização de coleção, lógica de produto, ajuste de margem, direção de posicionamento e desenvolvimento de mentalidade de decisão. A entrada é por candidatura."
+              "texto": "O Método FIBRA é um acompanhamento estratégico individual de 6 meses para marcas de moda e empresas têxteis que precisam de estrutura para crescer. Assenta em três pilares: Mentalidade, Produto e Digital, e adapta-se ao negócio de cada um. A entrada é por candidatura."
             }
           ]
         },
@@ -1773,7 +1775,7 @@
               "texto": "Entre sessões, falas comigo por escrito, nos canais definidos. Não ficas com dúvidas por resolver."
             },
             {
-              "subtitulo": "Seis meses para a tua marca deixar de depender de improviso."
+              "subtitulo": "Seis meses para o teu negócio deixar de depender de improviso."
             },
             {
               "texto": "Entrada por candidatura"
@@ -1840,7 +1842,7 @@
               "titulo": "Para quem quer parar de crescer por esforço."
             },
             {
-              "texto": "Três perfis, o mesmo problema: a marca depende demasiado de ti e do improviso."
+              "texto": "Marcas de moda ou empresas têxteis. O mesmo problema: o negócio depende demasiado de ti e do improviso."
             },
             {
               "texto": "“Vendo todos os meses, mas no fim não sobra nada.”"
@@ -1867,16 +1869,16 @@
               "texto": "Crias critérios para decidir sem estar em tudo. A marca ganha estrutura para escalar e deixa de girar à tua volta."
             },
             {
-              "texto": "“Quero criar produto meu, mas não quero errar a primeira coleção.”"
+              "texto": "“A empresa produz bem, mas não cresce como devia.”"
             },
             {
               "pergunta": "Porque é para ti"
             },
             {
-              "texto": "Tens a ideia e alguma experiência, talvez em revenda. Falta saber que peças fazer, com que fornecedores, em que quantidades e a que preço."
+              "texto": "A qualidade existe, mas o produto, o preço e a forma de chegar ao mercado não acompanham. As decisões dependem de poucas pessoas."
             },
             {
-              "texto": "Acompanho o pensamento, a estrutura e as decisões até à primeira coleção, com olho de quem conhece o chão de fábrica."
+              "texto": "Seis meses para pôr estrutura na decisão, no produto e na comunicação, com olho de quem conhece a fábrica por dentro."
             },
             {
               "texto": "Não é para quem procura atalhos, quer alguém que faça o conteúdo por si ou espera resultados sem mudar nada. O método pede decisão."
@@ -2140,7 +2142,7 @@
             "@type": "Service",
             "@id": "https://taniasilveira.pt/metodo-fibra/#servico",
             "name": "Método FIBRA",
-            "description": "Método FIBRA: acompanhamento estratégico 1:1 de 6 meses para marcas de moda. Coleção, produto, margem, posicionamento e mentalidade de decisão, com Tânia Silveira.",
+            "description": "Método FIBRA: acompanhamento estratégico 1:1 de 6 meses para marcas de moda e empresas têxteis. Estrutura, produto, margem e decisão, com Tânia Silveira.",
             "provider": {
               "@id": "https://taniasilveira.pt/#tania"
             },
@@ -2674,18 +2676,18 @@
     {
       "caminho": "/consultoria-tafeta-360/",
       "url": "https://taniasilveira.pt/consultoria-tafeta-360/",
-      "titulo_seo": "Consultoria Tafetá 360 · Consultoria estratégica para marcas de moda",
-      "descricao_seo": "Consultoria Tafetá 360: sessão estratégica de 2 horas + seguimento de 1 hora ao fim de um mês, para marcas de moda que já vendem e precisam de afinar produto, margem e estratégia comercial.",
+      "titulo_seo": "Consultoria Tafetá 360 · Consultoria estratégica para marcas de moda e empresas têxteis",
+      "descricao_seo": "Consultoria Tafetá 360: sessão estratégica de 2 horas + seguimento de 1 hora ao fim de um mês, para marcas de moda e empresas têxteis que precisam de afinar o negócio com precisão.",
       "seccoes": [
         {
           "tipo": "page-head",
           "id": null,
           "conteudo": [
             {
-              "titulo": "Para quem já tem a marca a funcionar e quer afinar com precisão."
+              "titulo": "Para marcas e empresas que já funcionam e querem afinar com precisão."
             },
             {
-              "texto": "Uma intervenção estratégica para marcas com base criada. Corrigimos falhas estruturais, afinamos produto e margem e definimos uma direção comercial clara."
+              "texto": "Uma intervenção estratégica pontual. Olhamos para o negócio inteiro, identificamos o que corrigir e definimos a direção."
             }
           ]
         },
@@ -2694,7 +2696,7 @@
           "id": null,
           "conteudo": [
             {
-              "texto": "A Consultoria Tafetá 360 é uma sessão estratégica de 2 horas, seguida de uma sessão de seguimento de 1 hora ao fim de um mês. É para marcas de moda que já vendem e precisam de impacto sem o compromisso de um acompanhamento de 6 meses. Foco em produto, margem, falhas estruturais e estratégia comercial."
+              "texto": "A Consultoria Tafetá 360 é uma sessão estratégica de 2 horas, seguida de uma sessão de seguimento de 1 hora ao fim de um mês. É para marcas de moda e empresas têxteis que precisam de impacto sem o compromisso de um acompanhamento de 6 meses."
             }
           ]
         },
@@ -2784,7 +2786,7 @@
               "item": "Sessão estratégica de 2 horas"
             },
             {
-              "texto": "Olhamos para a marca inteira: produto, margem, posicionamento, operação comercial."
+              "texto": "Olhamos para o negócio inteiro e para o que o está a travar."
             },
             {
               "item": "Plano de correção"
@@ -2817,9 +2819,6 @@
               "item": "Intervenção pontual"
             },
             {
-              "item": "Para marcas que já funcionam"
-            },
-            {
               "item": "2 horas + 1 hora de seguimento"
             },
             {
@@ -2832,13 +2831,10 @@
               "item": "Acompanhamento de 6 meses"
             },
             {
-              "item": "Para marcas que precisam de estrutura"
-            },
-            {
               "item": "Trabalho 1:1 contínuo"
             },
             {
-              "item": "Reestruturar o negócio"
+              "item": "Estruturar o negócio"
             },
             {
               "texto": "Conhecer o Método FIBRA →"
@@ -2859,10 +2855,10 @@
               "texto": "Uma sessão de 2 horas e uma sessão de seguimento de 1 hora, um mês depois."
             },
             {
-              "pergunta": "A Tafetá 360 serve para marcas que estão a começar?"
+              "pergunta": "A Tafetá 360 é para marcas ou para empresas?"
             },
             {
-              "texto": "Não é o ideal. É pensada para marcas com base criada que já vendem. Se estás a começar, o Diagnóstico Alinhavar ou a Lista de Fornecedores fazem mais sentido."
+              "texto": "Para as duas. Funciona para marcas de moda e para empresas têxteis com o negócio a funcionar. Não é o ideal para quem está a começar. Se estás a começar, o Diagnóstico Alinhavar ou a Lista de Fornecedores fazem mais sentido."
             }
           ]
         },
@@ -2890,7 +2886,7 @@
             "@type": "Service",
             "@id": "https://taniasilveira.pt/consultoria-tafeta-360/#servico",
             "name": "Consultoria Tafetá 360",
-            "description": "Consultoria Tafetá 360: sessão estratégica de 2 horas + seguimento de 1 hora ao fim de um mês, para marcas de moda que já vendem e precisam de afinar produto, margem e estratégia comercial.",
+            "description": "Consultoria Tafetá 360: sessão estratégica de 2 horas + seguimento de 1 hora ao fim de um mês, para marcas de moda e empresas têxteis que precisam de afinar o negócio com precisão.",
             "provider": {
               "@id": "https://taniasilveira.pt/#tania"
             },
@@ -2934,10 +2930,10 @@
               },
               {
                 "@type": "Question",
-                "name": "A Tafetá 360 serve para marcas que estão a começar?",
+                "name": "A Tafetá 360 é para marcas ou para empresas?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Não é o ideal. É pensada para marcas com base criada que já vendem. Se estás a começar, o Diagnóstico Alinhavar ou a Lista de Fornecedores fazem mais sentido."
+                  "text": "Para as duas. Funciona para marcas de moda e para empresas têxteis com o negócio a funcionar. Não é o ideal para quem está a começar. Se estás a começar, o Diagnóstico Alinhavar ou a Lista de Fornecedores fazem mais sentido."
                 }
               }
             ]
@@ -6205,19 +6201,16 @@
               "texto": "2 horas + 1 hora de seguimento"
             },
             {
-              "texto": "Para marcas que já vendem e precisam de afinar produto, margem e estratégia comercial, sem um acompanhamento longo."
+              "texto": "Para marcas de moda e empresas têxteis que querem afinar o negócio com precisão, sem um acompanhamento longo."
             },
             {
-              "item": "Formulário antes da sessão"
+              "item": "2 horas de consultoria"
             },
             {
-              "item": "2 horas de consultoria online"
+              "item": "O que corrigir, por prioridades"
             },
             {
-              "item": "Plano de correção, por prioridades"
-            },
-            {
-              "item": "Seguimento de 1 hora ao fim de um mês"
+              "item": "Seguimento ao fim de um mês"
             },
             {
               "subtitulo": "Método FIBRA"
@@ -6226,19 +6219,16 @@
               "texto": "6 meses · 12 sessões 1:1 · por candidatura"
             },
             {
-              "texto": "O acompanhamento para estruturar a marca inteira: mentalidade, produto e digital a funcionar como um só sistema."
+              "texto": "Seis meses lado a lado para estruturar o negócio, seja uma marca de moda ou uma empresa têxtil."
             },
             {
-              "item": "Diagnóstico de partida e de chegada"
+              "item": "12 sessões 1:1"
             },
             {
-              "item": "Coleção, preço e margem"
+              "item": "Mentalidade, produto e digital"
             },
             {
-              "item": "Posicionamento e comunicação"
-            },
-            {
-              "item": "Acompanhamento por mensagem"
+              "item": "Acompanhamento entre sessões"
             },
             {
               "subtitulo": "Consultoria para empresas"
