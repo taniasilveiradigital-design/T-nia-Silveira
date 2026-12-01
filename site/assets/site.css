@@ -914,3 +914,13 @@ body.has-bar .wa{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 .f-icons a:hover{background:#b26d47;border-color:#b26d47;color:#fff;text-decoration:none}
 .f-icons svg{width:20px;height:20px}
 @media (max-width:600px){.h2proof{grid-template-columns:1fr}.h2proof div{display:flex;align-items:baseline;gap:12px;padding:16px 0;border-bottom:1px solid rgba(244,233,223,.12)}.h2proof div:last-child{border-bottom:0}.h2proof b{font-size:28px;white-space:nowrap}.h2proof span{font-size:13px;line-height:1.4}}
+/* blindagem contra CSS antigo do tema (CSS adicional do WordPress) */
+nav{position:static;top:auto;left:auto;right:auto;width:auto;z-index:auto;backdrop-filter:none;-webkit-backdrop-filter:none;background:none;border:0}
+section,footer{z-index:auto}
+footer{padding:0;border:0;background:none;display:block}
+footer p{font-size:inherit;color:inherit}
+.hero{min-height:0;display:block;text-align:left;overflow:visible}
+.hero::before,.hero::after,.card::before,.card::after{content:none}
+.card:hover{transform:none}
+.card h3{font-family:var(--serif);margin-bottom:.4em;line-height:1.15}
+.reveal{opacity:1;transform:none}

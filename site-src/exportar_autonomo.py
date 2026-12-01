@@ -22,6 +22,9 @@ css = open(os.path.join(TS, "site.css"), encoding="utf-8").read()
 css += """
 .e-con:has(#ts),.e-con-inner:has(#ts),.elementor-section:has(#ts),.elementor-container:has(#ts),.elementor-column:has(#ts),.elementor-widget-wrap:has(#ts),.elementor-element:has(#ts),.elementor-widget-container:has(#ts){max-width:none!important;width:100%!important;padding:0!important;margin:0!important;--padding-top:0px;--padding-right:0px;--padding-bottom:0px;--padding-left:0px;--container-max-width:100%;--content-width:100%;--gap:0px}
 body:has(#ts) header.header,body:has(#ts) .header-main,body:has(#ts) footer.site-footer,body:has(#ts) .nv-page-title-wrap,body:has(#ts) .nv-page-title{display:none!important}
+body:has(#ts)::before,body:has(#ts)::after{display:none!important;content:none!important}
+body:has(#ts){background:#faf6f1!important;color:#2b1c16}
+#ts .mast{z-index:1001!important}
 body:has(#ts) .neve-main,body:has(#ts) .container,body:has(#ts) .single-page-container{max-width:none!important;padding:0!important;margin:0!important;width:100%!important}
 """
 js = "".join(open(os.path.join(TS, f), encoding="utf-8").read() + "\n" for f in ("site.js", "ferramentas.js", "agenda.js", "candidatura.js"))
