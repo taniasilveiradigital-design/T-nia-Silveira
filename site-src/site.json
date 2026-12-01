@@ -393,6 +393,33 @@
               "texto": "Ver tudo para marcas de moda →"
             },
             {
+              "titulo": "Quanto ganhas, de verdade, em cada peça?"
+            },
+            {
+              "texto": "Mete o custo e o preço de uma peça tua. A conta faz-se à tua frente, sem IVA, que o IVA não é teu."
+            },
+            {
+              "texto": "Fazer a conta completa, com portes, taxas e devoluções →"
+            },
+            {
+              "campo": "Custo da peça€"
+            },
+            {
+              "campo": "Preço de venda com IVA€"
+            },
+            {
+              "campo": "Desconto médio 10%"
+            },
+            {
+              "texto": "margem bruta"
+            },
+            {
+              "subtitulo": "Cada empresa trava num sítio diferente. A raiz está na estrutura."
+            },
+            {
+              "texto": "Escolhe o que mais se parece com a tua empresa. Eu digo-te por onde começamos."
+            },
+            {
               "subtitulo": "Produzimos muito, a margem não aparece."
             },
             {
@@ -432,25 +459,34 @@
               "texto": "Ver tudo para empresas têxteis →"
             },
             {
-              "titulo": "Quanto ganhas, de verdade, em cada peça?"
+              "titulo": "Fábricas, confeções e empresas têxteis. Começa por uma consultoria."
             },
             {
-              "texto": "Mete o custo e o preço de uma peça tua. A conta faz-se à tua frente, sem IVA, que o IVA não é teu."
+              "texto": "Olho para a empresa por dentro, com a experiência de quem trabalhou do lado da produção. A partir daí, apresento um plano à medida."
             },
             {
-              "texto": "Fazer a conta completa, com portes, taxas e devoluções →"
+              "item": "Primeiro contacto"
             },
             {
-              "campo": "Custo da peça€"
+              "texto": "Contas-me o que se passa na empresa."
             },
             {
-              "campo": "Preço de venda com IVA€"
+              "item": "Consultoria"
             },
             {
-              "campo": "Desconto médio 10%"
+              "texto": "Produto, operação, equipa, números e decisões."
             },
             {
-              "texto": "margem bruta"
+              "item": "Plano à medida"
+            },
+            {
+              "texto": "Prioridades, formato e investimento."
+            },
+            {
+              "item": "Execução"
+            },
+            {
+              "texto": "Acompanho a implementação, se o plano avançar."
             }
           ]
         },
@@ -536,42 +572,6 @@
             },
             {
               "texto": "Doze sessões 1:1 durante seis meses. Mentalidade, produto e digital a funcionar como um só sistema, lado a lado comigo."
-            }
-          ]
-        },
-        {
-          "tipo": "dark",
-          "id": "empresas-home",
-          "conteudo": [
-            {
-              "titulo": "Fábricas, confeções e empresas têxteis. Começa por uma consultoria."
-            },
-            {
-              "texto": "Olho para a empresa por dentro, com a experiência de quem trabalhou do lado da produção. A partir daí, apresento um plano à medida."
-            },
-            {
-              "item": "Primeiro contacto"
-            },
-            {
-              "texto": "Contas-me o que se passa na empresa."
-            },
-            {
-              "item": "Consultoria"
-            },
-            {
-              "texto": "Produto, operação, equipa, números e decisões."
-            },
-            {
-              "item": "Plano à medida"
-            },
-            {
-              "texto": "Prioridades, formato e investimento."
-            },
-            {
-              "item": "Execução"
-            },
-            {
-              "texto": "Acompanho a implementação, se o plano avançar."
             }
           ]
         },
@@ -861,6 +861,7 @@
         "/autodiagnostico/",
         "/calculadora-de-margem/",
         "/consultoria-tafeta-360/",
+        "/contacto/",
         "/diagnostico-alinhavar/",
         "/empresas/",
         "/guias/como-calcular-preco-e-margem-de-uma-peca-de-roupa/",
