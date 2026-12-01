@@ -350,7 +350,13 @@ window.TS_POST = function (form, apiUrl) {
   }
   filtros();
   fetch(box.dataset.api).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (posts) {
-    if (!Array.isArray(posts) || !posts.length) return;
+    if (!Array.isArray(posts)) return;
+    // fora: o artigo antigo do site anterior e tudo o que ficou sem categoria
+    posts = posts.filter(function (p) {
+      var c = ((((p._embedded || {})['wp:term'] || [])[0] || [])[0] || {});
+      return p.slug !== 'taniasilveira-pt' && c.slug !== 'uncategorized' && c.slug !== 'sem-categoria';
+    });
+    if (!posts.length) return;
     var bar = document.querySelector('.blog-f'), known = {};
     bar.querySelectorAll('button').forEach(function (b) { known[b.dataset.f] = 1; });
     var html = posts.map(function (p) {
