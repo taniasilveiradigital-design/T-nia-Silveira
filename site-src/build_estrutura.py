@@ -218,7 +218,7 @@ CSS = """
 #tv .faq details p{padding:0 clamp(22px,4vw,60px) 32px calc(clamp(22px,4vw,60px) + 1.5em + clamp(18px,4vw,50px));color:#e3d2c4;max-width:900px}
 /* rodapé */
 #tv .foot2{background:#150d09;padding:60px 0 30px;font-size:15px;color:var(--creme)}
-#tv .foot2 .row{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;padding-bottom:34px;border-bottom:1px solid rgba(246,237,228,.4)}
+#tv .foot2 .row{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap;padding-bottom:34px;border-bottom:1px solid rgba(246,237,228,.4)}
 #tv .foot2 .logo{font:400 42px/1 var(--serif);color:#fff;margin-bottom:6px}
 #tv .foot2 .logo + .script{font-size:30px;color:var(--terra2);margin-bottom:24px}
 #tv .foot2 p{margin-top:8px;color:#e3d2c4}
@@ -437,8 +437,6 @@ HTML = f"""<link rel="preconnect" href="https://fonts.googleapis.com"><link rel=
     <div>
       <div class="logo">Tânia Silveira</div>
       <div class="script">estratégia para moda e têxtil</div>
-      <p>NIF {NIF}</p>
-      <p>{MORADA}</p>
     </div>
     <div class="icons">
       <a href="mailto:contacto@taniasilveira.pt" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 7 9 6 9-6"/></svg></a>
@@ -465,6 +463,6 @@ d = os.path.join(ROOT, "site", "nova-estrutura")
 os.makedirs(d, exist_ok=True)
 open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(
     '<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-    '<meta name="robots" content="noindex"><title>Tânia Silveira · Estrutura antes do crescimento</title></head><body style="margin:0">'
+    '<meta name="robots" content="noindex"><title>Tânia Silveira · Estrutura antes do crescimento</title><style>body{margin:0}</style></head><body>'
     + HTML + "</body></html>")
 print(out_paste, os.path.getsize(out_paste) // 1024, "KB")
