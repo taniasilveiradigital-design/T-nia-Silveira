@@ -12,3 +12,21 @@ body.single-post blockquote{border-left:3px solid #b26d47;background:#fff;paddin
 body.single-post .nv-meta-list,body.single-post .nv-meta-list a{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#b26d47}
 body.single-post .header-main,body.single-post .site-footer{background:#2b1c16}
 body.single-post .header-main a,body.single-post .site-footer a,body.single-post .site-footer{color:#f4e9df}
+
+
+/* CABEÇALHO ESCURO COM LETRAS CLARAS */
+#ts .mast{background:#2b1c16!important;border-bottom:1px solid rgba(244,233,223,.14)!important;backdrop-filter:none!important}
+#ts .mast .brand{color:#fff!important}
+#ts .mast .brand small{color:#d9a17e!important}
+#ts .mast nav,#ts .mast .nav{position:static!important;top:auto!important;left:auto!important;width:auto!important;z-index:auto!important;background:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border:0!important}
+#ts .mast .nav a:not(.btn),#ts .mast .dd-t{color:#f4e9df!important}
+#ts .mast .nav a:not(.btn):hover,#ts .mast .nav a[aria-current=page]{color:#d9a17e!important}
+#ts .mast .nav .btn{background:#b26d47!important;border-color:#b26d47!important;color:#fff!important}
+#ts .mast .nav .btn:hover{background:#c27a52!important;border-color:#c27a52!important}
+#ts .mast .burger span{background:#f4e9df!important}
+#ts .mast .dd-m a b{color:#5c3b2e!important}
+@media (max-width:980px){
+#ts .mast .nav{position:fixed!important;inset:76px 0 auto 0!important;width:auto!important;z-index:1001!important;background:#2b1c16!important;border-bottom:1px solid rgba(244,233,223,.14)!important}
+#ts .mast .nav a{border-color:rgba(244,233,223,.14)!important}
+#ts .mast .dd-m a b{color:#f4e9df!important}
+}
