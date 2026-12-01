@@ -269,13 +269,24 @@
       var src = img ? ((img.medium_large || img.large || img.full || {}).source_url) : '';
       var cat = (((emb['wp:term'] || [])[0] || [])[0] || {}).name || 'Artigo';
       if (!known[cat]) { known[cat] = 1; bar.insertAdjacentHTML('beforeend', '<button type="button" data-f="' + esc(cat) + '">' + esc(cat) + '</button>'); }
-      var ex = strip(p.excerpt && p.excerpt.rendered); if (ex.length > 160) ex = ex.slice(0, 157) + '…';
+      var ex = strip(p.excerpt && p.excerpt.rendered); if (ex.length > 260) ex = ex.slice(0, 257) + '…';
       var data = new Date(p.date).toLocaleDateString('pt-PT', { day: 'numeric', month: 'long', year: 'numeric' });
-      return '<a class="post" href="' + esc(p.link) + '" data-cat="' + esc(cat) + '">' +
-        (src ? '<span class="post-img"><img src="' + esc(src) + '" alt="" loading="lazy"></span>' : '<span class="post-img ph" aria-hidden="true"><span>' + esc(cat) + '</span></span>') +
-        '<span class="post-b"><span class="tag">' + esc(cat) + ' · ' + esc(data) + '</span><b>' + strip(p.title && p.title.rendered) + '</b><span class="post-d">' + esc(ex) + '</span><span class="go">Ler →</span></span></a>';
+      var img2 = src ? '<img src="' + esc(src) + '" alt="" loading="lazy">' : '<span class="ph"><span>' + esc(cat) + '</span></span>';
+      return '<article class="post" data-cat="' + esc(cat) + '"><div class="post-b"><div class="post-meta"><span class="post-cat">' + esc(cat) + '</span><span class="post-by">Por Tânia Silveira · ' + esc(data) + '</span></div>' +
+        '<h2><a href="' + esc(p.link) + '">' + strip(p.title && p.title.rendered) + '</a></h2><p class="post-d">' + esc(ex) + '</p><a class="post-more" href="' + esc(p.link) + '">Continuar a ler <span aria-hidden="true">⟶</span></a></div>' +
+        '<a class="post-img" href="' + esc(p.link) + '" tabindex="-1" aria-hidden="true">' + img2 + '</a></article>';
     }).join('');
     box.insertAdjacentHTML('afterbegin', html);
     filtros();
   }).catch(function () {});
+})();
+
+/* ---------- Newsletter ---------- */
+(function () {
+  document.querySelectorAll('form[data-news]').forEach(function (f) {
+    f.addEventListener('submit', function (ev) {
+      ev.preventDefault(); var b = f.querySelector('button'); b.disabled = true;
+      TS_POST(f).catch(function () {}).then(function () { f.querySelector('.nok').hidden = false; b.hidden = true; });
+    });
+  });
 })();

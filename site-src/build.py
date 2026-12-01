@@ -132,6 +132,42 @@ def agenda_html(key, titulo, duracao, fallback):
 <div class="ag-right">{widget}</div>
 </div></div></section>"""
 
+GUIA_IMG = {"Preço e margem": "tania-silveira-fita-metrica", "Fornecedores e produção": "mostruario-tecidos-ficha-tecnica", "Começar uma marca": "moodboard-colecao-moda"}
+GUIA_DATA = "20 de novembro de 2026"
+APLICAR = {
+    "Preço e margem": ("Margem e preço", "Faz a conta com os números da tua marca e, se a margem não aparecer, revemos juntos o produto e o preço.",
+                       [("Calculadora de margem", "/calculadora-de-margem/"), ("Consultoria Tafetá 360", "/consultoria-tafeta-360/")]),
+    "Fornecedores e produção": ("Produção e fornecedores", "Começa pelos contactos certos e, se a produção já é parte do problema, estruturamos o negócio à volta dela.",
+                       [("Lista de Fornecedores", "/lista-estrategica-de-fornecedores/"), ("Método FIBRA", "/metodo-fibra/")]),
+    "Começar uma marca": ("Começar com base", "Responde às 10 perguntas antes de produzir. Se três ou mais ficarem sem resposta, falamos no diagnóstico.",
+                       [("Guia grátis", "/guia-10-perguntas/"), ("Diagnóstico Alinhavar", "/diagnostico-alinhavar/")]),
+}
+
+def news_form(fid):
+    return f"""<form class="nform" name="newsletter" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-news>
+<input type="hidden" name="form-name" value="newsletter"><input type="hidden" name="origem" value="{fid}">
+<p class="hp"><label>Não preencher <input name="bot-field"></label></p>
+<label for="n-nome-{fid}">Nome<input id="n-nome-{fid}" name="nome" required autocomplete="name"></label>
+<label for="n-email-{fid}">Email<input id="n-email-{fid}" name="email" type="email" required autocomplete="email"></label>
+<label class="chk"><input type="checkbox" name="consentimento" value="sim" required><span>Quero receber os textos da Tânia por email. Posso cancelar a qualquer momento.</span></label>
+<button class="btn" type="submit">Subscrever</button>
+<p class="nok" hidden>Feito. O próximo texto chega ao teu email.</p></form>"""
+
+def artigo_fim(tag, atual=""):
+    t, txt, links = APLICAR.get(tag, APLICAR["Começar uma marca"])
+    return f"""<div class="art-next" id="ler-a-seguir"><h2 class="art-h">O que ler a seguir</h2><p>Aprofunda estas decisões com outros exemplos e critérios práticos.</p>__LER__{atual}</div>
+<div class="art-apply"><h2 class="art-h">Aplicar este conhecimento</h2><h3>{e(t)}</h3><p>{e(txt)}</p>
+<div class="btns">{"".join(f'<a class="btn" href="{h}">{e(n)}</a>' for n, h in links)}</div></div>"""
+
+def news_band(fid):
+    return f"""<section class="alt news"><div class="wrap split top">
+<div><span class="eyebrow">Newsletter</span><h2>Recebe os meus textos <em>sobre moda e têxtil.</em></h2>
+<p>Notas do chão de fábrica por email: margem, produto, fornecedores e decisão. Sem ruído, quando há alguma coisa que vale a pena dizer.</p></div>
+<div class="nbox">{news_form(fid)}</div></div></section>
+<section class="next-big"><div class="wrap"><span class="eyebrow">O próximo passo</span>
+<a href="/diagnostico-alinhavar/candidatura/">Pede o diagnóstico <span aria-hidden="true">↗</span></a>
+<a href="/metodo-fibra/">Conhece o Método FIBRA <span aria-hidden="true">↗</span></a></div></section>"""
+
 def pic(name, alt, h=1650, lazy=True, sizes="(max-width:860px) 90vw, 40vw"):
     return (f'<picture><source type="image/webp" srcset="/assets/img/{name}-600.webp 600w, /assets/img/{name}-1100.webp 1100w" sizes="{sizes}">'
             f'<img src="/assets/img/{name}.jpg" width="1100" height="{h}" alt="{alt}"' + (' loading="lazy"' if lazy else ' fetchpriority="high"') + '></picture>')
@@ -505,11 +541,10 @@ def guia(slug, titulo, h1, desc, tag, resumo, corpo, faqs, tempo):
 {corpo}
 <h2>Perguntas frequentes</h2>
 {f_h}
-<div class="aside-cta"><h3>Queres que olhe para os números da tua marca?</h3>
-<p>No Diagnóstico Alinhavar identifico onde a tua marca está a perder margem e o que tens de decidir primeiro.</p>
-<a class="btn light" href="/diagnostico-alinhavar/">Pedir o diagnóstico</a></div>
+{artigo_fim(tag, "<!--atual:" + path + "-->")}
 </div>
 </article>
+{news_band("artigo")}
 """ + FOOT
     write(path, p, "0.7")
 
@@ -648,22 +683,31 @@ guia("revenda-ou-marca-propria",
 
 # Blog: os guias fixos + artigos publicados no WordPress (lidos da API do WordPress, quando existir)
 c_h, c_s = crumbs([("Blog", "/blog/")])
-fixos = "".join(f'<a class="post" href="{p}" data-cat="{e(tag)}"><span class="post-img ph" aria-hidden="true"><span>{e(tag)}</span></span><span class="post-b"><span class="tag">{e(tag)}</span><b>{e(t)}</b><span class="post-d">{e(d)}</span><span class="go">Ler →</span></span></a>' for p, t, d, tag in GUIAS)
+def post_card(href, cat, data, titulo, resumo, img_html):
+    return (f'<article class="post" data-cat="{e(cat)}"><div class="post-b"><div class="post-meta"><span class="post-cat">{e(cat)}</span><span class="post-by">Por Tânia Silveira · {e(data)}</span></div>'
+            f'<h2><a href="{href}">{e(titulo)}</a></h2><p class="post-d">{e(resumo)}</p><a class="post-more" href="{href}">Continuar a ler <span aria-hidden="true">⟶</span></a></div>'
+            f'<a class="post-img" href="{href}" tabindex="-1" aria-hidden="true">{img_html}</a></article>')
+fixos = "".join(post_card(p, tag, GUIA_DATA, t, d, pic(GUIA_IMG.get(tag, "moodboard-colecao-moda"), "", sizes="(max-width:860px) 92vw, 45vw")) for p, t, d, tag in GUIAS)
+# preencher "O que ler a seguir" nos guias já escritos
+for gp, gt, gd, gtag in GUIAS:
+    fn = os.path.join(ROOT, gp.strip("/"), "index.html")
+    h = open(fn, encoding="utf-8").read()
+    outros = [g for g in GUIAS if g[0] != gp]
+    lista = "<ul>" + "".join(f'<li><a href="{g[0]}">{e(g[1])}</a></li>' for g in outros) + '<li><a href="/blog/">Ver todos os artigos</a></li></ul>'
+    h = re.sub(r"__LER__<!--atual:[^>]*-->", lista, h)
+    open(fn, "w", encoding="utf-8").write(h)
 cats = sorted(set(g[3] for g in GUIAS))
 p = head("/blog/", "Blog · Estratégia para marcas de moda e têxtil · Tânia Silveira",
          "Artigos de Tânia Silveira sobre marcas de moda e indústria têxtil: preço, margem, fornecedores, coleção, posicionamento e decisão.",
          [c_s, {"@type": "Blog", "name": "Blog Tânia Silveira", "url": SITE + "/blog/", "inLanguage": "pt-PT", "author": {"@id": SITE + "/#tania"},
                 "blogPost": [{"@id": SITE + g[0] + "#artigo"} for g in GUIAS]}])
 p += f"""<section class="page-head"><div class="wrap">{c_h}
-<span class="eyebrow">Blog</span><h1>Notas do <em>chão de fábrica.</em></h1>
+<h1 class="blog-h">Blog</h1><p class="blog-sub">Notas do <em>chão de fábrica.</em></p>
 <p class="lead">Preço, margem, fornecedores, coleção e decisão. Para quem lidera marcas de moda e empresas têxteis e quer decidir com critério.</p>
 <div class="blog-f" role="tablist" aria-label="Filtrar artigos"><button type="button" class="on" data-f="">Tudo</button>{"".join(f'<button type="button" data-f="{e(c)}">{e(c)}</button>' for c in cats)}</div>
 </div></section>
 <section style="padding-top:0"><div class="wrap"><div class="posts" id="posts" data-api="/wp-json/wp/v2/posts?per_page=12&_embed=1">{fixos}</div></div></section>
-<section class="alt"><div class="wrap split">
-<div><span class="eyebrow">Guia grátis</span><h2>Antes de produzir, <em>responde a isto.</em></h2><p class="lead">As 10 perguntas que separam uma coleção com margem de uma coleção parada no armazém.</p></div>
-<div>{guia_form("blog")}</div></div></section>
-{final_cta()}""" + FOOT
+{news_band("blog")}""" + FOOT
 write("/blog/", p, "0.8")
 
 # Guias hub

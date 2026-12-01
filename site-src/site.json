@@ -3666,7 +3666,10 @@
           "id": null,
           "conteudo": [
             {
-              "titulo": "Notas do chão de fábrica."
+              "titulo": "Blog"
+            },
+            {
+              "texto": "Notas do chão de fábrica."
             },
             {
               "texto": "Preço, margem, fornecedores, coleção e decisão. Para quem lidera marcas de moda e empresas têxteis e quer decidir com critério."
@@ -3674,14 +3677,38 @@
           ]
         },
         {
-          "tipo": "alt",
+          "tipo": "seccao",
           "id": null,
           "conteudo": [
             {
-              "titulo": "Antes de produzir, responde a isto."
+              "titulo": "Como calcular o preço e a margem de uma peça de roupa"
             },
             {
-              "texto": "As 10 perguntas que separam uma coleção com margem de uma coleção parada no armazém."
+              "texto": "Passo a passo para calcular o custo real, o preço de venda e a margem de uma peça de roupa, com IVA e revenda. Escrito por quem trabalhou em produção têxtil."
+            },
+            {
+              "titulo": "Como escolher um fornecedor têxtil em Portugal"
+            },
+            {
+              "texto": "Critérios para escolher confeções, fornecedores de tecido e malha em Portugal: quantidades mínimas, amostras, prazos, ficha técnica e certificações."
+            },
+            {
+              "titulo": "Revenda ou marca própria: por onde começar uma marca de roupa"
+            },
+            {
+              "texto": "Diferenças entre revenda de roupa e produção própria: investimento, risco, margem e controlo. Como decidir qual o modelo certo para começar a tua marca de moda."
+            }
+          ]
+        },
+        {
+          "tipo": "alt news",
+          "id": null,
+          "conteudo": [
+            {
+              "titulo": "Recebe os meus textos sobre moda e têxtil."
+            },
+            {
+              "texto": "Notas do chão de fábrica por email: margem, produto, fornecedores e decisão. Sem ruído, quando há alguma coisa que vale a pena dizer."
             },
             {
               "campo": "Nome"
@@ -3690,37 +3717,20 @@
               "campo": "Email"
             },
             {
-              "campo": "Aceito receber o guia e emails da Tânia Silveira. Posso sair quando quiser. Privacidade."
+              "campo": "Quero receber os textos da Tânia por email. Posso cancelar a qualquer momento."
             },
             {
-              "texto": "Pronto. Descarregar o guia (PDF)"
-            }
-          ]
-        },
-        {
-          "tipo": "dark final",
-          "id": null,
-          "conteudo": [
-            {
-              "titulo": "Antes de mudar tudo, percebe o que está errado."
-            },
-            {
-              "texto": "O Diagnóstico Alinhavar identifica onde está o problema real da tua marca e o que tens de fazer primeiro."
-            },
-            {
-              "texto": "Tens uma empresa têxtil? Começa por uma consultoria à empresa →"
+              "texto": "Feito. O próximo texto chega ao teu email."
             }
           ]
         }
       ],
       "ligacoes": [
-        "/assets/guia-10-perguntas-antes-de-produzir.pdf",
-        "/diagnostico-alinhavar/",
-        "/empresas/",
+        "/diagnostico-alinhavar/candidatura/",
         "/guias/como-calcular-preco-e-margem-de-uma-peca-de-roupa/",
         "/guias/como-escolher-fornecedor-textil-em-portugal/",
         "/guias/revenda-ou-marca-propria/",
-        "/politica-de-privacidade/",
+        "/metodo-fibra/",
         "https://wa.me/351936582165?text=Ol%C3%A1%20T%C3%A2nia%2C%20vim%20pelo%20site."
       ],
       "dados_estruturados": {
@@ -4351,17 +4361,64 @@
               "texto": "Revê o produto antes de mudar de fornecedor: o consumo de tecido no corte, o número de operações de costura, os aviamentos e a quantidade encomendada. Pequenas mudanças técnicas costumam ter mais impacto do que trocar de confeção."
             },
             {
-              "subtitulo": "Queres que olhe para os números da tua marca?"
+              "titulo": "O que ler a seguir"
             },
             {
-              "texto": "No Diagnóstico Alinhavar identifico onde a tua marca está a perder margem e o que tens de decidir primeiro."
+              "texto": "Aprofunda estas decisões com outros exemplos e critérios práticos."
+            },
+            {
+              "item": "Como escolher um fornecedor têxtil em Portugal"
+            },
+            {
+              "item": "Revenda ou marca própria: por onde começar uma marca de roupa"
+            },
+            {
+              "item": "Ver todos os artigos"
+            },
+            {
+              "titulo": "Aplicar este conhecimento"
+            },
+            {
+              "subtitulo": "Margem e preço"
+            },
+            {
+              "texto": "Faz a conta com os números da tua marca e, se a margem não aparecer, revemos juntos o produto e o preço."
+            }
+          ]
+        },
+        {
+          "tipo": "alt news",
+          "id": null,
+          "conteudo": [
+            {
+              "titulo": "Recebe os meus textos sobre moda e têxtil."
+            },
+            {
+              "texto": "Notas do chão de fábrica por email: margem, produto, fornecedores e decisão. Sem ruído, quando há alguma coisa que vale a pena dizer."
+            },
+            {
+              "campo": "Nome"
+            },
+            {
+              "campo": "Email"
+            },
+            {
+              "campo": "Quero receber os textos da Tânia por email. Posso cancelar a qualquer momento."
+            },
+            {
+              "texto": "Feito. O próximo texto chega ao teu email."
             }
           ]
         }
       ],
       "ligacoes": [
+        "/blog/",
         "/calculadora-de-margem/",
-        "/diagnostico-alinhavar/",
+        "/consultoria-tafeta-360/",
+        "/diagnostico-alinhavar/candidatura/",
+        "/guias/como-escolher-fornecedor-textil-em-portugal/",
+        "/guias/revenda-ou-marca-propria/",
+        "/metodo-fibra/",
         "https://wa.me/351936582165?text=Ol%C3%A1%20T%C3%A2nia%2C%20vim%20pelo%20site."
       ],
       "dados_estruturados": {
@@ -4619,18 +4676,63 @@
               "texto": "É o documento que descreve a peça para a produção: desenho técnico, medidas por tamanho, materiais, aviamentos, tipo de costura e acabamentos. Sem ficha técnica, cada fornecedor interpreta a peça à sua maneira."
             },
             {
-              "subtitulo": "Queres que olhe para os números da tua marca?"
+              "titulo": "O que ler a seguir"
             },
             {
-              "texto": "No Diagnóstico Alinhavar identifico onde a tua marca está a perder margem e o que tens de decidir primeiro."
+              "texto": "Aprofunda estas decisões com outros exemplos e critérios práticos."
+            },
+            {
+              "item": "Como calcular o preço e a margem de uma peça de roupa"
+            },
+            {
+              "item": "Revenda ou marca própria: por onde começar uma marca de roupa"
+            },
+            {
+              "item": "Ver todos os artigos"
+            },
+            {
+              "titulo": "Aplicar este conhecimento"
+            },
+            {
+              "subtitulo": "Produção e fornecedores"
+            },
+            {
+              "texto": "Começa pelos contactos certos e, se a produção já é parte do problema, estruturamos o negócio à volta dela."
+            }
+          ]
+        },
+        {
+          "tipo": "alt news",
+          "id": null,
+          "conteudo": [
+            {
+              "titulo": "Recebe os meus textos sobre moda e têxtil."
+            },
+            {
+              "texto": "Notas do chão de fábrica por email: margem, produto, fornecedores e decisão. Sem ruído, quando há alguma coisa que vale a pena dizer."
+            },
+            {
+              "campo": "Nome"
+            },
+            {
+              "campo": "Email"
+            },
+            {
+              "campo": "Quero receber os textos da Tânia por email. Posso cancelar a qualquer momento."
+            },
+            {
+              "texto": "Feito. O próximo texto chega ao teu email."
             }
           ]
         }
       ],
       "ligacoes": [
-        "/diagnostico-alinhavar/",
+        "/blog/",
+        "/diagnostico-alinhavar/candidatura/",
+        "/guias/como-calcular-preco-e-margem-de-uma-peca-de-roupa/",
         "/guias/revenda-ou-marca-propria/",
         "/lista-estrategica-de-fornecedores/",
+        "/metodo-fibra/",
         "https://wa.me/351936582165?text=Ol%C3%A1%20T%C3%A2nia%2C%20vim%20pelo%20site."
       ],
       "dados_estruturados": {
@@ -4870,16 +4972,64 @@
               "texto": "Sim. Muitas marcas usam a revenda para perceber o que a cliente compra e só depois desenvolvem produto próprio. O importante é tomar essa decisão com números: margem, rotação de stock e procura real."
             },
             {
-              "subtitulo": "Queres que olhe para os números da tua marca?"
+              "titulo": "O que ler a seguir"
             },
             {
-              "texto": "No Diagnóstico Alinhavar identifico onde a tua marca está a perder margem e o que tens de decidir primeiro."
+              "texto": "Aprofunda estas decisões com outros exemplos e critérios práticos."
+            },
+            {
+              "item": "Como calcular o preço e a margem de uma peça de roupa"
+            },
+            {
+              "item": "Como escolher um fornecedor têxtil em Portugal"
+            },
+            {
+              "item": "Ver todos os artigos"
+            },
+            {
+              "titulo": "Aplicar este conhecimento"
+            },
+            {
+              "subtitulo": "Começar com base"
+            },
+            {
+              "texto": "Responde às 10 perguntas antes de produzir. Se três ou mais ficarem sem resposta, falamos no diagnóstico."
+            }
+          ]
+        },
+        {
+          "tipo": "alt news",
+          "id": null,
+          "conteudo": [
+            {
+              "titulo": "Recebe os meus textos sobre moda e têxtil."
+            },
+            {
+              "texto": "Notas do chão de fábrica por email: margem, produto, fornecedores e decisão. Sem ruído, quando há alguma coisa que vale a pena dizer."
+            },
+            {
+              "campo": "Nome"
+            },
+            {
+              "campo": "Email"
+            },
+            {
+              "campo": "Quero receber os textos da Tânia por email. Posso cancelar a qualquer momento."
+            },
+            {
+              "texto": "Feito. O próximo texto chega ao teu email."
             }
           ]
         }
       ],
       "ligacoes": [
+        "/blog/",
         "/diagnostico-alinhavar/",
+        "/diagnostico-alinhavar/candidatura/",
+        "/guia-10-perguntas/",
+        "/guias/como-calcular-preco-e-margem-de-uma-peca-de-roupa/",
+        "/guias/como-escolher-fornecedor-textil-em-portugal/",
+        "/metodo-fibra/",
         "https://wa.me/351936582165?text=Ol%C3%A1%20T%C3%A2nia%2C%20vim%20pelo%20site."
       ],
       "dados_estruturados": {
