@@ -481,6 +481,18 @@ home += f"""
 <div class="jp-body"><span class="tag">Serviço principal · 6 meses</span><h3>Método FIBRA</h3><p class="jq">Como estruturo a marca inteira?</p><p>Doze sessões 1:1 durante seis meses. Mentalidade, produto e digital a funcionar como um só sistema, lado a lado comigo.</p>
 <div class="jp-foot"><span class="jp-price">Por candidatura</span><a class="btn light" href="/metodo-fibra/">Conhecer o FIBRA</a></div></div></article></div></div></section>
 
+<section class="dark" id="empresas-home"><div class="wrap split top">
+<div><span class="eyebrow">Para empresas têxteis</span><h2>Fábricas, confeções e empresas têxteis. <em>Começa por uma consultoria.</em></h2>
+<p class="lead">Olho para a empresa por dentro, com a experiência de quem trabalhou do lado da produção. A partir daí, apresento um plano à medida.</p>
+<a class="btn light" href="/empresas/">Ver o trabalho com empresas</a></div>
+<div><ol class="steps">
+<li><div><b>Primeiro contacto</b><p>Contas-me o que se passa na empresa.</p></div></li>
+<li><div><b>Consultoria</b><p>Produto, operação, equipa, números e decisões.</p></div></li>
+<li><div><b>Plano à medida</b><p>Prioridades, formato e investimento.</p></div></li>
+<li><div><b>Execução</b><p>Acompanho a implementação, se o plano avançar.</p></div></li>
+</ol></div>
+</div></section>
+
 
 <section class="alt"><div class="wrap split">
 <figure class="portrait" style="max-width:440px">

@@ -576,6 +576,42 @@
           ]
         },
         {
+          "tipo": "dark",
+          "id": "empresas-home",
+          "conteudo": [
+            {
+              "titulo": "Fábricas, confeções e empresas têxteis. Começa por uma consultoria."
+            },
+            {
+              "texto": "Olho para a empresa por dentro, com a experiência de quem trabalhou do lado da produção. A partir daí, apresento um plano à medida."
+            },
+            {
+              "item": "Primeiro contacto"
+            },
+            {
+              "texto": "Contas-me o que se passa na empresa."
+            },
+            {
+              "item": "Consultoria"
+            },
+            {
+              "texto": "Produto, operação, equipa, números e decisões."
+            },
+            {
+              "item": "Plano à medida"
+            },
+            {
+              "texto": "Prioridades, formato e investimento."
+            },
+            {
+              "item": "Execução"
+            },
+            {
+              "texto": "Acompanho a implementação, se o plano avançar."
+            }
+          ]
+        },
+        {
           "tipo": "alt",
           "id": null,
           "conteudo": [
