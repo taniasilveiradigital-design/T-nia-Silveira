@@ -959,3 +959,24 @@ footer p{font-size:inherit;color:inherit}
 .fv2-base{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:24px;font-size:14px;color:#f6ede4}
 .fv2-legal a{color:#f6ede4!important;text-decoration:underline;text-underline-offset:3px}
 .fv2-legal a:hover{color:#d9a17e!important}
+/* fases dinâmicas: marcas e empresas */
+.fase{max-width:980px;margin:clamp(30px,4vw,48px) auto 0}
+.fase-tabs{display:flex;justify-content:center;gap:0;border:1px solid var(--brown);width:max-content;max-width:100%;margin:0 auto 26px}
+.fase-tab{font:600 13px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:17px 24px;background:transparent;color:var(--brown);border:0;cursor:pointer;transition:background .2s,color .2s}
+.fase-tab[aria-pressed="true"]{background:var(--brown);color:#fff}
+.fase-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:22px}
+.fase-chip{display:inline-flex;align-items:center;gap:10px;font:500 15px/1 var(--sans);padding:12px 18px;border:1px solid var(--line);background:var(--white);color:var(--brown);cursor:pointer;transition:border-color .2s,background .2s,color .2s}
+.fase-chip span{font:500 18px/1 var(--serif);color:var(--terra)}
+.fase-chip:hover{border-color:var(--terra)}
+.fase-chip[aria-pressed="true"]{background:var(--terra);border-color:var(--terra);color:#fff}
+.fase-chip[aria-pressed="true"] span{color:#fff}
+.fase-panel{display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,4vw,48px);align-items:start;background:var(--white);border:1px solid var(--line);border-top:3px solid var(--terra);padding:clamp(26px,4vw,48px);animation:faseIn .35s ease}
+.fase-panel[hidden]{display:none}
+.fase-n{font:500 clamp(60px,8vw,110px)/.8 var(--serif);color:var(--terra)}
+.fase-panel h3{font-size:clamp(26px,3vw,36px);margin:0 0 12px}
+.fase-panel p{color:var(--muted);margin:0 0 16px;max-width:620px}
+.fase-panel .fase-rec{color:var(--brown)}
+.fase-panel .fase-rec b{color:var(--terra)}
+@keyframes faseIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (max-width:620px){.fase-tabs{width:100%}.fase-tab{flex:1;padding:15px 10px;font-size:11.5px;letter-spacing:.08em}.fase-panel{grid-template-columns:1fr}.fase-chip{font-size:14px;padding:11px 14px}}
+.fase-n,.fase-chip span{font-variant-numeric:lining-nums}

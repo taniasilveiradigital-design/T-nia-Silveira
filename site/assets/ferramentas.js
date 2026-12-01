@@ -290,3 +290,25 @@
     });
   });
 })();
+
+/* Fases dinâmicas (marcas / empresas) */
+(function () {
+  document.querySelectorAll('[data-fase]').forEach(function (box) {
+    var tabs = box.querySelectorAll('.fase-tab');
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () {
+        tabs.forEach(function (x) { x.setAttribute('aria-pressed', x === t ? 'true' : 'false'); });
+        box.querySelectorAll('.fase-grp').forEach(function (g) { g.hidden = g.getAttribute('data-g') !== t.getAttribute('data-g'); });
+      });
+    });
+    box.querySelectorAll('.fase-grp').forEach(function (g) {
+      var chips = g.querySelectorAll('.fase-chip');
+      chips.forEach(function (c) {
+        c.addEventListener('click', function () {
+          chips.forEach(function (x) { x.setAttribute('aria-pressed', x === c ? 'true' : 'false'); });
+          g.querySelectorAll('.fase-panel').forEach(function (pn) { pn.hidden = pn.getAttribute('data-i') !== c.getAttribute('data-i'); });
+        });
+      });
+    });
+  });
+})();
