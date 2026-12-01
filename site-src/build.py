@@ -213,9 +213,9 @@ class _Thread:
 THREAD = _Thread()
 
 NAV = [("/marcas-de-moda/", "Marcas de moda"), ("/empresas/", "Empresas"), ("/servicos/", "Serviços"), ("/ferramentas/", "Ferramentas"), ("/blog/", "Blog"), ("/sobre/", "Sobre")]
-SERVICOS_MENU = [("/diagnostico-alinhavar/", "Diagnóstico Alinhavar", "Sessão de 30 min"), ("/consultoria-tafeta-360/", "Consultoria Tafetá 360", "2h + 1h de seguimento"),
-                 ("/metodo-fibra/", "Método FIBRA", "Acompanhamento de 6 meses"), ("/empresas/", "Consultoria para empresas", "Consultoria + plano à medida"),
-                 ("/palestras/", "Palestras e formação", "Eventos, escolas, equipas"), ("/lista-estrategica-de-fornecedores/", "Lista de Fornecedores", "Desde 49 €")]
+SERVICOS_MENU = [("/diagnostico-alinhavar/", "Diagnóstico Alinhavar", "Perceber o que trava"), ("/consultoria-tafeta-360/", "Consultoria Tafetá 360", "Afinar o que existe"),
+                 ("/metodo-fibra/", "Método FIBRA", "Estruturar o negócio"), ("/empresas/", "Consultoria para empresas", "Crescer com estrutura"),
+                 ("/palestras/", "Palestras e formação", "Para eventos e equipas"), ("/lista-estrategica-de-fornecedores/", "Lista de Fornecedores", "Contactos do setor")]
 def nav_html(path):
     out = []
     for h, t in NAV:
