@@ -125,3 +125,16 @@ A resposta termina sempre com uma pergunta. Quem responde à pergunta está a qu
 - Letra serifada nas frases (como a Mariana), letra de máquina de escrever ou sans pesada na lista.
 - Palavra-chave sempre destacada na cor de acento da marca, como o GESTÃO dela.
 - Fotos: guarda 15 a 20 tuas, com ambiente, numa pasta só para isto. Rodas e não repetes na mesma semana.
+
+---
+
+## Canva · semana 7 a 12 de dezembro
+
+- Segunda 7 · Oferta FIBRA · https://canva.link/mauno9712skhtvv
+- Terça 8 · Prova FIBRA · https://canva.link/jynpuuuxhuqbtgk
+- Quarta 9 · Dor Tafetá · https://canva.link/845cy6ax0roht2l
+- Quinta 10 · Oferta Tafetá · https://canva.link/919ojdv7va78suw
+- Sexta 11 · Prova Tafetá · https://www.canva.com/d/dS7FC9qTnQ-w51T
+- Sábado 12 · Dor FIBRA · https://www.canva.com/d/dtp_PSO2awyhSfp
+
+Fotos de fundo geradas pela Canva: trocar pelas tuas antes de publicar.
