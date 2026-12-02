@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAL Identidade Visual</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion, hushed: luxo calmo de praia, muito ar
+   IDEA   folha de selos + cartão de amostras de fábrica: a marca impressa como objeto
+   PICTURE os quatro selos das estampas, desenhados, com picotado e padrão próprio
+   COLOUR areia de fundo, verde-petróleo dominante, terracota de acento, tinta castanha
+   TYPE   Cormorant Garamond + Jost
+   LAYOUT topo: nome por cima, selos em fila larga por baixo; telemóvel: 2x2 */
+:root{color-scheme:light;--areia:#F3EDE1;--linho:#FAF6EE;--mar:#0C6D67;--terra:#C7633A;--tinta:#2B231F;--palha:#C9A97A;--cobalto:#1F4E9A;--sal:#22A39A;--savana:#7A4E2D;--coral:#E5735B;--bg:var(--areia);--ink:var(--tinta)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:300 16.5px/1.6 Jost,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,48px);color:var(--mar)}
+h3{font-size:24px}
+p{margin:.4em 0 0;max-width:62ch}
+strong{font-weight:500}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:clamp(22px,2.4vw,28px);line-height:1.25;margin-top:14px;max-width:34ch}
+.small{font-size:14px;opacity:.75}
+/* topo */
+.hero{background:var(--linho)}
+.mark{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 40px}
+.word{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(72px,12vw,150px);line-height:.85;letter-spacing:.12em;color:var(--mar);margin:0}
+.sub{font-weight:400;font-size:15px;letter-spacing:.42em;color:var(--terra);margin-top:14px}
+.stamps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2.4vw,32px);margin-top:clamp(28px,4vw,52px)}
+.stamps figure{margin:0}
+.stamps svg{width:100%;height:auto;display:block;filter:drop-shadow(3px 4px 0 rgba(43,35,31,.12))}
+.stamps figcaption{margin-top:12px;font-size:15px;line-height:1.4}
+.stamps figcaption b{display:block;font-family:"Cormorant Garamond",serif;font-weight:500;font-size:22px}
+@media(max-width:720px){.stamps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* padrões */
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:32px}
+.grid4 h3{color:var(--terra);margin-bottom:6px}
+.grid4 ul{margin:0;padding-left:1.1em}
+.grid4 li{margin:.25em 0}
+@media(max-width:900px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid4{grid-template-columns:minmax(0,1fr)}}
+/* paleta */
+.pal{background:var(--mar);color:var(--linho)}
+.pal h2{color:var(--linho)}
+.mix{display:flex;height:64px;border-radius:4px;overflow:hidden;margin-top:28px;border:2px solid var(--linho)}
+.mix span{display:block}
+.sw{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:22px}
+.sw div{background:var(--linho);color:var(--tinta);border-radius:4px;overflow:hidden}
+.sw i{display:block;height:96px;border:2px solid var(--linho)}
+.sw p{margin:0;padding:12px 12px 14px;font-size:14px;line-height:1.4}
+.sw b{display:block;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:20px}
+.sw code{font:400 14px Jost,sans-serif;white-space:nowrap}
+.acc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:14px}
+.acc div{display:flex;align-items:center;gap:12px;font-size:14px;line-height:1.35}
+.acc i{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--linho)}
+@media(max-width:900px){.sw{grid-template-columns:repeat(3,minmax(0,1fr))}.acc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.sw{grid-template-columns:repeat(2,minmax(0,1fr))}.acc{grid-template-columns:minmax(0,1fr)}}
+.rule{margin-top:22px;font-size:15px}
+/* tipografia */
+.type{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:28px}
+.spec{background:var(--linho);border-radius:4px;padding:clamp(20px,3vw,36px)}
+.spec .big{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(44px,6vw,72px);line-height:1;color:var(--mar)}
+.spec .it{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(26px,3vw,34px);line-height:1.2;margin-top:12px}
+.spec .tag{font-weight:500;font-size:13px;letter-spacing:.2em;color:var(--terra);margin-top:18px}
+.spec .body{font-weight:300;font-size:16.5px;margin-top:8px}
+.scale{width:100%;border-collapse:collapse;font-size:15px}
+.scale td{padding:10px 0;border-bottom:1px solid rgba(43,35,31,.15);vertical-align:baseline}
+.scale td:last-child{text-align:right;white-space:nowrap;padding-left:12px}
+@media(max-width:760px){.type{grid-template-columns:minmax(0,1fr)}}
+/* elementos */
+.els{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:28px}
+.el{background:var(--linho);border-radius:4px;overflow:hidden;display:flex;flex-direction:column}
+.el .vis{height:200px;display:grid;place-items:center;overflow:hidden}
+.el .txt{padding:16px 18px 20px}
+.el h3{font-size:22px;color:var(--mar)}
+.el p{font-size:15px}
+@media(max-width:900px){.els{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.els{grid-template-columns:minmax(0,1fr)}}
+.stripes{width:100%;height:100%;background:repeating-linear-gradient(90deg,var(--terra) 0 34px,var(--linho) 34px 68px,var(--palha) 68px 80px,var(--linho) 80px 114px)}
+.paper{width:78%;background:#FFFDF8;padding:14px 16px;box-shadow:3px 4px 0 rgba(43,35,31,.12);transform:rotate(-2deg);color:var(--tinta)}
+.paper .mh{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:22px;text-align:center;border-bottom:1px solid var(--tinta);padding-bottom:4px}
+.paper .dt{display:flex;justify-content:space-between;font-size:11.5px;border-bottom:1px solid var(--tinta);padding:3px 0;margin-bottom:8px}
+.paper .hl{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:26px;line-height:1.05}
+.label{width:70%;background:#FFFDF8;border:1px solid var(--palha);padding:14px 16px;font-size:13px;line-height:1.5;position:relative;color:var(--tinta)}
+.label:before{content:"";position:absolute;top:-1px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--areia);border:1px solid var(--palha);transform:translateY(-50%)}
+.label b{display:block;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:20px;color:var(--mar)}
+.label .n{color:var(--terra);font-weight:500}
+/* foto + fora */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:28px}
+.two ol,.two ul{margin:10px 0 0;padding-left:1.2em}
+.two li{margin:.45em 0}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.kit{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.kit span{background:var(--linho);border:1px solid rgba(43,35,31,.15);border-radius:99px;padding:6px 14px;font-size:15px}
+.out{background:var(--tinta);color:var(--linho)}
+.out h2{color:var(--linho)}
+.out li{margin:.4em 0}
+.logo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:28px}
+.lg{background:var(--linho);border-radius:4px;padding:32px;display:flex;align-items:center;justify-content:center;gap:32px;flex-wrap:wrap}
+.lg .w{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:64px;letter-spacing:.12em;color:var(--mar);line-height:1;text-align:center}
+.lg .w small{display:block;font:400 12px Jost,sans-serif;letter-spacing:.42em;color:var(--terra);margin-top:10px}
+.lg .m{width:96px;height:96px;border-radius:50%;background:var(--mar);color:var(--linho);display:grid;place-items:center;font-family:"Cormorant Garamond",serif;font-size:58px;font-weight:500}
+@media(max-width:760px){.logo{grid-template-columns:minmax(0,1fr)}}
+footer{font-size:14px}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="wrap">
+    <div class="mark">
+      <div>
+        <p class="word">SAL</p>
+        <div class="sub">BEACH COUTURE</div>
+      </div>
+      <p class="lead">Identidade visual fechada. Paleta, letra e elementos tirados do moodboard.</p>
+    </div>
+    <div class="stamps" id="stamps"></div>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <h2>O que o moodboard tem em comum</h2>
+    <p>Mais de cem imagens e todas seguem a mesma regra: <strong>o mar é para viver, não para servir de fundo à foto.</strong></p>
+    <div class="grid4">
+      <div><h3>Cores</h3><ul>
+        <li>Areia e linho em quase todas as imagens.</li>
+        <li>Verde-água profundo, o mar visto de perto.</li>
+        <li>Terracota e laranja queimado: biquínis, laranjas, Aperol, guarda-sóis.</li>
+        <li>Castanho de pele bronzeada e palha.</li>
+        <li>Tudo pouco saturado e quente, com ar de película antiga.</li>
+      </ul></div>
+      <div><h3>Letra</h3><ul>
+        <li>Serifa elegante por cima da foto: "Estar offline é o novo luxo", "Vénus", "deSALeSOL".</li>
+        <li>Itálico para as frases.</li>
+        <li>Maiúsculas pequenas e espaçadas para a informação.</li>
+        <li>Nunca letra pesada nem gritada.</li>
+      </ul></div>
+      <div><h3>Elementos</h3><ul>
+        <li>Selo postal picotado.</li>
+        <li>Riscas de toalha e de guarda-sol.</li>
+        <li>O mar visto através de uma porta ou janela.</li>
+        <li>Jornal, papel impresso, calendário.</li>
+        <li>Amostras de tecido e etiquetas.</li>
+        <li>Monograma desenhado na areia.</li>
+      </ul></div>
+      <div><h3>Sensação</h3><ul>
+        <li>Calma, lenta, offline.</li>
+        <li>Luxo silencioso.</li>
+        <li>Luz de fim de tarde.</li>
+        <li>Corpo à vontade, sem pose.</li>
+        <li>A praia como modo de vida, não como evento.</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band pal">
+  <div class="wrap">
+    <h2>Paleta fechada</h2>
+    <p>São seis cores de base. Na barra abaixo cada cor ocupa a parte que deve ter em cada post.</p>
+    <div class="mix" id="mix" role="img" aria-label="Proporção de uso das cores"></div>
+    <div class="sw" id="sw"></div>
+    <h3 style="margin-top:36px">Cores das estampas</h3>
+    <p>Estas quatro só aparecem no selo e na peça a que pertencem, nunca como fundo nem como texto.</p>
+    <div class="acc" id="acc"></div>
+    <p class="rule">Texto sempre a tinta castanha sobre areia ou linho, ou a linho sobre verde-petróleo. A terracota só em títulos grandes ou em detalhes, nunca em texto pequeno.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Tipografia</h2>
+    <p>São só duas famílias. O itálico da Cormorant faz o papel da letra manuscrita do moodboard, por isso não entra uma terceira letra.</p>
+    <div class="type">
+      <div class="spec">
+        <div class="big">Vive o mar.</div>
+        <div class="it">Para quem o mar não é fundo de foto.</div>
+        <div class="tag">AZULEJO · TAMANHO M · PEÇA 07 DE 40</div>
+        <div class="body">Licra italiana, cortada e cosida numa fábrica em Portugal. Edição limitada, sem reposição. Quando acaba, acaba.</div>
+      </div>
+      <div>
+        <table class="scale">
+          <tr><td><strong>Cormorant Garamond</strong>, Medium</td><td>títulos</td></tr>
+          <tr><td><strong>Cormorant Garamond</strong>, Itálico</td><td>frases, manifesto</td></tr>
+          <tr><td><strong>Jost</strong>, Light</td><td>texto corrido</td></tr>
+          <tr><td><strong>Jost</strong>, Medium, maiúsculas espaçadas</td><td>etiquetas, preço</td></tr>
+        </table>
+        <table class="scale" style="margin-top:18px">
+          <tr><td>Título de post</td><td>56 a 72 pt</td></tr>
+          <tr><td>Frase em itálico</td><td>32 a 40 pt</td></tr>
+          <tr><td>Texto</td><td>16 a 18 pt</td></tr>
+          <tr><td>Etiqueta</td><td>11 a 13 pt</td></tr>
+        </table>
+        <p class="small" style="margin-top:14px">As duas estão no Google Fonts e são grátis. Se a Jost não aparecer no Canva, usa Montserrat Light.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="background:var(--linho)">
+  <div class="wrap">
+    <h2>Elementos gráficos</h2>
+    <div class="els" style="--linho:#FFFFFF">
+      <div class="el"><div class="vis" id="e-selo"></div><div class="txt"><h3>O selo</h3><p>É a assinatura da marca. Cada estampa tem o seu selo, que aparece no feed, nos destaques, na etiqueta e na caixa.</p></div></div>
+      <div class="el"><div class="vis"><div class="stripes"></div></div><div class="txt"><h3>As riscas</h3><p>Riscas de toalha em terracota, linho e palha. Servem de faixa, de fundo de story ou de papel de embrulho, nunca por trás de texto.</p></div></div>
+      <div class="el"><div class="vis" id="e-arco"></div><div class="txt"><h3>A janela</h3><p>O mar visto através de um arco ou de uma porta. É o enquadramento das fotos e a máscara das imagens no feed.</p></div></div>
+      <div class="el"><div class="vis"><div class="paper"><div class="mh">Jornal do Sal</div><div class="dt"><span>Edição n.º 1</span><span>Lisboa · Ilha do Sal</span></div><div class="hl">A SAL abre amanhã.</div></div></div><div class="txt"><h3>O jornal</h3><p>É o formato dos anúncios: abertura de vendas, peças novas, a última peça de cada estampa.</p></div></div>
+      <div class="el"><div class="vis"><div class="label"><b>Azulejo</b>Lisboa · Tamanho M<br>Licra italiana<br>Feito em Portugal<br><span class="n">Peça 07 de 40</span></div></div><div class="txt"><h3>A etiqueta</h3><p>Traz o chão de fábrica para a frente. Cada peça vai numerada, e o número prova a edição limitada.</p></div></div>
+      <div class="el"><div class="vis" id="e-areia"></div><div class="txt"><h3>O monograma na areia</h3><p>O S desenhado na areia. Fecha carrosséis e serve de foto de perfil.</p></div></div>
+    </div>
+    <p class="small" style="margin-top:18px">Os números na etiqueta e no jornal são exemplo. Os reais vêm da lista de stock.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Fotografia</h2>
+    <div class="two">
+      <div>
+        <h3>Regras</h3>
+        <ol>
+          <li><strong>O mar vivido:</strong> mão na água, cabelo molhado, areia no pé, sal na pele.</li>
+          <li><strong>A luz de fim de tarde.</strong> Sombras longas e nada de flash.</li>
+          <li><strong>Muito espaço vazio.</strong> A estampa é a única cor forte na imagem.</li>
+          <li><strong>O detalhe de perto:</strong> costura, aviamento, o toque da licra.</li>
+          <li><strong>Um casting dos dois continentes,</strong> com mulheres negras, mestiças e brancas.</li>
+          <li><strong>Um grão leve de película</strong> na edição, igual em todas as fotos.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Kit fixo de sessão</h3>
+        <p>Estes objetos repetem-se nas fotos até a cliente reconhecer a SAL antes de ler o nome.</p>
+        <div class="kit"><span>Chapéu de palha</span><span>Livro aberto</span><span>Laranja</span><span>Coco</span><span>Cesto de verga</span><span>Toalha às riscas</span><span>Óculos tartaruga</span><span>Jornal do Sal</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="background:var(--linho)">
+  <div class="wrap">
+    <h2>Logótipo</h2>
+    <div class="logo">
+      <div class="lg"><div class="w">SAL<small>BEACH COUTURE</small></div><div class="m">S</div></div>
+      <div>
+        <p><strong>Fica o wordmark em Cormorant</strong>, com "Beach Couture" em Jost terracota. O S sozinho serve de monograma: perfil, selo, areia, etiqueta.</p>
+        <p><strong>O círculo turquesa com aro preto sai.</strong> É outra letra e outra cor, e lê-se como outra marca.</p>
+        <p>O turquesa não se perde: passa a ser a cor do selo da Ilha do Sal.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band out">
+  <div class="wrap">
+    <h2>O que fica de fora</h2>
+    <div class="two">
+      <ul>
+        <li>Amarelo vivo, rosa choque e verde-lima.</li>
+        <li>Letra manuscrita e letra pesada.</li>
+        <li>Black Friday, códigos promocionais e "promoção".</li>
+      </ul>
+      <ul>
+        <li>Fotos posadas com o mar como cenário.</li>
+        <li>Objetos sem relação com a praia: portátil, gelado, widget do tempo.</li>
+        <li>Pontos de exclamação e emojis de fogo.</li>
+      </ul>
+    </div>
+    <footer style="margin-top:36px;opacity:.7">SAL Beach Couture · identidade visual · Método FIBRA</footer>
+  </div>
+</section>
+
+<script>
+{
+const C={areia:'#F3EDE1',linho:'#FAF6EE',mar:'#0C6D67',terra:'#C7633A',tinta:'#2B231F',palha:'#C9A97A',cobalto:'#1F4E9A',sal:'#22A39A',savana:'#7A4E2D',coral:'#E5735B',papel:'#FFFDF8'};
+
+const base=[
+ {k:'areia',n:'Areia',h:C.areia,u:'Fundo principal',p:40},
+ {k:'linho',n:'Linho',h:C.linho,u:'Superfícies, cartões',p:15},
+ {k:'mar',n:'Verde-petróleo',h:C.mar,u:'Cor da marca, títulos',p:20},
+ {k:'tinta',n:'Tinta',h:C.tinta,u:'Texto, nunca preto',p:12},
+ {k:'terra',n:'Terracota',h:C.terra,u:'Acento, detalhes',p:8},
+ {k:'palha',n:'Palha',h:C.palha,u:'Linhas, riscas',p:5}];
+document.getElementById('mix').innerHTML=base.map(c=>`<span style="flex:${c.p};background:${c.h}" title="${c.n} ${c.p}%"></span>`).join('');
+document.getElementById('sw').innerHTML=base.map(c=>`<div><i style="background:${c.h};${c.k==='linho'||c.k==='areia'?'box-shadow:inset 0 -1px 0 rgba(43,35,31,.12)':''}"></i><p><b>${c.n}</b><code>${c.h}</code> · ${c.p}%<br>${c.u}</p></div>`).join('');
+
+const acc=[{n:'Cobalto',h:C.cobalto,s:'Azulejo · Lisboa'},{n:'Turquesa Sal',h:C.sal,s:'Tribal · Ilha do Sal'},{n:'Savana',h:C.savana,s:'Animal · Savana'},{n:'Coral',h:C.coral,s:'Floral · Trópico'}];
+document.getElementById('acc').innerHTML=acc.map(a=>`<div><i style="background:${a.h}"></i><span><strong>${a.n}</strong> <code style="font:400 14px Jost,sans-serif">${a.h}</code><br>${a.s}</span></div>`).join('');
+
+const pats={
+ azulejo:(id,ink)=>`<pattern id="${id}" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#F7F4EE"/><circle cx="20" cy="20" r="9" fill="none" stroke="${ink}" stroke-width="3"/><circle cx="20" cy="20" r="3" fill="${ink}"/><path d="M0 0h8a8 8 0 0 1-8 8zM40 0v8a8 8 0 0 1-8-8zM0 40v-8a8 8 0 0 1 8 8zM40 40h-8a8 8 0 0 1 8-8z" fill="${ink}"/><path d="M20 0l3 5-3 5-3-5zM20 40l3-5-3-5-3 5zM0 20l5-3 5 3-5 3zM40 20l-5-3-5 3 5 3z" fill="${ink}"/></pattern>`,
+ tribal:(id,ink)=>`<pattern id="${id}" width="36" height="36" patternUnits="userSpaceOnUse"><rect width="36" height="36" fill="${C.areia}"/><circle cx="18" cy="18" r="12" fill="none" stroke="${ink}" stroke-width="2.2"/><circle cx="18" cy="18" r="6" fill="none" stroke="${ink}" stroke-width="2.2"/><circle cx="18" cy="18" r="2" fill="${ink}"/><path d="M0 0l7 7M36 0l-7 7M0 36l7-7M36 36l-7-7" stroke="${ink}" stroke-width="2.2"/></pattern>`,
+ animal:(id,ink)=>`<pattern id="${id}" width="64" height="48" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)"><rect width="64" height="48" fill="#EFE3D2"/><path d="M-4 6C14 0 26 14 44 7S70 2 70 9" stroke="${ink}" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M-4 22C10 28 30 16 46 24S66 30 70 24" stroke="${ink}" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M-4 38C16 32 24 44 42 38S64 34 70 40" stroke="${ink}" stroke-width="5" fill="none" stroke-linecap="round"/></pattern>`,
+ floral:(id,ink)=>{let p='';for(let i=0;i<5;i++){const a=i*72*Math.PI/180;p+=`<circle cx="${(25+7*Math.cos(a)).toFixed(1)}" cy="${(25+7*Math.sin(a)).toFixed(1)}" r="5.5" fill="${ink}"/>`}return `<pattern id="${id}" width="50" height="50" patternUnits="userSpaceOnUse" patternTransform="rotate(12)"><rect width="50" height="50" fill="#F9E4D8"/><path d="M2 46c6-10 14-12 20-8" stroke="${C.mar}" stroke-width="3" fill="none" stroke-linecap="round"/>${p}<circle cx="25" cy="25" r="3.5" fill="${C.terra}"/></pattern>`}
+};
+
+function stamp(id,pat,ink,place,est,w=200,h=260){
+ let holes='';
+ for(let x=6;x<=w;x+=12.5){holes+=`<circle cx="${x}" cy="0" r="5"/><circle cx="${x}" cy="${h}" r="5"/>`}
+ for(let y=6;y<=h;y+=12.5){holes+=`<circle cx="0" cy="${y}" r="5"/><circle cx="${w}" cy="${y}" r="5"/>`}
+ return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Selo ${place}, estampa ${est}"><defs>${pats[pat](id+'p',ink)}<mask id="${id}m"><rect width="${w}" height="${h}" fill="#fff"/><g fill="#000">${holes}</g></mask></defs>
+ <g mask="url(#${id}m)"><rect width="${w}" height="${h}" fill="${C.papel}"/>
+ <rect x="16" y="16" width="${w-32}" height="${h-84}" fill="url(#${id}p)"/>
+ <rect x="16" y="16" width="${w-32}" height="${h-84}" fill="none" stroke="${ink}" stroke-width="1.5"/>
+ <text x="18" y="${h-38}" font-family="Cormorant Garamond,Georgia,serif" font-style="italic" font-size="27" fill="${ink}">${place}</text>
+ <text x="18" y="${h-18}" font-family="Jost,Arial,sans-serif" font-size="12" letter-spacing="2.5" fill="${C.tinta}">SAL · ${est.toUpperCase()}</text>
+ <text x="${w-18}" y="${h-18}" text-anchor="end" font-family="Cormorant Garamond,Georgia,serif" font-weight="600" font-size="16" fill="${C.terra}">PT</text></g></svg>`;
+}
+
+const S=[
+ {pat:'azulejo',ink:C.cobalto,place:'Lisboa',est:'Azulejo',who:'A clássica. A casa levada para o mar.'},
+ {pat:'tribal',ink:C.tinta,place:'Ilha do Sal',est:'Tribal',who:'A raiz. De onde a marca nasceu.'},
+ {pat:'animal',ink:C.savana,place:'Savana',est:'Animal',who:'A força. Não pede licença.'},
+ {pat:'floral',ink:C.coral,place:'Trópico',est:'Floral',who:'A solar. Vai do mar ao jantar.'}];
+document.getElementById('stamps').innerHTML=S.map((s,i)=>`<figure>${stamp('st'+i,s.pat,s.ink,s.place,s.est)}<figcaption><b>${s.est}</b>${s.who}</figcaption></figure>`).join('');
+document.getElementById('e-selo').innerHTML=`<div style="width:120px">${stamp('mini',S[0].pat,S[0].ink,S[0].place,S[0].est)}</div>`;
+
+document.getElementById('e-arco').innerHTML=`<svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6D9BD"/><stop offset="1" stop-color="#F3EDE1"/></linearGradient><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.sal}"/><stop offset="1" stop-color="${C.mar}"/></linearGradient><clipPath id="ar"><path d="M110 200V90a40 40 0 0 1 80 0V200z"/></clipPath></defs><rect width="300" height="200" fill="#E9DCC8"/><g clip-path="url(#ar)"><rect width="300" height="128" fill="url(#sky)"/><rect y="128" width="300" height="72" fill="url(#sea)"/><circle cx="168" cy="112" r="9" fill="${C.terra}" opacity=".85"/></g><path d="M110 200V90a40 40 0 0 1 80 0V200" fill="none" stroke="${C.palha}" stroke-width="3"/></svg>`;
+
+document.getElementById('e-areia').innerHTML=`<svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%"><defs><filter id="gr"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 .55 0 0 0 0 .45 0 0 0 0 .32 0 0 0 .35 0"/></filter></defs><rect width="300" height="200" fill="#E6D6BC"/><rect width="300" height="200" filter="url(#gr)"/><text x="152" y="142" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="120" font-weight="500" fill="#F4E9D6">S</text><text x="148" y="138" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="120" font-weight="500" fill="#B99C74" opacity=".8">S</text></svg>`;
+}
+</script>
+</body>
+</html>
