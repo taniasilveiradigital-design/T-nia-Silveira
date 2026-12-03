@@ -121,7 +121,8 @@ def story_html(linha):
                 falas.append(("cx-q", x.group(1).capitalize() + ": " + txt))
     else:
         desc, _, fala = resto.partition(" — ")
-        falas = [("cx-fala", fala.strip())] if fala.strip() else []
+        partes_f = [x.strip().strip('"').strip() for x in re.split(r'"\s*/\s*"', fala.strip())] if fala.strip() else []
+        falas = [("cx-br" if i == 0 else "cx-ca", x) for i, x in enumerate(partes_f) if x] if len(partes_f) > 1 else [("cx-fala", fala.strip().strip('"'))] if fala.strip() else []
     desc = desc.strip().rstrip("—/+").strip().rstrip(".") 
     partes = "".join(f'<span class="cx {c}">{linha_html(t)}</span>' for c, t in falas if t)
     venda = " venda" if "story de venda" in desc.lower() else ""
