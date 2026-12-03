@@ -65,7 +65,7 @@ Foto: tu na fábrica ou à secretária com fichas.
 Foto: luz quente, rua de Guimarães ou o teu escritório ao fim do dia.
 - Abertura: "Há mensagens que explicam o trabalho melhor do que eu."
 - Print: mensagem real de cliente FIBRA [escolher print]
-- Duas linhas: "Chegou sem saber por onde começar. Hoje decide sozinha."
+- Duas linhas: "Chegou sem saber por onde começar. Hoje sabe o que decidir."
 - Caixa castanha: "Responde **FIBRA** e falamos da tua marca."
 
 ### Quarta 9 · C · TAFETÁ
