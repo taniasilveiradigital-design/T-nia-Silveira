@@ -6,7 +6,7 @@ Fonte: o Trello "Plano de Escalada" completo (abril a novembro 2026). São 307 c
 
 ## 0. Linha de 2027 (manda sobre o resto deste guia)
 
-- Público: empresários, homens e mulheres (marcas de moda que já vendem, confeções e fábricas com marca própria). Acabou a comunicação para "Mulheres de Fibra" (Tânia, 26 de novembro): nunca "Mulher de Fibra", "mulheres", "donas de marca", "juntas", "sozinha". Usa "empresários", "quem tem uma marca", "a tua marca", "o teu negócio", "a tua empresa", "os meus clientes" (masculino genérico) ou formas neutras. Fala também para as empresas (confeções e fábricas), não só para as marcas.
+- Público: empresários, homens e mulheres: empresas do mercado têxtil que produzem (confeções, fábricas e outras empresas de produção, com ou sem marca própria) e marcas de moda que já vendem (Tânia, 3 de dezembro: o cliente dela não é só quem tem uma marca de moda; são empresas que produzem). Nos textos, nomear sempre as duas: "marcas e empresas que produzem", "confeções e fábricas"; nunca "fábricas com marca própria" como se só essas contassem. Acabou a comunicação para "Mulheres de Fibra" (Tânia, 26 de novembro): nunca "Mulher de Fibra", "mulheres", "donas de marca", "juntas", "sozinha". Usa "empresários", "quem tem uma marca", "a tua marca", "o teu negócio", "a tua empresa", "os meus clientes" (masculino genérico) ou formas neutras. Fala também para as empresas (confeções e fábricas), não só para as marcas.
 - A estrategista que lê a peça. 10 anos de chão de fábrica. Planeamento e produção, com a IA como ferramenta.
 - Público: marcas que já vendem, confeções e fábricas com marca própria. Não falar para quem ainda não começou.
 - Lê a peça e a ficha como alguém da fábrica. Não mede nem cose: lê, decide e planeia.
