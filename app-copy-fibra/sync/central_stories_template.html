@@ -76,6 +76,25 @@ details{margin-top:8px}summary{cursor:pointer;font-weight:600;font-size:14px;col
 .corpo p{margin:4px 0;font-size:15px}.corpo a{color:var(--terra)}
 .vazio{color:var(--soft);padding:20px 0;display:none}
 footer{font-size:13px;color:var(--soft)}
+.qhead,.dia{display:grid;grid-template-columns:150px repeat(3,minmax(0,1fr));gap:10px}
+.qhead{font:600 13px Raleway,sans-serif;color:var(--soft);padding:0 4px 6px;position:sticky;top:0;background:var(--bg);z-index:2}
+.dia{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
+.dh b{font-family:"Cormorant Garamond",serif;font-size:24px;color:var(--terra);display:block;line-height:1.1}
+.feed{font-size:13px;color:var(--soft);margin:6px 0 0}
+.col h5{display:none;margin:0 0 6px;font:700 13px Raleway,sans-serif;color:var(--terra)}
+.st{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;padding:8px 0;border-top:1px dashed var(--line)}
+.st:first-of-type{border-top:0}
+.st .n{width:22px;height:22px;border-radius:50%;background:var(--cast);color:#fff;font:700 12px/22px Raleway,sans-serif;text-align:center}
+.st.venda .n{background:var(--terra)}.st.venda{background:light-dark(#fbeee6,#3a2219);border-radius:10px;padding:8px;border-top:0;margin:4px 0}
+.desc{margin:0 0 6px;font-size:13px;color:var(--soft);line-height:1.4}
+.cx{display:block;width:fit-content;max-width:100%;border-radius:5px;padding:5px 9px;margin:4px 0;font:16px/1.25 "Cormorant Garamond",Georgia,serif}
+.cx-br{background:#fff;color:var(--cast);border:1px solid #e6dad0}.cx-ca{background:var(--cast);color:#fff}
+.cx-q{background:transparent;border:1px dashed var(--terra);color:var(--ink);font:13px/1.35 Raleway,sans-serif}
+.cx-fala{background:transparent;color:var(--ink);font-style:italic;padding-left:0}
+.nota{font-size:13px;color:var(--soft);margin:4px 0}
+.ext{grid-column:1/-1}.ext h4{font-family:"Cormorant Garamond",serif;margin:8px 0 2px}.ext p{margin:3px 0;font-size:14px}
+.wkbody{display:none}.wkbody.on{display:block}
+@media(max-width:900px){.qhead{display:none}.dia{grid-template-columns:1fr}.col h5{display:block}}
 @media(max-width:820px){.top{grid-template-columns:1fr}.ritmo{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:no-preference){.amostra{transition:transform .15s}.amostra:hover{transform:translateY(-3px)}}
 </style>
@@ -85,7 +104,7 @@ footer{font-size:13px;color:var(--soft)}
 <section class="band hero"><div class="wrap">
   <h1>Central de Stories</h1>
   <p class="lead">As cores das caixas, os stories de venda da semana e todos os briefings de stories da Sarah num só sítio. Toca numa cor para copiar o código.</p>
-  <nav class="nav"><a href="#cores">Cores</a><a href="#venda">Stories de venda</a><a href="#ritmo">O que a Sarah pede</a><a href="#briefings">Briefings da Sarah</a></nav>
+  <nav class="nav"><a href="#quadro">Quadro da semana</a><a href="#cores">Cores</a><a href="#venda">Stories de venda</a><a href="#ritmo">O que a Sarah pede</a><a href="#briefings">Briefings da Sarah</a></nav>
 
   <div class="top" id="cores">
     <div>
@@ -114,6 +133,14 @@ footer{font-size:13px;color:var(--soft)}
       <p class="leg">Ordem das caixas: branca pergunta, terracota responde, castanha fecha.</p>
     </div>
   </div>
+</div></section>
+
+<section class="band" id="quadro"><div class="wrap">
+  <h2>Quadro da semana</h2>
+  <p class="lead">Cada dia com os stories de manhã, tarde e noite, tal como estão na Copy FIBRA. Os de venda estão marcados a terracota.</p>
+  <div class="ctrl">{{QTABS}}</div>
+  <div class="qhead" aria-hidden="true"><span>Dia</span><span>Manhã</span><span>Tarde</span><span>Noite</span></div>
+  {{QUADRO}}
 </div></section>
 
 <section class="band" id="venda"><div class="wrap">
@@ -182,6 +209,14 @@ footer{font-size:13px;color:var(--soft)}
     const nome=b.dataset.nome,p=Math.round(+b.dataset.n/total*100);
     return `<div class="bar"><span>${nome}</span><i style="width:${p}%"></i><span>${p}%</span></div>`;
   }).join('');
+
+  const wks=[...document.querySelectorAll('.wk')],corpos=[...document.querySelectorAll('.wkbody')];
+  const verWk=id=>{wks.forEach(b=>b.classList.toggle('on',b.dataset.wk===id));corpos.forEach(c=>c.classList.toggle('on',c.dataset.wk===id));try{localStorage.setItem('cs-wk',id)}catch(e){}};
+  wks.forEach(b=>b.addEventListener('click',()=>verWk(b.dataset.wk)));
+  const d=new Date(),hoje=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  let wk=null;try{wk=localStorage.getItem('cs-wk')}catch(e){}
+  if(!wks.some(b=>b.dataset.wk===wk)){const pass=wks.filter(b=>b.dataset.ini<=hoje);wk=(pass.pop()||wks[0]||{}).dataset?.wk}
+  if(wk)verWk(wk);
 
   const msg=document.getElementById('copiado');
   document.querySelectorAll('.amostra').forEach(a=>a.addEventListener('click',async()=>{
