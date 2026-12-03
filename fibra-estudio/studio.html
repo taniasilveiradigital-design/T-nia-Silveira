@@ -1002,7 +1002,7 @@ $("#btnDownload").addEventListener("click",()=>{
   const name="capa-"+($("#titulo").value.trim()||$("#remate").value.trim()||"susana").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+".png";
   /* No telemóvel abre a folha de partilha: «Guardar imagem» põe a capa nas Fotos */
   if(navigator.canShare&&matchMedia("(pointer:coarse)").matches){try{const u=cv.toDataURL("image/png"),bin=atob(u.split(",")[1]),arr=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);const f=new File([arr],name,{type:"image/png"});
-    if(navigator.canShare({files:[f]})){navigator.share({files:[f]}).then(()=>{$("#makerStatus").textContent="Capa pronta. Escolhe «Guardar imagem» para a pôr nas Fotos."},e=>{$("#makerStatus").textContent=e&&e.name==="AbortError"?"":"Não foi possível partilhar. Tenta outra vez."});return;}}catch(e){}}
+    if(navigator.canShare({files:[f]})){navigator.share({files:[f]}).then(()=>{$("#makerStatus").textContent="Capa pronta. Escolhe «Guardar imagem» para a pôr nas Fotos."},e=>{if(e&&e.name==="AbortError"){$("#makerStatus").textContent="";return;}if(downloads)downloads.save({filename:name,data:f}).then(()=>{$("#makerStatus").textContent="Capa descarregada."},()=>{$("#makerStatus").textContent="Não foi possível descarregar aqui."});});return;}}catch(e){}}
   cv.toBlob(async b=>{try{await downloads.save({filename:name,data:b});$("#makerStatus").textContent="Capa descarregada."}catch(e){$("#makerStatus").textContent=e&&e.code==="declined"?"Descarga cancelada.":"Não foi possível descarregar aqui."}},"image/png");
 });
 
