@@ -137,7 +137,7 @@ Pausa no feed = só stories nesse dia.
 - Fechos: pergunta de autoavaliação ("Já testei isto, ou só confiei no instinto?"), **"Vamos costurar a tua marca?"**, 🧵 no fim, "Bora fazer acontecer", "fio a fio".
 - CTAs de palavra: "Comenta FIBRA", "Comenta DIREÇÃO", "Comenta analise".
 - Vocabulário: chão de fábrica, margem, stock parado, coleção, fornecedor, ateliê, ficha técnica, mínimo, confeção, fio condutor, peça âncora.
-- Casos reais com número: 568 peças paradas (SAL), 6.550 € em stock, 200 peças de um modelo não testado, bordado inutilizado por dois centímetros, fechos sem medida que atrasam duas semanas. **Números e casos só se forem dados. Nunca inventar.**
+- Casos reais com número: 568 peças paradas (SAL), 6.550 € em stock, 200 peças de um modelo não testado, bordado inutilizado por dois centímetros, fechos que chegaram fora de medida e ninguém verificou no dia (só se percebeu quando voltaram a pegar neles; duas semanas de atraso). **Números e casos só se forem dados. Nunca inventar.**
 - Proibido: diminutivos, "genuinamente", "honestamente", "nesse sentido", floreado, emojis em excesso.
 
 ---
