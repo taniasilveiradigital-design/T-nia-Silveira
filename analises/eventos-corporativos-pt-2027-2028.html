@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eventos corporativos em Portugal 2027–2028</title>
+<meta name="claude:search" content="Relatório de análise de mercado sobre eventos corporativos e MICE em Portugal para 2027 e 2028. Cobre procura, oferta, regiões, custos, calendário de grandes eventos, tendências, riscos e oportunidades, com fontes. Lê-se como um relatório de jornal económico com uma linha de metro como cronologia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: direta, de jornal económico; conclusão primeiro, factos com fonte, opinião marcada.
+   IDEA: um mapa de metro — 2027 e 2028 como uma linha com estações (os marcos que mexem no mercado).
+   PICTURE: linha de metro vertical, azul para 2027, vermelha para 2028, estações com data e impacto.
+   COLOUR and TYPE: branco, preto, linhas vermelho/azul/âmbar/verde; Figtree 800 + Figtree.
+   LAYOUT: veredicto e números à esquerda, linha à direita; depois secções corridas com tabelas limpas. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#111,#eef0f3);--mut:light-dark(#555b66,#a3a9b4);--line:light-dark(#e4e6ea,#262b33);--red:#e6261f;--blue:#0a5cff;--amb:#ffb400;--grn:#00a05a;--card:light-dark(#f6f7f9,#161a21)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-weight:800;font-size:clamp(32px,4.6vw,50px);line-height:1.05;text-wrap:balance;margin:0 0 18px}
+h2{font-weight:800;font-size:clamp(24px,2.6vw,32px);line-height:1.1;text-wrap:balance;margin:0 0 14px}
+h3{font-size:18px;margin:22px 0 6px}
+p,li{max-width:70ch}
+.lede{font-size:19px;color:var(--ink)}
+.mut{color:var(--mut);font-size:14px}
+.top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin-top:22px;border-top:3px solid var(--ink)}
+.kpi{padding:14px 12px 14px 0;border-bottom:1px solid var(--line)}
+.kpi b{display:block;font-size:clamp(26px,3vw,34px);font-weight:800;line-height:1.1;white-space:nowrap}
+.kpi span{font-size:14px;color:var(--mut)}
+.metro{position:relative;padding:8px 0 8px 0;list-style:none;margin:0}
+.metro li{position:relative;padding:0 0 18px 48px;max-width:none}
+.metro li::before{content:"";position:absolute;left:14px;top:0;bottom:0;width:8px;background:var(--c)}
+.metro li:last-child::before{bottom:auto;height:14px}
+.metro li::after{content:"";position:absolute;left:8px;top:2px;width:20px;height:20px;border-radius:50%;background:var(--bg);border:5px solid var(--c)}
+.metro li.big::after{width:26px;height:26px;left:5px;top:0;border-width:6px}
+.metro .d{font-weight:800;font-size:14px;white-space:nowrap}
+.metro .t{display:block;font-weight:600;line-height:1.3}
+.metro .i{display:block;font-size:14px;color:var(--mut);line-height:1.4}
+.y27{--c:var(--blue)}.y28{--c:var(--red)}.yx{--c:var(--mut)}
+.leg{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;margin:0 0 14px}
+.leg i{display:inline-block;width:22px;height:6px;vertical-align:middle;margin-right:6px}
+.nav{display:flex;gap:6px 18px;padding:12px max(5vw,16px);border-block:1px solid var(--line);font-size:14px;font-weight:600}
+.nav a{color:var(--ink);text-decoration:none;white-space:nowrap}.nav a:hover{color:var(--blue)}
+@media(min-width:900px){.nav{position:sticky;top:0;background:var(--bg);z-index:5}}
+section.band+section.band{border-top:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;margin:12px 0 6px;font-size:15px}
+th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:600;border-bottom:2px solid var(--ink)}
+td.n{text-align:right;white-space:nowrap;font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 40px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px;color:#fff;vertical-align:2px;margin-right:6px}
+.tg{background:var(--grn)}.tr{background:var(--red)}.ta{background:var(--amb);color:#111}.tb{background:var(--blue)}
+.op{border-left:6px solid var(--grn);padding:4px 0 4px 18px;margin:18px 0}
+.op.me{border-color:var(--amb)}
+.note{background:var(--card);padding:16px 18px;border-radius:6px;font-size:15px}
+a{color:var(--blue)}
+.src li{font-size:14px;margin:4px 0}
+.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px}
+@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.stack td.n{text-align:start}}
+@media(prefers-reduced-motion:no-preference){.metro li{animation:in .5s both}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+
+<header class="band"><div class="wrap top">
+  <div>
+    <p class="mut">Análise de mercado · eventos corporativos e MICE · Portugal · feita a 7 de dezembro de 2026</p>
+    <h1>A procura está lá. O travão em 2027–2028 é a capacidade, não o interesse.</h1>
+    <p class="lede">Lisboa fechou 2025 como n.º 1 mundial em congressos internacionais e entra pela primeira vez no top 5 europeu para reuniões corporativas em 2027. Mas o aeroporto não cresce antes de 2029, faltam pessoas no setor, os custos sobem e o investimento das empresas abranda com o fim do PRR. Quem ganha nestes dois anos é quem vende <b>experiência com fundamento</b> fora dos picos e fora de Lisboa — não quem vende mais uma sala com coffee break.</p>
+    <div class="kpis">
+      <div class="kpi"><b>#1</b><span>Lisboa no ranking ICCA 2025 (188 eventos)</span></div>
+      <div class="kpi"><b>5.º</b><span>Lisboa entre destinos EMEA para reuniões em 2027 (Amex GBT)</span></div>
+      <div class="kpi"><b>91%</b><span>dos planners europeus esperam mais orçamento em 2027</span></div>
+      <div class="kpi"><b>1,6% · 1,8%</b><span>PIB previsto 2027 · 2028 (Banco de Portugal)</span></div>
+      <div class="kpi"><b>15 M€/ano</b><span>Portugal Events até 2028; teto 50 mil € por evento corporativo</span></div>
+      <div class="kpi"><b>~180 €</b><span>gasto médio/noite do turista MICE no Porto</span></div>
+    </div>
+  </div>
+  <div>
+    <h2>A linha 2027–2028</h2>
+    <div class="leg"><span><i style="background:var(--blue)"></i>2027</span><span><i style="background:var(--red)"></i>2028</span><span><i style="background:var(--mut)"></i>depois</span></div>
+    <ul class="metro">
+      <li class="y27"><span class="d">17 jan 2027</span><span class="t">ANA entrega relatório financeiro do novo aeroporto</span><span class="i">Nada muda no terreno. Humberto Delgado continua no limite.</span></li>
+      <li class="y27 big"><span class="d">2027</span><span class="t">Fim do PRR</span><span class="i">BdP: investimento abranda, PIB desce para 1,6%. Empresas portuguesas cortam no que não mostra retorno.</span></li>
+      <li class="y27"><span class="d">4–6 mai 2027</span><span class="t">Portugal Smart Cities Summit · FIL</span><span class="i">Público municípios + tech; bom para fornecedores locais.</span></li>
+      <li class="y27 big"><span class="d">18–20 jun 2027</span><span class="t">Fórmula 1 · Portimão</span><span class="i">Pico de hospitality corporativo no Algarve. Hotéis cheios e caros nessa semana.</span></li>
+      <li class="y27"><span class="d">set 2027</span><span class="t">EAIE · FIL Lisboa</span><span class="i">Maior conferência europeia de internacionalização do ensino superior.</span></li>
+      <li class="y27"><span class="d">set 2027</span><span class="t">Candidaturas Portugal Events para 2028 (provável)</span><span class="i">Em 2026 abriram a 1 set e o dinheiro de 2026 esgotou. Quem chega tarde fica de fora.</span></li>
+      <li class="y27 big"><span class="d">nov 2027</span><span class="t">Web Summit · Lisboa</span><span class="i">Semana mais cara do ano em Lisboa. Evitar para eventos próprios; aproveitar para side events.</span></li>
+      <li class="y28"><span class="d">jan 2028</span><span class="t">ANA conclui candidatura do novo aeroporto</span><span class="i">Marco político, não capacidade real.</span></li>
+      <li class="y28 big"><span class="d">2028 (data por confirmar)</span><span class="t">Fórmula 1 · Portimão, 2.º ano</span><span class="i">Último ano do acordo. Sem garantia de continuidade.</span></li>
+      <li class="y28 big"><span class="d">nov 2028</span><span class="t">Web Summit · último ano do contrato</span><span class="i">Câmara quer manter com menos custo; renovação em aberto.</span></li>
+      <li class="yx"><span class="d">2029 → 2035</span><span class="t">Aeroporto: 40 mov/h em 2029, obras 2029–2033, Alcochete ~2035 · Mundial 2030</span><span class="i">O alívio de capacidade aérea só chega depois desta janela.</span></li>
+    </ul>
+  </div>
+</div></header>
+
+<nav class="nav scroll">
+  <a href="#veredicto">Veredicto</a><a href="#procura">Procura</a><a href="#oferta">Oferta</a><a href="#regioes">Regiões</a><a href="#custos">Custos</a><a href="#tendencias">Tendências</a><a href="#riscos">Riscos</a><a href="#oportunidades">Oportunidades</a><a href="#lacunas">O que não sei</a><a href="#fontes">Fontes</a>
+</nav>
+
+<main>
+<section class="band" id="veredicto"><div class="wrap">
+  <h2>Veredicto: 2027 é um ano bom com teto; 2028 é um ano de decisão</h2>
+  <div class="cols">
+    <div>
+      <h3>2027</h3>
+      <p>Procura internacional forte, empurrada pela reputação de Lisboa e pela fuga a destinos com risco geopolítico. Orçamentos europeus a subir. Mas o mercado nacional abranda: o fim do PRR corta investimento e as empresas portuguesas vão pedir retorno claro a cada euro em eventos. Datas boas (primavera e outono) esgotam cedo.</p>
+    </div>
+    <div>
+      <h3>2028</h3>
+      <p>Último ano garantido de Web Summit e de F1. A partir daqui o calendário âncora do país fica em aberto. O Mundial 2030 começa a puxar investimento e atenção para Lisboa e Porto. Quem construir carteira de clientes recorrentes em 2027 entra em 2028 protegido; quem viver de picos fica exposto.</p>
+    </div>
+  </div>
+  <p class="note"><b>A minha posição:</b> não apostar em volume. Apostar em formatos médios (30–200 pessoas), com conteúdo real, fora de Lisboa ou fora das semanas de pico, e vendidos com métricas de retorno. É onde a escassez de capacidade joga a favor e não contra.</p>
+</div></section>
+
+<section class="band" id="procura"><div class="wrap">
+  <h2>Procura: quem compra, o quê e porquê</h2>
+  <table class="stack">
+    <thead><tr><th>Segmento</th><th>O que compra</th><th>Tendência 2027–28</th><th>Leitura</th></tr></thead>
+    <tbody>
+      <tr><td>Associativo internacional (congressos)</td><td>Congressos rotativos, 50+ pessoas, vários dias</td><td><span class="tag tg">sobe</span>Lisboa 153 → 188 eventos ICCA (2024 → 2025); Portugal 356</td><td>Mercado maduro, dominado por PCOs e centros de congressos. Difícil de entrar sem estrutura.</td></tr>
+      <tr><td>Corporativo internacional (convenções, incentivos, lançamentos)</td><td>Viagens de incentivo, kick-offs europeus, lançamentos de produto</td><td><span class="tag tg">sobe</span>91% dos planners europeus esperam mais orçamento; Lisboa entra no top 5 EMEA</td><td>É aqui que está o dinheiro. Compram via DMC/agência; querem personalização, não postal.</td></tr>
+      <tr><td>Corporativo nacional (empresas PT)</td><td>Convenções de vendas, team building, festas de fim de ano, formação</td><td><span class="tag ta">trava</span>PIB 1,6% em 2027; investimento abaixo da média UE</td><td>Menos orçamento, mais exigência de retorno. Ganha quem liga o evento a resultado (vendas, retenção, cultura).</td></tr>
+      <tr><td>Feiras e exposições</td><td>Stands, presença em feira, reuniões B2B</td><td><span class="tag tb">estável</span>BTL 2026: recorde de 85 mil visitantes, 3.800 reuniões hosted buyers</td><td>Formato vivo, sobretudo com programas de compradores convidados.</td></tr>
+      <tr><td>Hospitality em grandes eventos</td><td>Camarotes, pacotes F1, side events Web Summit</td><td><span class="tag tg">pico</span>F1 jun 2027 e 2028; Web Summit até 2028</td><td>Margens altas, janelas curtas. Depois de 2028, incerto.</td></tr>
+    </tbody>
+  </table>
+  <p class="mut">Setores que mais compram eventos corporativos (leitura de mercado, sem dado português que o quantifique): tecnologia, farmacêutico e saúde, banca e seguros, automóvel, energia, grande consumo.</p>
+</div></section>
+
+<section class="band" id="oferta"><div class="wrap">
+  <h2>Oferta: há salas, faltam aviões e pessoas</h2>
+  <div class="cols">
+    <div>
+      <h3>Acesso aéreo — o gargalo n.º 1</h3>
+      <p>O Humberto Delgado opera a 38 movimentos/hora e só passa a 40 em 2029 e 42 em 2031. Alcochete abre por volta de 2035. Ou seja: em 2027–2028 não há mais lugares a chegar a Lisboa. Grupos grandes competem por voos com o turismo de lazer. Porto e Faro ganham peso como portas de entrada.</p>
+      <h3>Pessoas — o gargalo n.º 2</h3>
+      <p>O próprio setor diz que a procura cresce mais depressa do que a capacidade de resposta das empresas, e aponta a falta de recursos humanos como o principal desafio. Um título do Marketeer fala em 71% dos pedidos sem resposta; não consegui confirmar a metodologia desse número.</p>
+    </div>
+    <div>
+      <h3>Hotelaria</h3>
+      <p>Cerca de 70 hotéis novos até 2028 (JLL). Preço médio nacional por quarto no 2.º trimestre de 2026: 130 € (+2,4%). Lisboa a perder força: RevPAR −3,6% de janeiro a maio de 2026. Algarve com RevPAR a subir mas ocupação a cair. Reservas cada vez mais em cima da hora — mau para planear grupos.</p>
+      <h3>Venues</h3>
+      <p>FIL com 100 mil m² e 4 pavilhões de 10 mil m². O novo centro de congressos de Lisboa anda a ser falado há anos; não encontrei nada que confirme obra ou data. Europarque (Santa Maria da Feira) é a alternativa grande no Norte. Para 30–200 pessoas, a oferta de quintas, palácios, adegas e espaços industriais é larga e é aí que está a diferenciação.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="regioes"><div class="wrap">
+  <h2>Regiões: Lisboa satura, o Norte cresce</h2>
+  <table class="stack">
+    <thead><tr><th>Região</th><th>Força</th><th>Fraqueza</th><th>2027–28</th></tr></thead>
+    <tbody>
+      <tr><td><b>Lisboa</b></td><td>N.º 1 ICCA, marca global, FIL, Web Summit, conectividade</td><td>Preço mais alto do país (ADR ~176 €), taxa turística 4 €, aeroporto saturado, RevPAR a cair</td><td>Continua a liderar, mas paga-se caro. Bom para grandes congressos; difícil para médios orçamentos.</td></tr>
+      <tr><td><b>Porto e Norte</b></td><td>Região que mais cresce (12,15 M de dormidas jan–set 2026), ADR ~136 €, recebeu o congresso ICCA 2025, campanha MICE própria</td><td>Venues grandes limitados; taxa turística 3 € com intenção de subir para 4 €</td><td>A melhor relação qualidade/preço do país para eventos médios. Braga e Guimarães como extensão (sem dados MICE próprios).</td></tr>
+      <tr><td><b>Algarve</b></td><td>F1 2027–28, golfe, resorts com salas, clima fora de época</td><td>Ocupação a cair, sazonalidade, acesso só por Faro</td><td>Incentivos e kick-offs de inverno; pico de hospitality em junho.</td></tr>
+      <tr><td><b>Madeira e Açores</b></td><td>Natureza, exclusividade, incentivos premium</td><td>Dependência aérea, capacidade limitada</td><td>Nicho de incentivo. Não encontrei dados de MICE 2026 para as ilhas.</td></tr>
+      <tr><td><b>Centro e interior</b></td><td>Preço, autenticidade, espaço</td><td>Acesso, pouca hotelaria de grupo</td><td>Retiros de liderança e eventos pequenos. A APECATE fez o congresso de 2026 em Leiria — sinal de descentralização.</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<section class="band" id="custos"><div class="wrap">
+  <h2>Custos: sobem devagar, mas sobem em tudo</h2>
+  <table>
+    <thead><tr><th>Item</th><th>Indicador</th><th class="n">Valor</th></tr></thead>
+    <tbody>
+      <tr><td>Hotel (Europa)</td><td>Inflação prevista 2027 (Maritz)</td><td class="n">+1–2%</td></tr>
+      <tr><td>Categorias de evento</td><td>Maioria das rubricas em 2027 (Maritz)</td><td class="n">+1–5%</td></tr>
+      <tr><td>Custo por participante/dia</td><td>Global, 2027 (GBTA)</td><td class="n">267 USD</td></tr>
+      <tr><td>Incentivos</td><td>Planners que esperam custo por participante a subir</td><td class="n">83%</td></tr>
+      <tr><td>Taxa turística Lisboa</td><td>Por pessoa, por noite</td><td class="n">4 €</td></tr>
+      <tr><td>Taxa turística Porto</td><td>Por pessoa, por noite (pode subir para 4 €)</td><td class="n">3 €</td></tr>
+      <tr><td>Preço médio por quarto</td><td>Portugal, 2.º trimestre 2026 (INE)</td><td class="n">130 €</td></tr>
+    </tbody>
+  </table>
+  <p>Os maiores motores de custo continuam a ser comida e bebida e produção técnica. Não encontrei um custo por participante/dia específico para Portugal — os números acima são europeus ou globais.</p>
+</div></section>
+
+<section class="band" id="tendencias"><div class="wrap">
+  <h2>Tendências que vão mandar em 2027–2028</h2>
+  <div class="cols">
+    <div>
+      <h3>1. Menos eventos, mais caros e com mais propósito</h3>
+      <p>Reuniões internas de rotina passam para online; o orçamento vai para encontros de alto impacto. Em Portugal, as agências já falam em trocar formatos massificados por experiências com narrativa.</p>
+      <h3>2. Personalização ganha ao "instagramável"</h3>
+      <p>A Amex GBT diz-o claramente para 2027: o participante quer uma experiência feita à medida, não um cenário para fotografia.</p>
+      <h3>3. Risco geopolítico decide destinos</h3>
+      <p>39% dos profissionais já mudaram de destino por instabilidade. Portugal vende-se como alternativa segura — é um argumento real e está a ser usado.</p>
+    </div>
+    <div>
+      <h3>4. Retorno medido</h3>
+      <p>A BCD fala em gerir reuniões como uma carteira de investimento. Quem não apresentar métricas (vendas, retenção, satisfação) perde o orçamento para quem apresenta.</p>
+      <h3>5. IA na produção e no orçamento</h3>
+      <p>Já existe em Portugal uma calculadora de custos de eventos com IA (VenuesIn). A IA vai baixar o custo de planear, não o de executar — a execução continua a ser gente no terreno.</p>
+      <h3>6. Sustentabilidade passa de bónus a mínimo</h3>
+      <p>ISO 20121 a ganhar formação em Portugal. O pacote Omnibus aliviou e adiou partes da CSRD, por isso a pressão vem mais dos clientes e das casas-mãe do que da lei. No merchandising, a regra de 2026 é "qualidade em vez de quantidade": peças que se usam, não brindes que vão para o lixo.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="riscos"><div class="wrap">
+  <h2>Riscos</h2>
+  <table class="stack">
+    <thead><tr><th>Risco</th><th>Probabilidade</th><th>Impacto</th><th>O que fazer</th></tr></thead>
+    <tbody>
+      <tr><td>Aeroporto de Lisboa sem capacidade para grupos</td><td><span class="tag tr">alta</span></td><td>Perda de eventos grandes ou subida do custo de voo</td><td>Vender Porto e Faro; datas fora de pico; bloquear voos cedo</td></tr>
+      <tr><td>Corte de orçamento nas empresas portuguesas pós-PRR</td><td><span class="tag ta">média</span></td><td>Menos convenções e team buildings nacionais</td><td>Ligar cada evento a um resultado de negócio mensurável</td></tr>
+      <tr><td>Falta de pessoas no setor</td><td><span class="tag tr">alta</span></td><td>Pedidos recusados, qualidade a cair</td><td>Parcerias fixas com fornecedores; formatos com menos logística</td></tr>
+      <tr><td>Web Summit sai depois de 2028</td><td><span class="tag ta">média</span></td><td>Lisboa perde a sua semana âncora</td><td>Não construir o negócio em cima de um evento só</td></tr>
+      <tr><td>Instabilidade geopolítica / custo de combustível</td><td><span class="tag ta">média</span></td><td>Joga a favor (destino seguro) e contra (voos caros)</td><td>Cláusulas de flexibilidade nos contratos</td></tr>
+      <tr><td>Dinheiro público esgotar cedo (Portugal Events)</td><td><span class="tag tr">alta</span></td><td>Em 2026 esgotou; candidaturas suspensas</td><td>Candidatar no primeiro dia da janela</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<section class="band" id="oportunidades"><div class="wrap">
+  <h2>Oportunidades</h2>
+  <div class="op"><b>Eventos médios no Norte.</b> Melhor preço, região a crescer, entrada pelo aeroporto do Porto, que não está no limite como Lisboa. Guimarães e Braga como cenário com identidade.</div>
+  <div class="op"><b>Incentivos fora de época no Algarve e nas ilhas.</b> Hotéis com ocupação a cair abrem negociação; clientes do norte da Europa procuram sol entre outubro e abril.</div>
+  <div class="op"><b>Hospitality F1 e side events Web Summit.</b> Janelas curtas e caras, mas garantidas até 2028. Fechar parcerias já em 2026–início de 2027.</div>
+  <div class="op"><b>Eventos com retorno medido para empresas portuguesas.</b> O mercado nacional vai pedir prova. Quem chegar com métricas leva o orçamento que sobra.</div>
+  <div class="op me"><b>Leitura minha — o ângulo têxtil, que é o teu:</b> o Norte é chão de fábrica têxtil. Isso vale em três frentes. (1) Visitas a fábrica e oficinas como atividade de incentivo — "made in Portugal" vivido, não contado. (2) Merchandising e fardamento de evento feitos em Portugal, com rastreabilidade, para empresas que precisam de provar sustentabilidade e já não querem brindes descartáveis. (3) Marcas de moda portuguesas a usar eventos B2B (showrooms, lançamentos para compradores) como canal — e a precisar de estratégia para que o evento venda. Não tenho dados que dimensionem isto; é posição, não número.</div>
+</div></section>
+
+<section class="band" id="lacunas"><div class="wrap">
+  <h2>O que não consegui confirmar</h2>
+  <ul>
+    <li>Não existe, que eu tenha encontrado, um valor oficial do mercado de eventos corporativos em Portugal. O ranking ICCA exclui eventos corporativos. O melhor ponto de partida são as estatísticas setoriais da CAE 823 (GEE/Banco de Portugal).</li>
+    <li>Número de empresas e faturação do setor (APECATE) para 2025: não encontrado.</li>
+    <li>Posição do Porto no ranking ICCA de 2025: a Câmara do Porto fala em 2.ª cidade europeia, mas não consegui ligar esse dado a um ano concreto.</li>
+    <li>Data da F1 de 2028 e meses exatos da Web Summit 2027–2028 (habitualmente novembro).</li>
+    <li>Orçamento do Portugal Events: as fontes não batem certo (45 M€ para 2026–2028, 30 M€ para 2027–2028, 5,75 M€ para corporativo/associativo). Confirmar no regulamento em vigor antes de decidir.</li>
+    <li>Estudos de mercado internacionais (Amex GBT, Maritz, GBTA) são inquéritos a profissionais: indicam direção, não medem o mercado português.</li>
+  </ul>
+</div></section>
+
+<section class="band" id="fontes"><div class="wrap">
+  <h2>Fontes</h2>
+  <ul class="src">
+    <li><a href="https://www.portugalglobal.pt/en/news/2026/maio/lisbon-leads-the-world-congress-market/">Portugal Global — Lisboa lidera mercado mundial de congressos (mai 2026)</a></li>
+    <li><a href="https://www.rtp.pt/noticias/economia/lisboa-lidera-ranking-mundial-de-congressos-internacionais-em-2025_n1742198">RTP — Lisboa lidera ranking mundial de congressos 2025</a></li>
+    <li><a href="https://www.businesstravelnewseurope.com/Meetings/barcelona-named-emeas-top-meetings-destination-for-2027">BTN Europe — Barcelona n.º 1 EMEA em 2027; Lisboa 5.º</a></li>
+    <li><a href="https://www.businesstravelnewseurope.com/Meetings/Meeting-planners-optimistic-for-2027-despite-rising-costs-Amex-GBT">BTN Europe — Amex GBT: planners otimistas para 2027</a></li>
+    <li><a href="https://www.businesstravelnewseurope.com/Meetings/BCD-M-E-Risk-management-shapes-2027-meetings-outlook">BTN Europe — BCD M&amp;E: perspetiva 2027</a></li>
+    <li><a href="https://www.northstarmeetingsgroup.com/News/Industry/meetings-industry-forecast-2027">Northstar — Meetings Industry Forecast 2027</a></li>
+    <li><a href="https://www.luxurytraveladvisor.com/your-business/amex-gbt-personalization-beats-instagram-bait-2027-meetings-forecast">Luxury Travel Advisor — personalização em 2027</a></li>
+    <li><a href="https://gbta.org/fuel-shock-keeps-business-travel-prices-elevated-through-2026-with-relief-ahead-in-2027-according-to-new-gbta-forecast/">GBTA — previsão de preços de viagens de negócios</a></li>
+    <li><a href="https://eco.sapo.pt/2026/05/25/investimento-alavanca-crescimento-este-ano-mas-sofre-das-maiores-desaceleracoes-da-ue-em-2027/">ECO — investimento abranda em 2027</a></li>
+    <li><a href="https://rr.pt/noticia/economia/2026/06/15/banco-de-portugal-preve-defice-de-02-este-ano-e-de-05-em-2027/474408/">Renascença — Boletim BdP junho 2026</a></li>
+    <li><a href="https://www.formula1.com/en/latest/article/formula-1-to-return-to-portugal-in-2027-and-2028.6kRRgAnvEoGiOkJMkzp1Cr">Formula 1 — regresso a Portugal 2027 e 2028</a></li>
+    <li><a href="https://www.abola.pt/noticias/regresso-do-gp-de-portugal-de-formula-1-ja-tem-data-conheca-todo-o-calendario-2026091609515594105">A Bola — data do GP 2027</a></li>
+    <li><a href="https://eco.sapo.pt/2026/09/22/moedas-quer-reduzir-custos-para-manter-web-summit-apos-2028/">ECO — Web Summit depois de 2028</a></li>
+    <li><a href="https://observador.pt/2026/07/22/novo-aeroporto-de-lisboa-pode-custar-ate-89-mil-milhoes-sera-servido-por-comboio-rapido-em-20-minutos-e-250-km-de-novas-vias/">Observador — plano do novo aeroporto</a></li>
+    <li><a href="https://www.idealista.pt/news/node/76744">Idealista — guia do novo aeroporto</a></li>
+    <li><a href="https://portugal.gov.pt/pt/gc25/comunicacao/noticias/alojamento-turistico-mantem-trajetoria-de-crescimento-no-segundo-trimestre-de-2026">Governo — alojamento turístico, 2.º trimestre 2026</a></li>
+    <li><a href="https://eco.sapo.pt/2026/07/10/o-campeao-do-turismo-portugues-esta-a-estagnar/">ECO — o turismo português está a estagnar?</a></li>
+    <li><a href="https://dinheirovivo.dn.pt/empresas/ciclo-de-reservas-last-minute-veio-para-ficar-diz-associao-da-hotelaria">Dinheiro Vivo — reservas last minute (AHP)</a></li>
+    <li><a href="https://www.idealista.pt/news/node/74483">Idealista — 70 novos hotéis até 2028</a></li>
+    <li><a href="https://business.turismodeportugal.pt/pt/Investir/Financiamento/programas/Paginas/programa-portugal-events.aspx">Turismo de Portugal — Programa Portugal Events</a></li>
+    <li><a href="https://eco.sapo.pt/2026/01/05/programa-de-captacao-de-eventos-prolongado-ate-2028-com-15-milhoes-por-ano/">ECO — Portugal Events prolongado até 2028</a></li>
+    <li><a href="https://marketeer.sapo.pt/?p=416634">Marketeer — setor dos eventos em alerta</a></li>
+    <li><a href="https://hrportugal.sapo.pt/?p=458602">HR Portugal — experiências a substituir reuniões</a></li>
+    <li><a href="https://www.forbespt.com/?p=188542">Forbes Portugal — experiências empresariais premium</a></li>
+    <li><a href="https://marketeer.sapo.pt/luis-pedro-martins-turismo-do-porto-e-norte-rompemos-com-os-codigos-tradicionais-do-turismo-de-negocios/">Marketeer — Turismo do Porto e Norte e o MICE</a></li>
+    <li><a href="https://www.porto.pt/en/news/porto-is-the-second-most-attractive-european-city-for-events">Câmara do Porto — Porto 2.ª cidade europeia</a></li>
+    <li><a href="https://www.portugalresident.com/lisbon-approves-proposal-to-increase-tourist-tax-to-e4-per-night/">Portugal Resident — taxa turística Lisboa</a></li>
+    <li><a href="https://supercasa.pt/en-gb/noticias/porto-pode-aumentar-taxa-turistica-para-quatro-anos/n9072">Supercasa — taxa turística Porto</a></li>
+    <li><a href="https://portugal.gov.pt/pt/gc25/comunicacao/comunicados/lisboa-recebe-em-2027-a-maior-conferencia-europeia-sobre-internacionalizacao-do-ensino-superior">Governo — EAIE 2027 em Lisboa</a></li>
+    <li><a href="https://www.jornaldenegocios.pt/comunicados-de-imprensa/detalhe/portugal-smart-cities-summit-regressa-em-2027-com-uma-visaoalargada-sobre-o-futuro-dos-territorios">Jornal de Negócios — Smart Cities Summit 2027</a></li>
+    <li><a href="https://www.dn.pt/economia/btl-atinge-mximo-histrico-e-soma-85-mil-visitantes">DN — BTL 2026 recorde</a></li>
+    <li><a href="https://www.customink.com/about/press/swag-trends-2026">Custom Ink — tendências de merchandising 2026</a></li>
+    <li><a href="https://www.ipvc.pt/esce/en/?p=5797">IPVC — formação ISO 20121:2024</a></li>
+    <li><a href="https://www.visitlisboa.com/pt-pt/sobre-o-turismo-de-lisboa/associados/fil-centro-de-exposicoes-e-congressos-de-lisboa">Visit Lisboa — FIL</a></li>
+  </ul>
+</div></section>
+</main>
+</body>
+</html>
