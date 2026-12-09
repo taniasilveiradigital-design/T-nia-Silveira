@@ -472,9 +472,9 @@ function estadoSetor(id){
   case"responsaveis":{const n=Object.values(S.resp).filter(Boolean).length;return n?`${n} setores com responsável`:"Responsáveis por definir"}
   case"analise":return "Meta 3.000 €/mês · último número: 700 € em março";
   case"site":return "Estrutura nova de 06/12 por publicar";
-  case"leads":return "Central em criação";
+  case"leads":return "Central pronta a 09/12";
   case"empresa":return "Central pronta a 09/12";
-  case"instagram":return "Falta a central do Facebook";
+  case"instagram":return "Todos os canais com central";
   case"radarfin":return "Central pronta a 09/12";
   default:return"";
  }
@@ -744,11 +744,13 @@ const CENTRAIS=[
   ["Copy FIBRA","O plano de conteúdos, os cartões da Sarah e a copy de cada dia.","https://claude.ai/artifact/MdsQ4oaNDMD5kuwoVazL4w","03/12"],
   ["Central Instagram","Os números do teu Instagram.","https://claude.ai/artifact/SziUj8A8HFNVpQnUd1HALP","26/11"],
   ["Central de Stories","Os stories de cada dia.","https://claude.ai/artifact/F1aKHAfTENAseyiSah8ghb","03/12"],
+  ["Central Facebook","Plano da página a partir da Copy FIBRA, anúncios Meta com regra de corte, grupos do setor.","https://claude.ai/artifact/5KYxwNGqWBLyvtqSmb2kUM","09/12"],
   ["Central LinkedIn","Perfil para 2027, plano de publicações, números e contactos a abordar.","https://claude.ai/artifact/DnFzkzsqsWhQ1yU1F5PJWD","09/12"],
   ["Central YouTube","Arranque do canal, 22 ideias de vídeos, calendário a partir de 12/1 e números.","https://claude.ai/artifact/EsUu1Cwjfixsi9EmvMYFpa","09/12"],
   ["Central de Newsletter","Linha editorial, rascunhos, calendário quinzenal, números e crescimento da lista.","https://claude.ai/artifact/JENb6xzJg2bYvims9ub9U1","09/12"],
   ["Radar Têxtil","Têxtil, moda, negócios e IA todas as semanas, com plano por dias.","https://claude.ai/artifact/FMcpzQckzBaMehdF8tea41","semanal"]]},
  {g:"Clientes",l:[
+  ["Central de Leads","Quem contactaste, quando, e quando voltar a contactar.","https://claude.ai/artifact/Ki7TEwNY576GrLEc1GFmxc","09/12"],
   ["Estúdio Susana Nicau","Nicau Couture: Método FIBRA.","https://claude.ai/artifact/33hgtAGer6fUpYehJWtEUd","02/12"],
   ["Estúdio Traços D'Amor","Conteúdos, métricas e relatórios da Traços D'Amor.","https://claude.ai/artifact/D3MiggwcKrr8yggsoKk3vz","05/11"],
   ["Instagram Traços D'Amor","Os números do Instagram da Traços D'Amor.","https://claude.ai/artifact/3yVim4CygiTcDNp2Zddeph","20/11"],
@@ -827,7 +829,7 @@ const NOVAS={
  youtube:["Central YouTube","Canal, vídeos, ideias e números."],
  newsletter:["Central de Newsletter","A tua newsletter: lista, envios e números."]
 };
-const PRONTAS={empresa:["https://claude.ai/artifact/MDfYhHKdFW39TZysqSv15o","09/12"],radarfin:["https://claude.ai/artifact/AFuH47VDXrBXnUfrNSZLdb","09/12"],newsletter:["https://claude.ai/artifact/JENb6xzJg2bYvims9ub9U1","09/12"],linkedin:["https://claude.ai/artifact/DnFzkzsqsWhQ1yU1F5PJWD","09/12"],youtube:["https://claude.ai/artifact/EsUu1Cwjfixsi9EmvMYFpa","09/12"]};
+const PRONTAS={leads:["https://claude.ai/artifact/Ki7TEwNY576GrLEc1GFmxc","09/12"],facebook:["https://claude.ai/artifact/5KYxwNGqWBLyvtqSmb2kUM","09/12"],empresa:["https://claude.ai/artifact/MDfYhHKdFW39TZysqSv15o","09/12"],radarfin:["https://claude.ai/artifact/AFuH47VDXrBXnUfrNSZLdb","09/12"],newsletter:["https://claude.ai/artifact/JENb6xzJg2bYvims9ub9U1","09/12"],linkedin:["https://claude.ai/artifact/DnFzkzsqsWhQ1yU1F5PJWD","09/12"],youtube:["https://claude.ai/artifact/EsUu1Cwjfixsi9EmvMYFpa","09/12"]};
 const emCriacao=k=>PRONTAS[k]?`<div class="tp-centrais">${centralCard([NOVAS[k][0],NOVAS[k][1],PRONTAS[k][0],PRONTAS[k][1]])}</div>`:`<div class="card" style="border-left:4px solid var(--warn)"><div class="lbl">Central própria</div><h3>${esc(NOVAS[k][0])}</h3><p class="small">${esc(NOVAS[k][1])}</p><p class="small muted">Em criação numa conversa à parte, para trabalhares nela sozinha. Quando estiver pronta, o link entra aqui e no Hoje.</p></div>`;
 V.leads=()=>head("leads","As pessoas e marcas que vais contactar, quando falaste com elas e quando voltar a falar.")+emCriacao("leads")+`
  <div class="card"><div class="lbl">De onde vêm as leads agora</div><ul class="clean"><li>Os contactos que o Radar Têxtil propõe todas as semanas (pessoas e entidades tiradas das notícias).</li><li>Os eventos do setor: Fórum da ATP, MODAPORTUGAL, feiras.</li><li>Quem comenta DIAGNÓSTICO no Instagram.</li></ul></div>`;
