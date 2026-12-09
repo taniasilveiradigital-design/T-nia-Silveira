@@ -232,20 +232,31 @@ form.add .wide{grid-column:1/-1}
 <script>
 /* ===== Dados de base (fotografia de 20/11/2026) ===== */
 const AREAS=[
- {g:"Painel",plain:true,items:[["hoje","Hoje"]]},
- {g:"Centrais",plain:true,items:[["centrais","Centrais"]]},
- {g:"Tempo",items:[["agenda","Agenda"],["mail","Mail"]]},
- {g:"Clientes",plain:true,items:[["clientes","Clientes"]]},
- {g:"Negócio",items:[["dinheiro","Finanças"],["servicos","Serviços e preços"],["analise","Análise do negócio"],["site","Site"]]},
- {g:"Radares",items:[["radar","Radar Têxtil"],["radaremail","Radar do email"]]},
- {g:"Conteúdo",items:[["copy","Copy"],["ideias","Ideias"]]},
+ {g:"Painel",plain:true,items:[["hoje","Hoje"],["agenda","Agenda"]]},
+ {g:"Clientes",plain:true,items:[["clientes","Clientes"],["leads","Leads"]]},
+ {g:"Negócio",items:[["servicos","Serviços e preços"],["empresa","Empresa e processos"],["analise","Análise do negócio"]]},
+ {g:"Finanças",items:[["dinheiro","Central Financeira"],["radarfin","Radar das finanças"]]},
+ {g:"Comunicação",items:[["site","Site"],["instagram","Instagram"],["facebook","Facebook"],["linkedin","LinkedIn"],["youtube","YouTube"],["newsletter","Newsletter"]]},
+ {g:"Conteúdo",items:[["copy","Central de conteúdo"],["analisecont","Análise do conteúdo"],["ideias","Ideias"]]},
+ {g:"Email",items:[["mail","Central de email"]]},
+ {g:"Radares",items:[["radar","Radar Têxtil"],["radaremail","Radar das newsletters"]]},
  {g:"Raiz",items:[["marca","Marca"],["historia","História"],["ferramentas","Ferramentas"]]},
- {g:"Equipa",items:[["responsaveis","Responsáveis"]]}
+ {g:"Equipa",items:[["responsaveis","Equipa"]]},
+ {g:"Centrais",plain:true,items:[["centrais","Todas as centrais"]]}
 ];
 const LABEL=Object.fromEntries(AREAS.flatMap(a=>a.items));
 const FUNCAO={
  hoje:"Abre o dia: o que arde, o que entra, o que vem a seguir.",
  centrais:"Liga todas as centrais e diz quais estão paradas.",
+ leads:"Regista quem contactaste e quando voltar a contactar.",
+ empresa:"Guarda os dados da empresa e os processos passo a passo.",
+ radarfin:"Avisa de prazos fiscais, pagamentos e faturas.",
+ instagram:"Publica e mede o Instagram.",
+ facebook:"Publica e mede o Facebook e os anúncios Meta.",
+ linkedin:"Publica e mede o LinkedIn.",
+ youtube:"Publica e mede o YouTube.",
+ newsletter:"Escreve e envia a newsletter.",
+ analisecont:"Lê os números do conteúdo e diz o que refazer.",
  dinheiro:"Regista entradas e saídas e mede a distância à meta.",
  clientes:"Acompanha cada cliente: sessões, estado, próximo passo.",
  servicos:"Guarda a esteira de ofertas e os preços em vigor.",
@@ -446,7 +457,11 @@ const SETORES=[
  {id:"copy",n:"Copy",d:"A semana de conteúdo e as regras da voz.",ext:[["Copy FIBRA","https://claude.ai/artifact/MdsQ4oaNDMD5kuwoVazL4w"],["Central Instagram","https://claude.ai/artifact/SziUj8A8HFNVpQnUd1HALP"],["Central de Stories","https://claude.ai/artifact/F1aKHAfTENAseyiSah8ghb"]]},
  {id:"analise",n:"Análise do negócio",d:"Onde estás, o que está mal e para onde vais.",ext:[["Raio-X do negócio","https://claude.ai/artifact/WkkcEyShWZcH4qay1vCe3r"],["IA para a Têxtil e Moda","https://claude.ai/artifact/K2ikEXfV7ceqUXCFW6zzVv"],["Vision Board 2027","https://claude.ai/artifact/DUmMzMr3Jra5acTZ1P9Hs5"]]},
  {id:"site",n:"Site",d:"taniasilveira.pt, portal e páginas de venda.",ext:[["taniasilveira.pt","https://taniasilveira.pt"],["Nova estrutura do site","https://claude.ai/artifact/3MKZTvvDVHMVxKvVD87Q7Z"]]},
- {id:"radar",n:"Radares",d:"Radar Têxtil (web) e Radar do email.",ext:[]},
+ {id:"leads",n:"Leads",d:"Quem contactar e quando voltar a contactar.",ext:[]},
+ {id:"empresa",n:"Empresa e processos",d:"Dados da empresa e como fazes cada coisa.",ext:[]},
+ {id:"instagram",n:"Comunicação",d:"Site, Instagram, Facebook, LinkedIn, YouTube e newsletter.",ext:[["Central Instagram","https://claude.ai/artifact/SziUj8A8HFNVpQnUd1HALP"]]},
+ {id:"analisecont",n:"Análise do conteúdo",d:"Os números do conteúdo para saberes o que refazer.",ext:[]},
+ {id:"radar",n:"Radares",d:"Radar Têxtil (web) e Radar das newsletters.",ext:[]},
  {id:"ideias",n:"Ideias",d:"O que te passa pela cabeça e o que avança.",ext:[]},
  {id:"marca",n:"Marca",d:"Cores, letra, voz e o que é proibido.",ext:[]},
  {id:"responsaveis",n:"Equipa",d:"Quem trata de cada setor.",ext:[]}
@@ -456,7 +471,7 @@ function estadoSetor(id){
  switch(id){
   case"agenda":{if(!AG)return"";let n=0;for(let i=0;i<7;i++)n+=evDia(addDias(HOJE,i)).filter(e=>e.imp&&e.c!=="rotina"&&e.c!=="feriado").length;const a=Array.from({length:8},(_,i)=>alertasDe(addDias(HOJE,i)).length).reduce((x,y)=>x+y,0);return `${n} compromissos em 7 dias${a?` · ${a} alertas`:""}`}
   case"mail":{if(!MAIL)return"";const p=mailPend();return `${p.length} pendentes · ${p.filter(x=>x.p==="alta").length} urgentes`}
-  case"clientes":return `${S.clientes.filter(c=>c.estado==="Ativa").length} ativas · ${S.clientes.filter(c=>c.estado==="A sair").length} a sair`;
+  case"clientes":return `${Object.keys(CLI_INFO).filter(id=>cliEstado(id)==="Ativa").length} ativas · ${Object.keys(CLI_INFO).filter(id=>cliEstado(id)==="A sair").length} a sair · ${Object.keys(CLI_INFO).length} no total`;
   case"dinheiro":{const al=(DIN&&DIN.alertas||[]).filter(a=>a.p==="alta").length;return `${eur(t.e)} entradas · ${eur(t.s)} saídas este mês${al?` · ${al} urgentes`:""}`}
   case"copy":return `${COPY.length} dias planeados esta semana`;
   case"radar":return RADAR&&RADAR.length?`Semana ${RADAR[0].short} · ${RADAR[0].news.length} notícias`+(MAIL?` · email ${(MAIL.radar||[]).length}`:""):"";
@@ -464,6 +479,8 @@ function estadoSetor(id){
   case"responsaveis":{const n=Object.values(S.resp).filter(Boolean).length;return n?`${n} setores com responsável`:"Responsáveis por definir"}
   case"analise":return "Meta 3.000 €/mês · último número: 700 € em março";
   case"site":return "Estrutura nova de 06/12 por publicar";
+  case"leads":case"empresa":return "Central em criação";
+  case"instagram":return "4 canais sem central: Facebook, LinkedIn, YouTube, newsletter";
   default:return"";
  }
 }
@@ -540,23 +557,6 @@ V.dinheiro=()=>{
  </div>`;
 };
 
-V.clientes=()=>{
- const ord={"Ativa":0,"A sair":1,"Concluída":2,"Saiu":3,"Antiga":4};
- const cl=[...S.clientes].sort((a,b)=>(ord[a.estado]??9)-(ord[b.estado]??9));
- const pc={"Ativa":"ok","A sair":"warn","Saiu":"bad","Concluída":"","Antiga":""};
- return head("clientes","Quem está, quem sai e o que cada caso prova.")+`
- <div class="grid">${cl.map(c=>`<div class="card"><div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start"><h3>${esc(c.nome)}</h3><span class="pill ${pc[c.estado]||""}">${esc(c.estado)}</span></div>
-  ${c.marca?`<p class="muted small">${esc(c.marca)}</p>`:""}<p><b>${esc(c.servico)}</b></p>
-  ${c.prox?`<p class="small">${esc(c.prox)}</p>`:""}${c.nota?`<p class="small muted">${esc(c.nota)}</p>`:""}
-  <div style="display:flex;gap:8px;align-items:center;margin-top:auto"><select class="inp" data-cli-estado="${c.id}" aria-label="Estado de ${esc(c.nome)}" style="width:auto">${Object.keys(ord).map(o=>`<option${o===c.estado?" selected":""}>${o}</option>`).join("")}</select><button class="x" data-del-cli="${c.id}" aria-label="Apagar ${esc(c.nome)}">×</button></div></div>`).join("")}</div>
- <form class="add" id="cliForm">
-  <label>Nome<input name="nome" required></label><label>Marca<input name="marca"></label>
-  <label>Serviço<select name="servico"><option>Método FIBRA</option><option>Tafetá 360</option><option>Diagnóstico</option><option>Lista de Fornecedores</option><option>Outro</option></select></label>
-  <label>Próximo passo<input name="prox"></label>
-  <button class="btn" type="submit">Adicionar cliente</button>
- </form>
- <div class="card"><div class="lbl">Provas reais para usar no conteúdo</div><ul class="clean">${PROVAS.map(p=>`<li>${esc(p)}</li>`).join("")}</ul></div>`;
-};
 
 V.servicos=()=>head("servicos","A esteira, do mais rápido ao mais fundo. Preço em vigor e o que eu mudava.")+`
  <div class="tablewrap"><table><thead><tr><th>Oferta</th><th>Formato</th><th>Preço</th><th>O que mudar</th></tr></thead><tbody>${SERVICOS.map(s=>`<tr><td><b>${s[0]}</b></td><td>${s[1]}</td><td class="num">${s[2]}</td><td>${s[3]}</td></tr>`).join("")}</tbody></table></div>
@@ -774,7 +774,93 @@ V.centrais=()=>head("centrais",`As ${nCentrais()} centrais do teu universo, num 
   <li><b>Clientes repetidas em duas centrais.</b> A Susana e a SAL têm estúdio próprio e também aparecem na Central Financeira e aqui. O sítio certo para o dinheiro de cada cliente é a Central Financeira.</li>
  </ul></div>
  ${CENTRAIS.map(g=>`<section><div class="lbl" style="margin-bottom:10px">${esc(g.g)}</div><div class="tp-centrais">${g.l.map(centralCard).join("")}</div></section>`).join("")}
+ <section><div class="lbl" style="margin-bottom:10px">Em criação noutras conversas · ${Object.keys(NOVAS).length}</div><div class="tp-centrais">${Object.entries(NOVAS).map(([k,[n,d]])=>`<a class="tp-central" style="border-left-color:var(--warn)" href="#${k}"><b>${esc(n)}</b><span class="small muted">${esc(d)}</span><span class="tp-quando">em criação</span></a>`).join("")}</div></section>
  <p class="small muted">Para juntar uma central nova, diz-me o nome: entra aqui e no Hoje.</p>`;
+
+/* ===== Clientes: tudo o que é de cada uma ===== */
+const A="https://claude.ai/artifact/";
+const CLI_INFO={
+ susana:{nome:"Susana Nicau",marca:"Nicau Couture",servico:"Método FIBRA",estado:"Ativa",prox:"Sessões quinzenais à quinta, 15h (Meet).",nota:"Coleção de Natal 2026.",links:[["Estúdio Susana Nicau",A+"33hgtAGer6fUpYehJWtEUd","02/12"],["Design System Susana Nicau",A+"MU2zZeUeHFwT8wkv8t5ACu","13/10"],["Capas Susana Nicau",A+"BvE85XwYVyosbzgk78FKUk","12/10"],["Estúdio Susana Nicau (versão antiga)",A+"UnQ4SYLFjoTsYMMDqZ5mbk","13/10"],["Sessões no Meet","https://meet.google.com/row-xsjn-vka",""]]},
+ lara:{nome:"Lara",marca:"SAL Beach Couture · Empório Foot Academy · LDS",servico:"Gestão de redes e estratégia",estado:"Ativa",prox:"A gestão de redes termina em janeiro de 2027.",nota:"568 peças e tecido parado. Para quem o mar não é fundo de foto.",links:[["SAL Identidade Visual",A+"Bb8i5Q38S9KDzcxEq5wB4Y","04/12"],["SAL Black Friday 2026",A+"QMxsCmyZtRx8nAgFuXL4MF","24/11"],["Sal Beach Couture",A+"Wrw7mfpLFxJiSkUR267vnz","16/09"],["Central de Negócios (LDS, Emporium, SAL)",A+"XUTfMouBa8aSKUiAQg9S1c","14/10"],["Proposta Lara",A+"BnMZvMdHriPdrwM6EEYkns","26/08"]]},
+ tracos:{nome:"Sílvia · Traços D'Amor",marca:"Moda infantil premium",servico:"Gestão de redes e consultoria de coleção",estado:"A sair",prox:"Fica até janeiro de 2027.",nota:"SS26 Jardim das Descobertas. Caso fixado no perfil.",links:[["Estúdio Traços D'Amor",A+"D3MiggwcKrr8yggsoKk3vz","05/11"],["Instagram Traços D'Amor",A+"3yVim4CygiTcDNp2Zddeph","20/11"],["Traços D'Amor: análise do Instagram",A+"7yv5QajH96m8HfbZGFo3JA","20/11"],["Traços D'Amor Outubro",A+"A5R8vcRkUeqhX4wTtzzkDp","28/09"]]},
+ romeo:{nome:"ROMEO (Vanessa)",marca:"",servico:"Rebranding · diagnóstico de site e Instagram",estado:"Antiga",prox:"",nota:"Posicionamento em 5 dias. «Não foi velocidade. Foi clareza.»",links:[["ROMEO · Diagnóstico de site e Instagram",A+"SY6Uur8doUXvuvn9cTRyLR","25/11"]]},
+ audiosync:{nome:"AudioSync",marca:"Eventos corporativos",servico:"Marca e comunicação",estado:"Ativa",prox:"",nota:"",links:[["AudioSync Eventos Corporativos",A+"Pka2Ne2ZAXyaLFfa5QcBx6","30/11"],["Eventos corporativos em Portugal 2027–2028",A+"J7rDk2f6SSku2qKCkFQgrQ","07/12"],["AudioSync Grelha Instagram",A+"SPVxyNE9vjRYgFiLrgxPMu","30/11"],["AudioSync Manual de Marca",A+"8KV6ZFNUGtD4P88E8UqGNV","26/11"],["Orquestra Arrábida · Rider Técnico",A+"JZb2xjYxt1cRpfR3wySR6q","01/10"]]},
+ catia:{nome:"Cátia Cardoso",marca:"",servico:"Método FIBRA",estado:"Saiu",prox:"",nota:"Saiu em novembro.",links:[]},
+ imaginarium:{nome:"Imaginarium Park",marca:"Chaves",servico:"Estratégia, site e calendário",estado:"Concluída",prox:"",nota:"Antigo Altamente Park, que foi teu.",links:[["Imaginarium Park · Calendário Out–Nov",A+"4euLZwcTntSCSEsh6LXJC3","29/09"]]},
+ serra:{nome:"Ateliê Serra",marca:"",servico:"Calendário e Black Friday",estado:"Concluída",prox:"",nota:"",links:[["Calendário de Conteúdos Ateliê Serra",A+"ELA81NrJE8PcKuv7H7KFfU","08/10"],["Calculadora de Desconto Ateliê Serra",A+"8d8uGBHM9dQajSouq4xGqj","08/10"],["Simulador de Desconto Atelier Serra",A+"74BwXGsnSnqJoR7eTTtzyi","05/10"]]},
+ veio:{nome:"Veio Atelier de Madeira",marca:"",servico:"",estado:"Concluída",prox:"",nota:"",links:[["Veio Atelier de Madeira",A+"FrZthSCT4C1ysW78SoZik4","04/11"]]},
+ adriana:{nome:"Adriana Roma",marca:"",servico:"Orçamentos de produção",estado:"Concluída",prox:"",nota:"",links:[["Orçamentos de produção · Adriana Roma",A+"AF5Qvjb6HC3Xd4hyeC8HsU","24/09"]]},
+ ourela:{nome:"Ourela",marca:"",servico:"Plano",estado:"Concluída",prox:"",nota:"",links:[["Plano Ourela",A+"5zcBbefyPN8tbnwP2FpDfs","24/10"]]},
+ belloria:{nome:"Belloria",marca:"",servico:"Estúdio de marca",estado:"Antiga",prox:"",nota:"",links:[["Estúdio Belloria",A+"P4oxEdNkBYquPPaju37QSu","14/10"]]},
+ lefkot:{nome:"LEFKOT",marca:"",servico:"Marca do zero",estado:"Antiga",prox:"",nota:"«Não dei ideias soltas. Dei método.»",links:[]},
+ dompure:{nome:"DOMPURE",marca:"",servico:"Consultoria",estado:"Antiga",prox:"",nota:"A marca fechou.",links:[]},
+ henza:{nome:"Henza (Anita Epalanga)",marca:"Afro-contemporânea handmade",servico:"Consultoria",estado:"Antiga",prox:"",nota:"",links:[]}
+};
+if(!S.cliEstado)S.cliEstado={};
+const cliEstado=id=>S.cliEstado[id]||CLI_INFO[id].estado;
+const ORDEST={"Ativa":0,"A sair":1,"Concluída":2,"Saiu":3,"Antiga":4};
+const PCEST={"Ativa":"ok","A sair":"warn","Saiu":"bad","Concluída":"","Antiga":""};
+V.clientes=(arg)=>{
+ if(arg&&CLI_INFO[arg]){const c=CLI_INFO[arg];
+  const evs=AG?Object.keys(AGD).sort().filter(d=>d>=HOJE).flatMap(d=>evDia(d).filter(e=>e.t.toLowerCase().includes(c.nome.split(" ")[0].toLowerCase())).map(e=>[d,e])).slice(0,6):[];
+  return `<div class="head"><div><a class="small" href="#clientes">‹ Todas as clientes</a><h2>${esc(c.nome)}</h2><p>${esc([c.marca,c.servico].filter(Boolean).join(" · "))}</p></div><span class="pill ${PCEST[cliEstado(arg)]}">${esc(cliEstado(arg))}</span></div>
+  <div class="grid">
+   <div class="card"><div class="lbl">Próximo passo</div><p>${esc(c.prox||"—")}</p>${c.nota?`<p class="small muted">${esc(c.nota)}</p>`:""}<label class="small">Estado <select class="inp" data-cli-est="${arg}" style="width:auto">${Object.keys(ORDEST).map(o=>`<option${o===cliEstado(arg)?" selected":""}>${o}</option>`).join("")}</select></label></div>
+   <div class="card"><div class="lbl">Na agenda</div><div class="list">${evs.map(([d,e])=>`<div class="row"><span class="t">${esc(e.t)}</span><span class="when">${dsem(d)} ${fdata(d)}${e.s?" · "+e.s:""}</span></div>`).join("")||'<p class="small muted">Nada marcado.</p>'}</div></div>
+   <div class="card"><div class="lbl">Dinheiro</div><p class="small">Pagamentos, valor combinado e faturação desta cliente estão na ficha dela na Central Financeira.</p><a class="small" href="${A}XeX4CmdQoy65qHQTBo64oe" target="_blank" rel="noopener">Abrir a Central Financeira ↗</a></div>
+  </div>
+  <section><div class="lbl" style="margin-bottom:10px">Tudo o que é dela · ${c.links.length}</div>${c.links.length?`<div class="tp-centrais">${c.links.map(([n,u,q])=>centralCard([n,"",u,q])).join("")}</div>`:'<div class="empty">Ainda não há páginas desta cliente.</div>'}</section>`;
+ }
+ const ids=Object.keys(CLI_INFO).sort((a,b)=>(ORDEST[cliEstado(a)]??9)-(ORDEST[cliEstado(b)]??9));
+ return head("clientes","Todas as tuas clientes. Carrega numa para veres tudo o que é dela: estúdio, site, campanhas, agenda e dinheiro.")+`
+ <div class="tp-setores">${ids.map(id=>{const c=CLI_INFO[id];return `<a class="tp-setor" style="text-decoration:none;color:inherit" href="#cliente-${id}"><span class="tp-setor-main"><span style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><b>${esc(c.nome)}</b><span class="pill ${PCEST[cliEstado(id)]}">${esc(cliEstado(id))}</span></span><span class="small muted">${esc([c.marca,c.servico].filter(Boolean).join(" · ")||"—")}</span><span class="tp-estado">${c.links.length} ${c.links.length===1?"página":"páginas"}</span></span></a>`}).join("")}</div>
+ <div class="card"><div class="lbl">Provas reais para usar no conteúdo</div><ul class="clean">${PROVAS.map(p=>`<li>${esc(p)}</li>`).join("")}</ul></div>`;
+};
+
+/* ===== Centrais em criação noutras conversas ===== */
+const NOVAS={
+ leads:["Central de Leads","Quem contactaste, quando, e quando voltar a contactar."],
+ empresa:["Central de Empresa e Processos","Dados da empresa, obrigações e os teus processos passo a passo."],
+ radarfin:["Radar das Finanças","Prazos fiscais, pagamentos, faturas por anular e o que muda nos impostos."],
+ facebook:["Central Facebook","Página, publicações e números."],
+ linkedin:["Central LinkedIn","Perfil, publicações, contactos e números."],
+ youtube:["Central YouTube","Canal, vídeos, ideias e números."],
+ newsletter:["Central de Newsletter","A tua newsletter: lista, envios e números."]
+};
+const emCriacao=k=>`<div class="card" style="border-left:4px solid var(--warn)"><div class="lbl">Central própria</div><h3>${esc(NOVAS[k][0])}</h3><p class="small">${esc(NOVAS[k][1])}</p><p class="small muted">Em criação numa conversa à parte, para trabalhares nela sozinha. Quando estiver pronta, o link entra aqui e no Hoje.</p></div>`;
+V.leads=()=>head("leads","As pessoas e marcas que vais contactar, quando falaste com elas e quando voltar a falar.")+emCriacao("leads")+`
+ <div class="card"><div class="lbl">De onde vêm as leads agora</div><ul class="clean"><li>Os contactos que o Radar Têxtil propõe todas as semanas (pessoas e entidades tiradas das notícias).</li><li>Os eventos do setor: Fórum da ATP, MODAPORTUGAL, feiras.</li><li>Quem comenta DIAGNÓSTICO no Instagram.</li></ul></div>`;
+V.empresa=()=>head("empresa","A tua empresa e os teus processos: como fazes cada coisa, passo a passo.")+emCriacao("empresa")+`
+ <div class="card"><div class="lbl">Processo que já existe: Método FIBRA</div><ul class="clean"><li><b>Fase 1 · sessões 1–2:</b> diagnóstico e fundação.</li><li><b>Fase 2 · sessões 3, 5, 7:</b> produto e método.</li><li><b>Fase 3 · sessões 4, 6, 8:</b> posicionamento e comunicação.</li><li><b>Fase 4 · sessões 9–11 e fecho:</b> consolidação e escala.</li></ul></div>`;
+V.radarfin=()=>head("radarfin","O que pode mexer no teu dinheiro: prazos fiscais, pagamentos, faturas e alertas.")+`
+ ${(DIN&&DIN.alertas||[]).length?`<div class="card alert"><div class="lbl">Alertas de hoje</div><div class="list">${DIN.alertas.map(a=>`<div class="row"><span class="t">${esc(a.t)}</span><span class="pill ${a.p==="alta"?"bad":"warn"}">${a.p==="alta"?"Urgente":"A ver"}</span><span class="s">${esc(a.s)}</span></div>`).join("")}</div></div>`:""}`+emCriacao("radarfin");
+const CANAIS={
+ instagram:{n:"Instagram",central:["Central Instagram",A+"SziUj8A8HFNVpQnUd1HALP","26/11"],extra:[["Central de Stories",A+"F1aKHAfTENAseyiSah8ghb","03/12"],["Instagram que vende",A+"MCskUgmTp6KZMiUAtCYzRJ","14/11"]],nota:"38 mil visualizações em março com menos de 2 mil seguidores. O alcance funciona, a conversão não."},
+ facebook:{n:"Facebook",nova:"facebook",nota:"Os anúncios Meta saem daqui. O pagamento foi recusado a 19/11."},
+ linkedin:{n:"LinkedIn",nova:"linkedin",nota:"É onde estão as fábricas e as marcas que já vendem: o público de 2027."},
+ youtube:{n:"YouTube",nova:"youtube",nota:""},
+ newsletter:{n:"Newsletter",nova:"newsletter",nota:"Tens conta no MailerLite."}
+};
+const vCanal=k=>()=>{const c=CANAIS[k];return head(k,`${k==="newsletter"?"A tua newsletter":"O teu "+c.n}: onde estás, o que publicas e o que dá resultado.`)+(c.central?`<div class="tp-centrais">${[c.central,...(c.extra||[])].map(([n,u,q])=>centralCard([n,"",u,q])).join("")}</div>`:emCriacao(c.nova))+(c.nota?`<div class="card"><div class="lbl">O que já sabemos</div><p class="small">${esc(c.nota)}</p></div>`:"")};
+for(const k in CANAIS)V[k]=vCanal(k);
+V.analisecont=()=>head("analisecont","Os números do teu conteúdo, para saberes o que refazer.")+`
+ <div class="card alert"><div class="lbl">O que está mal</div><ul class="clean"><li><b>Só o Instagram tem números.</b> Facebook, LinkedIn, YouTube e newsletter ainda não têm central.</li><li><b>Os Reels longos não passam do primeiro filtro.</b> Os teus tinham 84 a 108 segundos; a regra agora é 30 a 45.</li></ul></div>
+ <div class="tp-centrais">${centralCard(["Central Instagram","Os números do teu Instagram.",A+"SziUj8A8HFNVpQnUd1HALP","26/11"])}${centralCard(["Copy FIBRA","Plano, cartões da Sarah e copy de cada dia.",A+"MdsQ4oaNDMD5kuwoVazL4w","03/12"])}</div>`;
+
+/* ===== História: o método da Gaia ===== */
+const GAIA=[
+ ["O início","O que te levou a começar. Onde estavas, o que querias.","7 anos numa têxtil: matérias-primas, armazém, planeamento, produção, comercial. [A CONFIRMAR: a cena concreta onde tudo começou]"],
+ ["O muro","O momento em que percebeste que o esforço não estava a resultar.","[A CONTAR: o momento de frustração]"],
+ ["A epifania","O que te abriu os olhos.","[A CONTAR] Pista: no planeamento recuperaste faturação que a empresa não via há anos."],
+ ["O plano","O que decidiste fazer a seguir.","[A CONFIRMAR] Altamente Park (2023), Assistência Fio de Ouro, e em 2025 o Método FIBRA."],
+ ["O conflito","O que correu mal e como deste a volta.","[A CONTAR] Pista: de 5 para 2 clientes FIBRA em 2026."],
+ ["A transformação","O que mudou em ti e nos resultados.","[A CONTAR]"]
+];
+if(!S.gaia)S.gaia={};
+V.historia=()=>head("historia","A tua história de origem, pelo método da Gaia (a ponte da epifania). Escreve cada fase com as tuas palavras: fica guardado.")+`
+ <div class="grid">${GAIA.map(([t,p,base],i)=>`<div class="card"><div class="lbl">${i+1} · ${t}</div><p class="small muted">${esc(p)}</p><textarea class="inp" data-gaia="${i}" rows="5" aria-label="${esc(t)}">${esc(S.gaia[i]??base)}</textarea></div>`).join("")}</div>
+ <div class="card dark"><div class="lbl">Quando as 6 estiverem escritas</div><p class="small">Chama a Gaia noutra conversa e cola as 6 fases: ela devolve a história curta e longa, o teu porquê, as 3 bandeiras, a cliente antes e depois, a frase-bandeira e o manifesto. Esse bloco entra aqui e na Marca.</p></div>
+ <div class="tl">${HIST.map((h,i)=>`<div${i===HIST.length-1?' class="now"':""}><b>${h[0]}</b><p>${h[1]}</p></div>`).join("")}</div>`;
 
 V.marca=()=>head("marca","A identidade em que tudo assenta. Esta página usa-a.")+`
  <div class="card dark"><div class="lbl">Posicionamento</div><p style="font-family:var(--display);font-size:1.7rem;line-height:1.2">Uma marca de moda que sabe onde ganha dinheiro.</p><p class="muted">Estrategista de produto para marcas de moda e negócios têxteis. Nascida no chão.</p></div>
@@ -792,10 +878,6 @@ www.taniasilveira.pt</p><p class="small muted">Tirei «estrutura» da bio, que e
   <div class="card alert"><div class="lbl">Por fechar</div><p>Tipografia: Aparajita + Raleway ou Cormorant + Open Sans. Andam as duas em uso. Esta Central segue Aparajita + Raleway.</p></div>
  </div>`;
 
-V.historia=()=>head("historia","Da fábrica a hoje. A tua prova de autoridade.")+`
- <div class="tl">${HIST.map((h,i)=>`<div${i===HIST.length-1?' class="now"':""}><b>${h[0]}</b><p>${h[1]}</p></div>`).join("")}</div>
- <div class="card"><div class="lbl">Raiz</div><p>Nasceste em Chaves, cresceste em Carrazedo de Montenegro, vives em Guimarães. Transmontana. O melhor dia em 7 anos de têxtil foi no controlo do planeamento da produção.</p></div>`;
-
 V.ferramentas=()=>{
  const gs=[...new Set(LINKS.map(l=>l[0]))];
  return head("ferramentas","Tudo o que já construíste, num sítio. As versões repetidas ficaram de fora.")+`<div class="grid">${gs.map(g=>`<div class="card"><div class="lbl">${g}</div><div class="list">${LINKS.filter(l=>l[0]===g).map(l=>`<div class="row"><a href="${l[2]}" target="_blank" rel="noopener">${esc(l[1])}</a></div>`).join("")}</div></div>`).join("")}</div>`;
@@ -809,7 +891,7 @@ let NAVOPEN={};try{NAVOPEN=JSON.parse(localStorage.getItem("centralFibra.nav"))|
 let NAVCUR="hoje";
 function nav(cur){
  NAVCUR=cur;
- const n={clientes:S.clientes.filter(c=>c.estado==="Ativa").length,mail:(MAIL?mailPend().length:S.mail.filter(m=>!m.feito).length),ideias:S.ideias.filter(i=>i.estado==="Viva").length};
+ const n={clientes:Object.keys(CLI_INFO).filter(id=>cliEstado(id)==="Ativa").length,mail:(MAIL?mailPend().length:S.mail.filter(m=>!m.feito).length),ideias:S.ideias.filter(i=>i.estado==="Viva").length};
  const link=([id,l])=>`<a href="#${id}"${id===cur?' aria-current="page"':""}>${l}${n[id]?`<span class="n">${n[id]}</span>`:""}</a>`;
  $("#nav").innerHTML=AREAS.map((a,i)=>{
   if(a.plain) return `<div>${i===0?`<span class="lbl">${a.g}</span>`:""}${a.items.map(link).join("")}</div>`;
@@ -819,8 +901,8 @@ function nav(cur){
  }).join("");
 }
 function render(){
- let r=location.hash.slice(1); if(!V[r])r="hoje";
- nav(r); $("#view").innerHTML=V[r](); document.body.classList.remove("navopen");
+ let r=location.hash.slice(1),arg=null; if(r.startsWith("cliente-")){arg=r.slice(8);r="clientes"} if(!V[r])r="hoje";
+ nav(r); $("#view").innerHTML=V[r](arg); document.body.classList.remove("navopen");
 }
 window.addEventListener("hashchange",()=>{render();window.scrollTo(0,0)});
 $("#menuBtn").onclick=()=>document.body.classList.add("navopen");
@@ -863,6 +945,8 @@ document.addEventListener("change",e=>{
  else if(ds.ideiaEstado){S.ideias.find(x=>x.id===ds.ideiaEstado).estado=t.value}
  else if(ds.mail){S.mail.find(x=>x.id===ds.mail).feito=t.checked}
  else if(ds.t3){const x=(S.top3||[]).find(y=>y.id===ds.t3);if(x)x.feito=t.checked}
+ else if(ds.cliEst){S.cliEstado[ds.cliEst]=t.value}
+ else if(ds.gaia!==undefined){S.gaia[ds.gaia]=t.value;save();toast("Guardado.");return}
  else if(ds.mp!==undefined){if(t.checked)S.mailFeito[ds.mp]=true;else delete S.mailFeito[ds.mp]}
  else if(t.id==="agRot"){agRot=t.checked;try{localStorage.setItem("centralFibra.rotina",agRot?"1":"0")}catch(e){}render();return}
  else if(ds.resp!==undefined){S.resp[ds.resp]=t.value.trim();save();toast("Responsável guardado.");return}
