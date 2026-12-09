@@ -363,7 +363,11 @@ const SERVICOS=[
  ["Diagnóstico Estratégico","30 min, porta de entrada.","Gratuito","Passar a 47–67€, a descontar no FIBRA."],
  ["Lista Estratégica de Fornecedores","Digital, 6 meses de acesso, atualizações mensais. SalesPark.","49€ · 67€ dupla","Black Week: 37€ com BLACK26. Combo 57€."],
  ["Imersão Fibra IA","IA nas decisões de Black Friday.","37€","Vendas por apurar."],
- ["Gestão de redes","Serviço a clientes.","—","Termina em janeiro de 2027."]
+ ["Gestão de redes","Serviço a clientes.","—","Termina em janeiro de 2027."],
+ ["Turma · Imersão Fibra IA","Online ao vivo, 1 sessão por mês, todos os meses desde janeiro.","37€","Turmas 2027. Já existe."],
+ ["Turma · Marca Têxtil do Zero","Online ao vivo, 10 semanas, 90 min. Arranca a 3/3, 2/6 e 6/10; vendas em fevereiro, maio e setembro.","397€ + IVA","Turmas 2027. Da escada de produtos no Notion."],
+ ["Turma · Workshop Marketing para Marcas Têxteis","Online ao vivo, 3 h. Abril, julho, setembro e novembro.","97€ + IVA","Turmas 2027. Do Notion."],
+ ["Turma · IA no Chão de Fábrica","Presencial em Guimarães, 2 dias, 12 pessoas. Maio e outubro.","490€ + IVA","Turmas 2027. Proposta nova: confirma se queres."]
 ];
 
 const HIST=[
@@ -448,7 +452,7 @@ const SETORES=[
  {id:"clientes",n:"Clientes",d:"Quem está, o próximo passo e as provas.",ext:[["Estúdio Susana Nicau","https://claude.ai/artifact/33hgtAGer6fUpYehJWtEUd"],["SAL Identidade Visual","https://claude.ai/artifact/Bb8i5Q38S9KDzcxEq5wB4Y"],["Estúdio Traços D'Amor","https://claude.ai/artifact/D3MiggwcKrr8yggsoKk3vz"]]},
  {id:"dinheiro",n:"Finanças",d:"Entradas, saídas, meta e alertas.",ext:[["Central Financeira","https://claude.ai/artifact/XeX4CmdQoy65qHQTBo64oe"],["Quanto sobra da tua peça","https://claude.ai/artifact/3m9FqXM9NigsuysBX97Ydy"]],falta:"Aqui só estão os recibos do email. As contas completas estão na Central Financeira."},
  {id:"copy",n:"Copy",d:"A semana de conteúdo e as regras da voz.",ext:[["Copy FIBRA","https://claude.ai/artifact/MdsQ4oaNDMD5kuwoVazL4w"],["Central Instagram","https://claude.ai/artifact/SziUj8A8HFNVpQnUd1HALP"],["Central de Stories","https://claude.ai/artifact/F1aKHAfTENAseyiSah8ghb"]]},
- {id:"analise",n:"Análise do negócio",d:"Onde estás, o que está mal e para onde vais.",ext:[["Raio-X do negócio","https://claude.ai/artifact/WkkcEyShWZcH4qay1vCe3r"],["IA para a Têxtil e Moda","https://claude.ai/artifact/K2ikEXfV7ceqUXCFW6zzVv"],["Vision Board 2027","https://claude.ai/artifact/DUmMzMr3Jra5acTZ1P9Hs5"]]},
+ {id:"analise",n:"Análise do negócio",d:"Onde estás, o que está mal e para onde vais.",ext:[["Plano 2027 · 200 mil €","https://claude.ai/artifact/9Kc3gxgFrUJRqRrsiEnmYF"],["Plano para o banco","https://claude.ai/artifact/2oGAhFE19xs73rpZmT69L4"],["Raio-X do negócio","https://claude.ai/artifact/WkkcEyShWZcH4qay1vCe3r"],["IA para a Têxtil e Moda","https://claude.ai/artifact/K2ikEXfV7ceqUXCFW6zzVv"],["Vision Board 2027","https://claude.ai/artifact/DUmMzMr3Jra5acTZ1P9Hs5"]]},
  {id:"site",n:"Site",d:"taniasilveira.pt, portal e páginas de venda.",ext:[["taniasilveira.pt","https://taniasilveira.pt"],["Nova estrutura do site","https://claude.ai/artifact/3MKZTvvDVHMVxKvVD87Q7Z"]]},
  {id:"leads",n:"Leads",d:"Quem contactar e quando voltar a contactar.",ext:[]},
  {id:"empresa",n:"Empresa e processos",d:"Dados da empresa e como fazes cada coisa.",ext:[]},
@@ -470,7 +474,7 @@ function estadoSetor(id){
   case"radar":return RADAR&&RADAR.length?`Semana ${RADAR[0].short} · ${RADAR[0].news.length} notícias`+(MAIL?` · email ${(MAIL.radar||[]).length}`:""):"";
   case"ideias":return `${S.ideias.filter(i=>i.estado==="Viva").length} vivas · ${S.ideias.filter(i=>i.estado==="Parada").length} paradas`;
   case"responsaveis":{const n=Object.values(S.resp).filter(Boolean).length;return n?`${n} setores com responsável`:"Responsáveis por definir"}
-  case"analise":return "Meta 3.000 €/mês · último número: 700 € em março";
+  case"analise":return "Meta 2027: 200 mil € · plano mês a mês pronto";
   case"site":return "Estrutura nova de 06/12 por publicar";
   case"leads":return "Central pronta a 09/12";
   case"empresa":return "Central pronta a 09/12";
@@ -739,6 +743,9 @@ const CENTRAIS=[
   ["Central de Negócios","Os negócios LDS, Emporium e SAL: empresa, pessoas, projetos, finanças.","https://claude.ai/artifact/XUTfMouBa8aSKUiAQg9S1c","14/10"],
   ["Central de Empresa e Processos","Ficha da atividade, prazos fiscais, documentos e renovações, e os processos passo a passo.","https://claude.ai/artifact/MDfYhHKdFW39TZysqSv15o","09/12"],
   ["Radar das Finanças","Alertas do dinheiro, calendário fiscal de 12 meses, notícias do OE2027 e o que fazer este mês.","https://claude.ai/artifact/AFuH47VDXrBXnUfrNSZLdb","09/12"],
+  ["Plano 2027 · 200 mil €","O que fazer mês a mês para faturar 200 mil € em 2027, com o real de cada mês.","https://claude.ai/artifact/9Kc3gxgFrUJRqRrsiEnmYF","09/12"],
+  ["Análise de mercado 2027","Têxtil, moda, IA e concorrência em 2027, com fontes.","https://claude.ai/artifact/4dWzVwPTKFZ4YTSP237s92","09/12"],
+  ["Plano de negócios para o banco 2027–2029","Para pedir financiamento. Em PDF e Word, com os campos que tens de preencher.","https://claude.ai/artifact/2oGAhFE19xs73rpZmT69L4","09/12"],
   ["IA para a Têxtil e Moda · plano de negócio","Análise de mercado e plano para a linha de 2027.","https://claude.ai/artifact/K2ikEXfV7ceqUXCFW6zzVv","04/12"]]},
  {g:"Conteúdo",l:[
   ["Copy FIBRA","O plano de conteúdos, os cartões da Sarah e a copy de cada dia.","https://claude.ai/artifact/MdsQ4oaNDMD5kuwoVazL4w","03/12"],
