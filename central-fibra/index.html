@@ -479,7 +479,8 @@ function estadoSetor(id){
   case"responsaveis":{const n=Object.values(S.resp).filter(Boolean).length;return n?`${n} setores com responsável`:"Responsáveis por definir"}
   case"analise":return "Meta 3.000 €/mês · último número: 700 € em março";
   case"site":return "Estrutura nova de 06/12 por publicar";
-  case"leads":case"empresa":return "Central em criação";
+  case"leads":return "Central em criação";
+  case"empresa":return "Central pronta a 09/12";
   case"instagram":return "4 canais sem central: Facebook, LinkedIn, YouTube, newsletter";
   default:return"";
  }
@@ -742,6 +743,7 @@ const CENTRAIS=[
  {g:"Negócio e dinheiro",l:[
   ["Central Financeira","Banco de janeiro a outubro, negócio e pessoal, clientes, a receber, despesas fixas, meta e impostos.","https://claude.ai/artifact/XeX4CmdQoy65qHQTBo64oe","26/11"],
   ["Central de Negócios","Os negócios LDS, Emporium e SAL: empresa, pessoas, projetos, finanças.","https://claude.ai/artifact/XUTfMouBa8aSKUiAQg9S1c","14/10"],
+  ["Central de Empresa e Processos","Ficha da atividade, prazos fiscais, documentos e renovações, e os processos passo a passo.","https://claude.ai/artifact/MDfYhHKdFW39TZysqSv15o","09/12"],
   ["IA para a Têxtil e Moda · plano de negócio","Análise de mercado e plano para a linha de 2027.","https://claude.ai/artifact/K2ikEXfV7ceqUXCFW6zzVv","04/12"]]},
  {g:"Conteúdo",l:[
   ["Copy FIBRA","O plano de conteúdos, os cartões da Sarah e a copy de cada dia.","https://claude.ai/artifact/MdsQ4oaNDMD5kuwoVazL4w","03/12"],
@@ -774,7 +776,7 @@ V.centrais=()=>head("centrais",`As ${nCentrais()} centrais do teu universo, num 
   <li><b>Clientes repetidas em duas centrais.</b> A Susana e a SAL têm estúdio próprio e também aparecem na Central Financeira e aqui. O sítio certo para o dinheiro de cada cliente é a Central Financeira.</li>
  </ul></div>
  ${CENTRAIS.map(g=>`<section><div class="lbl" style="margin-bottom:10px">${esc(g.g)}</div><div class="tp-centrais">${g.l.map(centralCard).join("")}</div></section>`).join("")}
- <section><div class="lbl" style="margin-bottom:10px">Em criação noutras conversas · ${Object.keys(NOVAS).length}</div><div class="tp-centrais">${Object.entries(NOVAS).map(([k,[n,d]])=>`<a class="tp-central" style="border-left-color:var(--warn)" href="#${k}"><b>${esc(n)}</b><span class="small muted">${esc(d)}</span><span class="tp-quando">em criação</span></a>`).join("")}</div></section>
+ <section><div class="lbl" style="margin-bottom:10px">Em criação noutras conversas · ${Object.keys(NOVAS).filter(k=>!PRONTAS[k]).length}</div><div class="tp-centrais">${Object.entries(NOVAS).filter(([k])=>!PRONTAS[k]).map(([k,[n,d]])=>`<a class="tp-central" style="border-left-color:var(--warn)" href="#${k}"><b>${esc(n)}</b><span class="small muted">${esc(d)}</span><span class="tp-quando">em criação</span></a>`).join("")}</div></section>
  <p class="small muted">Para juntar uma central nova, diz-me o nome: entra aqui e no Hoje.</p>`;
 
 /* ===== Clientes: tudo o que é de cada uma ===== */
@@ -827,7 +829,8 @@ const NOVAS={
  youtube:["Central YouTube","Canal, vídeos, ideias e números."],
  newsletter:["Central de Newsletter","A tua newsletter: lista, envios e números."]
 };
-const emCriacao=k=>`<div class="card" style="border-left:4px solid var(--warn)"><div class="lbl">Central própria</div><h3>${esc(NOVAS[k][0])}</h3><p class="small">${esc(NOVAS[k][1])}</p><p class="small muted">Em criação numa conversa à parte, para trabalhares nela sozinha. Quando estiver pronta, o link entra aqui e no Hoje.</p></div>`;
+const PRONTAS={empresa:["https://claude.ai/artifact/MDfYhHKdFW39TZysqSv15o","09/12"]};
+const emCriacao=k=>PRONTAS[k]?`<div class="tp-centrais">${centralCard([NOVAS[k][0],NOVAS[k][1],PRONTAS[k][0],PRONTAS[k][1]])}</div>`:`<div class="card" style="border-left:4px solid var(--warn)"><div class="lbl">Central própria</div><h3>${esc(NOVAS[k][0])}</h3><p class="small">${esc(NOVAS[k][1])}</p><p class="small muted">Em criação numa conversa à parte, para trabalhares nela sozinha. Quando estiver pronta, o link entra aqui e no Hoje.</p></div>`;
 V.leads=()=>head("leads","As pessoas e marcas que vais contactar, quando falaste com elas e quando voltar a falar.")+emCriacao("leads")+`
  <div class="card"><div class="lbl">De onde vêm as leads agora</div><ul class="clean"><li>Os contactos que o Radar Têxtil propõe todas as semanas (pessoas e entidades tiradas das notícias).</li><li>Os eventos do setor: Fórum da ATP, MODAPORTUGAL, feiras.</li><li>Quem comenta DIAGNÓSTICO no Instagram.</li></ul></div>`;
 V.empresa=()=>head("empresa","A tua empresa e os teus processos: como fazes cada coisa, passo a passo.")+emCriacao("empresa")+`
