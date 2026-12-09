@@ -807,8 +807,17 @@ const CLI_INFO={
 };
 if(!S.cliEstado)S.cliEstado={};
 const cliEstado=id=>S.cliEstado[id]||CLI_INFO[id].estado;
-const ORDEST={"Ativa":0,"A sair":1,"Concluída":2,"Saiu":3,"Antiga":4};
-const PCEST={"Ativa":"ok","A sair":"warn","Saiu":"bad","Concluída":"","Antiga":""};
+const ORDEST={"Ativa":0,"Por confirmar":1,"A sair":2,"Concluída":3,"Saiu":4,"Antiga":5};
+const PCEST={"Ativa":"ok","Por confirmar":"warn","A sair":"warn","Saiu":"bad","Concluída":"","Antiga":""};
+let CID={};
+const fdI=d=>d&&/^\d{4}-\d\d-\d\d$/.test(d)?d.slice(8,10)+"/"+d.slice(5,7):(d||"");
+fetch("clientes-ideias.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{CID=d.clientes||{};
+ for(const [id,c] of Object.entries(CID)){
+  if(!CLI_INFO[id])CLI_INFO[id]={nome:c.nome||id,marca:c.marca||"",servico:"",estado:"Por confirmar",prox:"",nota:"",links:[]};
+  const L=CLI_INFO[id].links,have=new Set(L.map(l=>l[1]));
+  for(const [n,u,q] of c.links||[])if(!have.has(u)){L.push([n,u,fdI(q)]);have.add(u)}
+ }
+ if(location.hash.startsWith("#cliente")||location.hash==="#clientes")render()}).catch(()=>{});
 V.clientes=(arg)=>{
  if(arg&&CLI_INFO[arg]){const c=CLI_INFO[arg];
   const evs=AG?Object.keys(AGD).sort().filter(d=>d>=HOJE).flatMap(d=>evDia(d).filter(e=>e.t.toLowerCase().includes(c.nome.split(" ")[0].toLowerCase())).map(e=>[d,e])).slice(0,6):[];
@@ -816,13 +825,15 @@ V.clientes=(arg)=>{
   <div class="grid">
    <div class="card"><div class="lbl">Próximo passo</div><p>${esc(c.prox||"—")}</p>${c.nota?`<p class="small muted">${esc(c.nota)}</p>`:""}<label class="small">Estado <select class="inp" data-cli-est="${arg}" style="width:auto">${Object.keys(ORDEST).map(o=>`<option${o===cliEstado(arg)?" selected":""}>${o}</option>`).join("")}</select></label></div>
    <div class="card"><div class="lbl">Na agenda</div><div class="list">${evs.map(([d,e])=>`<div class="row"><span class="t">${esc(e.t)}</span><span class="when">${dsem(d)} ${fdata(d)}${e.s?" · "+e.s:""}</span></div>`).join("")||'<p class="small muted">Nada marcado.</p>'}</div></div>
+   ${(()=>{const x=CID[arg]||{};return `<div class="card"><div class="lbl">Pendentes · ${(x.pendentes||[]).length}</div>${(x.pendentes||[]).length?`<ul class="clean">${x.pendentes.map(t=>`<li class="small">${esc(t)}</li>`).join("")}</ul>`:'<p class="small muted">Nada pendente encontrado.</p>'}${x.notas?`<p class="small muted">${esc(x.notas)}</p>`:""}</div>`})()}
    <div class="card"><div class="lbl">Dinheiro</div><p class="small">Pagamentos, valor combinado e faturação desta cliente estão na ficha dela na Central Financeira.</p><a class="small" href="${A}XeX4CmdQoy65qHQTBo64oe" target="_blank" rel="noopener">Abrir a Central Financeira ↗</a></div>
   </div>
+  ${(()=>{const I=(CID[arg]||{}).ideias||[];return `<section><div class="lbl" style="margin-bottom:10px">Ideias · ${I.length}</div>${I.length?`<div class="card"><div class="list">${I.map(i=>`<div class="row"><span class="t">${esc(i.t)}</span><span class="when">${esc(i.fonte||"")}${i.data?" · "+fdI(i.data):""}</span></div>`).join("")}</div></div>`:'<div class="empty">Ainda não há ideias guardadas desta cliente.</div>'}</section>`})()}
   <section><div class="lbl" style="margin-bottom:10px">Tudo o que é dela · ${c.links.length}</div>${c.links.length?`<div class="tp-centrais">${c.links.map(([n,u,q])=>centralCard([n,"",u,q])).join("")}</div>`:'<div class="empty">Ainda não há páginas desta cliente.</div>'}</section>`;
  }
  const ids=Object.keys(CLI_INFO).sort((a,b)=>(ORDEST[cliEstado(a)]??9)-(ORDEST[cliEstado(b)]??9));
  return head("clientes","Todas as tuas clientes. Carrega numa para veres tudo o que é dela: estúdio, site, campanhas, agenda e dinheiro.")+`
- <div class="tp-setores">${ids.map(id=>{const c=CLI_INFO[id];return `<a class="tp-setor" style="text-decoration:none;color:inherit" href="#cliente-${id}"><span class="tp-setor-main"><span style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><b>${esc(c.nome)}</b><span class="pill ${PCEST[cliEstado(id)]}">${esc(cliEstado(id))}</span></span><span class="small muted">${esc([c.marca,c.servico].filter(Boolean).join(" · ")||"—")}</span><span class="tp-estado">${c.links.length} ${c.links.length===1?"página":"páginas"}</span></span></a>`}).join("")}</div>
+ <div class="tp-setores">${ids.map(id=>{const c=CLI_INFO[id];return `<a class="tp-setor" style="text-decoration:none;color:inherit" href="#cliente-${id}"><span class="tp-setor-main"><span style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><b>${esc(c.nome)}</b><span class="pill ${PCEST[cliEstado(id)]}">${esc(cliEstado(id))}</span></span><span class="small muted">${esc([c.marca,c.servico].filter(Boolean).join(" · ")||"—")}</span><span class="tp-estado">${c.links.length} ${c.links.length===1?"página":"páginas"} · ${((CID[id]||{}).ideias||[]).length} ideias</span></span></a>`}).join("")}</div>
  <div class="card"><div class="lbl">Provas reais para usar no conteúdo</div><ul class="clean">${PROVAS.map(p=>`<li>${esc(p)}</li>`).join("")}</ul></div>`;
 };
 
