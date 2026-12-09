@@ -742,7 +742,7 @@ const CENTRAIS=[
   ["IA para a Têxtil e Moda · plano de negócio","Análise de mercado e plano para a linha de 2027.","https://claude.ai/artifact/K2ikEXfV7ceqUXCFW6zzVv","04/12"]]},
  {g:"Conteúdo",l:[
   ["Copy FIBRA","O plano de conteúdos, os cartões da Sarah e a copy de cada dia.","https://claude.ai/artifact/MdsQ4oaNDMD5kuwoVazL4w","03/12"],
-  ["Central Instagram","Os números do teu Instagram.","https://claude.ai/artifact/SziUj8A8HFNVpQnUd1HALP","26/11"],
+  ["Central Instagram","Números reais dos últimos 90 dias, o que resulta, o que está mal e 7 mudanças.","https://claude.ai/artifact/SziUj8A8HFNVpQnUd1HALP","09/12"],
   ["Central de Stories","Os stories de cada dia.","https://claude.ai/artifact/F1aKHAfTENAseyiSah8ghb","03/12"],
   ["Central Facebook","Plano da página a partir da Copy FIBRA, anúncios Meta com regra de corte, grupos do setor.","https://claude.ai/artifact/5KYxwNGqWBLyvtqSmb2kUM","09/12"],
   ["Central LinkedIn","Perfil para 2027, plano de publicações, números e contactos a abordar.","https://claude.ai/artifact/DnFzkzsqsWhQ1yU1F5PJWD","09/12"],
@@ -838,7 +838,7 @@ V.empresa=()=>head("empresa","A tua empresa e os teus processos: como fazes cada
 V.radarfin=()=>head("radarfin","O que pode mexer no teu dinheiro: prazos fiscais, pagamentos, faturas e alertas.")+`
  ${(DIN&&DIN.alertas||[]).length?`<div class="card alert"><div class="lbl">Alertas de hoje</div><div class="list">${DIN.alertas.map(a=>`<div class="row"><span class="t">${esc(a.t)}</span><span class="pill ${a.p==="alta"?"bad":"warn"}">${a.p==="alta"?"Urgente":"A ver"}</span><span class="s">${esc(a.s)}</span></div>`).join("")}</div></div>`:""}`+emCriacao("radarfin");
 const CANAIS={
- instagram:{n:"Instagram",central:["Central Instagram",A+"SziUj8A8HFNVpQnUd1HALP","26/11"],extra:[["Central de Stories",A+"F1aKHAfTENAseyiSah8ghb","03/12"],["Instagram que vende",A+"MCskUgmTp6KZMiUAtCYzRJ","14/11"]],nota:"38 mil visualizações em março com menos de 2 mil seguidores. O alcance funciona, a conversão não."},
+ instagram:{n:"Instagram",central:["Central Instagram",A+"SziUj8A8HFNVpQnUd1HALP","09/12"],extra:[["Central de Stories",A+"F1aKHAfTENAseyiSah8ghb","03/12"],["Instagram que vende",A+"MCskUgmTp6KZMiUAtCYzRJ","14/11"]],nota:"38 mil visualizações em março com menos de 2 mil seguidores. O alcance funciona, a conversão não."},
  facebook:{n:"Facebook",nova:"facebook",nota:"Os anúncios Meta saem daqui. O pagamento foi recusado a 19/11."},
  linkedin:{n:"LinkedIn",nova:"linkedin",nota:"É onde estão as fábricas e as marcas que já vendem: o público de 2027."},
  youtube:{n:"YouTube",nova:"youtube",nota:""},
@@ -848,7 +848,7 @@ const vCanal=k=>()=>{const c=CANAIS[k];return head(k,`${k==="newsletter"?"A tua 
 for(const k in CANAIS)V[k]=vCanal(k);
 V.analisecont=()=>head("analisecont","Os números do teu conteúdo, para saberes o que refazer.")+`
  <div class="card alert"><div class="lbl">O que está mal</div><ul class="clean"><li><b>Só o Instagram tem números.</b> Facebook, LinkedIn, YouTube e newsletter ainda não têm central.</li><li><b>Os Reels longos não passam do primeiro filtro.</b> Os teus tinham 84 a 108 segundos; a regra agora é 30 a 45.</li></ul></div>
- <div class="tp-centrais">${centralCard(["Central Instagram","Os números do teu Instagram.",A+"SziUj8A8HFNVpQnUd1HALP","26/11"])}${centralCard(["Copy FIBRA","Plano, cartões da Sarah e copy de cada dia.",A+"MdsQ4oaNDMD5kuwoVazL4w","03/12"])}</div>`;
+ <div class="tp-centrais">${centralCard(["Central Instagram","Números reais dos últimos 90 dias e o que mudar.",A+"SziUj8A8HFNVpQnUd1HALP","09/12"])}${centralCard(["Copy FIBRA","Plano, cartões da Sarah e copy de cada dia.",A+"MdsQ4oaNDMD5kuwoVazL4w","03/12"])}</div>`;
 
 /* ===== História: o método da Gaia ===== */
 const GAIA=[
