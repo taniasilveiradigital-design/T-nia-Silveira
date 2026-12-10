@@ -21,7 +21,9 @@
 | 25 a 30 | Fecho | Opinião, recapitulação dos casos e última chamada. | 2 posts (25, 29) |
 
 - Nas semanas 3 e 4 passa-se a regra de 1 venda em cada 4 posts. É de propósito: é o lançamento. Se preferires manter a regra, os dias 19/1 e 22/1 passam a conteúdo sem venda (diz-me e reescrevo).
-- Pelo menos 2 histórias reais por semana, só com os casos que deste: bordado de 2 cm, marca não registada, 150 sweats, 568 peças, 6.550 € (este já saiu a 21/12, por isso só volta na recapitulação de 26/1).
+- Pelo menos 2 histórias reais por semana, só do arquivo de clientes (skills/tania-brand-context/references/historias-de-clientes.md). Em janeiro: bordado de 2 cm (4/1), fornecedor que não entregou (7/1), 150 sweats (11/1), 568 peças (14/1, a confirmar). A marca registada por outra pessoa saiu em 19/12.
+- 568 peças e 6.550 € não estão no arquivo de dezembro: confirmar antes de publicar (14/1, 21/12, 26/1).
+- "Dez anos de chão de fábrica" (12/1): o teu documento dá sete anos numa têxtil mais quase um noutra. Confirma o número.
 - Ritmo: segunda Reels, terça carrossel, quarta pausa no feed (só stories), quinta Reels, sexta carrossel, sábado pessoal. Reels às 21h, carrosséis às 13h.
 
 ## O que falta confirmares (aparece nos copies entre parêntesis retos)
