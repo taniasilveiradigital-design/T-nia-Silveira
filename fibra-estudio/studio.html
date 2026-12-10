@@ -208,7 +208,7 @@ details.panel[open]>summary{margin-bottom:12px}
 .nudge button{border:1px solid currentColor;background:transparent;color:inherit;border-radius:8px;font-size:16px;cursor:pointer;opacity:.85}
 .nudge button:hover{opacity:1}
 .nudgeset{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start}
-.canvaswrap canvas{cursor:grab;touch-action:none}
+.canvaswrap canvas{cursor:grab;touch-action:pan-y;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .canvaswrap canvas:active{cursor:grabbing}
 .resultcol{position:sticky;top:12px}
 @media (max-width:900px){.resultcol{position:static}}
@@ -846,7 +846,7 @@ const base=document.createElement("canvas"); base.width=W; base.height=H; const 
 let img=null, linha="sextas", fromDate=null, peso="800", cT=null, cA=null, chosen=null, recommended=null, respiroManual=null;
 const LAYS=[{pos:"topo",align:"esquerda"},{pos:"topo",align:"centro"},{pos:"topo",align:"direita"},{pos:"meio",align:"centro"},{pos:"base",align:"esquerda"},{pos:"base",align:"centro"},{pos:"base",align:"direita"},{pos:"meio",align:"esquerda"}];
 function planSlot(){return slotFor(BASE_N+feed.length)}
-function isRespiro(){if(linha==="sextas")return false;return respiroManual!=null?respiroManual:!!planSlot().respiro}
+function isRespiro(){if(linha==="sextas")return false;if(respiroManual!=null)return respiroManual;const temTexto=!!(($("#titulo").value||"").trim()||($("#remate").value||"").trim());return !!planSlot().respiro&&!temTexto}
 function zoneY(pos){return pos==="topo"?330:pos==="meio"?820:1180}
 function drawBase(){
   bctx.clearRect(0,0,W,H);
@@ -929,6 +929,7 @@ function renderSlotInfo(){
 }
 let candTimer=null;
 function draw(skipCands){
+  $("#respiro").checked=isRespiro();
   drawBase();
   const lay=chosen||planSlot();
   ctx.clearRect(0,0,W,H); renderCover(ctx,lay,null);
