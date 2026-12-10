@@ -9,7 +9,7 @@
 <title>Raio-X Fibra · Imaginarium Park</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Lato:wght@700;900&family=Mulish:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: direta, próxima, de estratega para empreendedora — sem algodão
    IDEA: uma ficha de diagnóstico: o que trava, o que decidir, o plano de 4 semanas
@@ -167,7 +167,98 @@ body.locked{overflow:hidden}
 .tbl td.v{text-align:right;white-space:nowrap;font-weight:700}
 .tbl th.v{text-align:right}
 .scroll{overflow-x:auto}
+:root{--panel:var(--tint);--beige:var(--sand);--bad:var(--no);--brown2:#5c3b2e}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-weight:700;color:var(--soft);font-size:14px;border-bottom:2px solid var(--brown);padding:8px 10px 8px 0;vertical-align:bottom}
+td{padding:9px 10px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.hl td{background:color-mix(in srgb,var(--terra) 12%,transparent);font-weight:600}
+ul.clean{padding-left:1.1em;margin:0 0 12px}ul.clean li{margin-bottom:6px}
+.callout{border-left:3px solid var(--terra);padding:4px 0 4px 16px;margin:16px 0;font-size:17px;max-width:66ch}
+.pend{display:inline-block;font-size:12.5px;font-weight:700;color:var(--terra);border:1px dashed var(--terra);border-radius:20px;padding:1px 9px;white-space:nowrap;vertical-align:2px}
+.note{font-size:14px;color:var(--soft)}
+.price{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:16px;margin:16px 0}
+.pcard{border:1px solid var(--line);border-radius:10px;padding:18px;background:var(--bg)}
+.pcard h3{margin:0 0 6px}
+.pcard .big{font:700 30px/1.1 "Libre Caslon Text",serif;color:var(--terra);white-space:nowrap}
+.pcard .cap{font-size:15px;color:var(--soft)}
+.posters{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:860px){.posters{grid-template-columns:minmax(0,1fr)}}
+.poster{background:#fffbd6;color:#4a3523;border:3px solid #cfd5b0;border-radius:26px;padding:clamp(18px,3vw,30px);font:15px/1.45 Mulish,sans-serif;box-shadow:0 2px 0 #e9e3b8}
+.poster h4{font:900 clamp(26px,3.2vw,34px)/1.05 Lato,sans-serif;color:#1f5f7a;margin:0 0 4px}
+.poster h5{font:900 18px/1.2 Lato,sans-serif;color:#1f5f7a;margin:0 0 6px}
+.poster .tag{font:700 14px Lato,sans-serif;color:#1f5f7a;margin-bottom:14px}
+.pbox{background:#fff;border-radius:16px;padding:14px 16px;margin-top:12px}
+.pbox.dash{border:2px dashed #1f5f7a}
+.pbox.gold{border:2px solid #f6d88a}
+.pbox.sage{background:#cfd5b0}
+.pp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.pp div{border-radius:16px;padding:12px 14px}
+.pp .wk{background:#cfd5b0}.pp .we{background:#f6d88a}
+.pp b{display:block;font:900 26px/1.1 Lato,sans-serif;color:#1f5f7a;white-space:nowrap}
+.pp small{display:block;font-size:13px}
+.menu{display:grid;grid-template-columns:8.5em minmax(0,1fr);border-radius:16px;overflow:hidden;margin-top:10px;background:#fff}
+.menu .k{padding:12px;font:700 16px/1.2 Lato,sans-serif}
+.menu .k em{display:block;font-style:normal;font:900 18px Lato,sans-serif;color:#1f5f7a;margin-top:4px;white-space:nowrap}
+.menu .d{padding:12px 14px}
+.m1 .k{background:#cfd5b0}.m2 .k{background:#ecb4ae}.m3 .k{background:#f6d88a}
+.poster ul{margin:4px 0 0;padding-left:1.1em}.poster li{margin-bottom:3px}
+.poster li::marker{color:#e5bf55}
+.poster .cols{columns:2 13em;column-gap:18px}
+.poster b.bl{color:#1f5f7a}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}.menu{grid-template-columns:minmax(0,1fr)}.pp{grid-template-columns:minmax(0,1fr)}}
+.steps div{background:#fff;border-radius:16px;padding:12px}
+.steps i{font-style:normal;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#f6d88a;font:900 15px Lato,sans-serif;color:#1f5f7a;margin-right:6px}
+.sched{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px}
+.sched dt{font-weight:700}
+.sched dd{margin:0}
+.prog{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:3px 12px}
+.prog span{font:900 14px Lato,sans-serif;color:#1f5f7a;white-space:nowrap}
+.cta{background:#f6d88a;border-radius:30px;text-align:center;padding:12px;margin-top:14px;font:900 19px Lato,sans-serif;color:#1f5f7a}
+.pseal{border:2px dashed #b26d47;color:#8a4f30;border-radius:12px;padding:6px 10px;font:700 13px Mulish,sans-serif;display:inline-block}
+.ptop{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.phase{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:18px;padding:18px 0;border-top:1px solid var(--line)}
+@media(max-width:600px){.phase{grid-template-columns:minmax(0,1fr);gap:6px}}
+.phase h3{margin:0;color:var(--terra)}
+.check{list-style:none;padding:0;margin:0}
+.check li{position:relative;padding-left:28px;margin-bottom:8px}
+.check li::before{content:"";position:absolute;left:0;top:4px;width:15px;height:15px;border:2px solid var(--terra);border-radius:3px}
+.tpl{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;margin:12px 0}
+.tpl pre{white-space:pre-wrap;font:15px/1.55 Raleway,sans-serif;margin:0 0 10px}
+.tpl .hd{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.tpl .hd b{font-size:15px}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);font-weight:700;color:var(--soft);text-align:left}}
+.mrow{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.mrow .lab{font-weight:700}
+.mbar{display:flex;height:26px;gap:2px}
+.mbar i{background:var(--terra);border-radius:3px}
+.mbar i.e{background:var(--beige)}
+.mrow small{grid-column:2;font-size:14px;color:var(--soft);margin-top:-4px}
+.ptab{display:grid;grid-template-columns:minmax(0,1fr) 5.2em 6.2em;gap:6px;margin-top:12px;align-items:stretch}
+.ptab .h{font:900 13px Lato,sans-serif;color:#1f5f7a;text-align:center;align-self:end}
+.pn{border-radius:14px;padding:10px 12px;background:#fff}
+.pn .nm{display:block;font:900 16px Lato,sans-serif;color:#4a3523;margin-bottom:2px}
+.pn span{font-size:13.5px}
+.pn.m1{border-left:8px solid #cfd5b0}.pn.m2{border-left:8px solid #ecb4ae}.pn.m3{border-left:8px solid #f6d88a}
+.pv{display:grid;place-items:center;border-radius:14px;background:#cfd5b0;font:900 20px Lato,sans-serif;color:#1f5f7a;white-space:nowrap}
+.pv.we2{background:#f6d88a}
+@media(max-width:420px){.ptab{grid-template-columns:minmax(0,1fr) 4.4em 4.6em}.pv{font-size:17px}}
+.y{color:var(--ok);font-weight:700}.x{color:var(--no);font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:15px}
+.tpl button{font:600 15px Raleway,sans-serif;min-height:44px;padding:0 18px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tpl button:hover{border-color:var(--terra);color:var(--terra2)}
+.mrow .cap{position:relative}
+th{border-bottom-color:var(--terra)}
+
+tr.hl{color:inherit;font-weight:inherit}
+.steps{grid-template-columns:repeat(auto-fit,minmax(10em,1fr))}
+#precos .wrap>.scroll table,#diagnostico table{font-size:14.5px}
 </style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body class="locked">
 <div class="gate" id="gate" role="dialog" aria-label="Abertura do Raio-X">
@@ -186,12 +277,12 @@ body.locked{overflow:hidden}
   <h1>Imaginarium Park</h1>
   <p class="biz">Festas de aniversário · Chaves</p>
   <p class="verdict">O Imaginarium não perde festas pelo preço. Perde porque vende uma tabela, e os outros vendem uma festa. Baixar o preço não trouxe as mães de volta. Um preço simples, uma festa que se vê nas fotografias e respostas no WhatsApp que vendam, trazem.</p>
-  <div class="meta"><span>Dezembro 2026</span><span>Diagnóstico · 3 decisões · plano de 30 dias · 3 prompts</span></div>
+  <div class="meta"><span>Dezembro 2026</span><span>Concorrência · preços · menu e regras</span><span>Plano · mensagens · prompts</span></div>
  </div>
 </header>
 
 <nav class="toc" aria-label="Secções">
- <a href="#trava">O que trava</a><a href="#tens">O que já tens</a><a href="#whatsapp">WhatsApp</a><a href="#decisoes">3 decisões</a><a href="#plano">Plano 30 dias</a><a href="#prompts">3 prompts</a>
+ <a href="#numeros">Números</a><a href="#trava">O que trava</a><a href="#diagnostico">Documentos atuais</a><a href="#concorrencia">Concorrência</a><a href="#whatsapp">WhatsApp</a><a href="#decisoes">3 decisões</a><a href="#precos">Preços</a><a href="#documentos">Menu e regras</a><a href="#plano">Plano</a><a href="#mensagens">Mensagens</a><a href="#prompts">Prompts</a><a href="#pendentes">Pendentes</a>
 </nav>
 
 <main>
@@ -205,8 +296,26 @@ body.locked{overflow:hidden}
  </div>
 </div></section>
 
+<section id="numeros">
+<div class="wrap two">
+<div>
+<p class="eyebrow">1 · Os números</p>
+<h2>Cada parque novo levou clientes, e a agenda ainda tem espaço</h2>
+<p>Pelo que me descreveste, a quebra não veio do preço. Veio da concorrência a abrir: em fevereiro abriu um parque e as reservas caíram, em junho abriram outros. Junho e outubro foram os meses mais fracos. Setembro salvou-se com as férias.</p>
+<p>Com 4 festas ao sábado e 3 ao domingo, o fim de semana tem cerca de 30 horários por mês, e a segunda e a quarta mais 8. Com 10 a 15 festas, o Imaginarium ocupa um terço da agenda. <b>Não falta procura no mercado, falta ganhar a escolha da mãe.</b> Mais parques a abrir obrigam a diferenciar, não a baixar o preço.</p>
+<p><b>O que mostram as exteriores e o pijama:</b> as festas exteriores já trazem receita fora do parque, e a festa do pijama de novembro, só com 4 crianças, prova que há interesse na Festa Noturna. Com preço e programa próprios, pode crescer.</p>
+<p class="note">Capacidade teórica: ainda não desconta as limpezas nem as monitoras disponíveis. Para fechar esta análise, falta o número de festas de todos os meses do ano.</p>
+</div>
+<div>
+<h3>Festas por mês, últimos três meses</h3>
+<div id="months"></div>
+<p class="note">Fonte: os números que me enviaste. Barra cheia: festas no parque. Barra clara: festas exteriores e especiais.</p>
+</div>
+</div>
+</section>
+
 <section id="trava" class="band"><div class="wrap">
- <p class="eyebrow">1 · O que está a travar o negócio</p>
+ <p class="eyebrow">2 · O que está a travar o negócio</p>
  <div class="trava">
   <div>
    <p class="big">Os parques novos levaram clientes, e a resposta foi baixar o preço. Não resultou porque o preço não era o problema.</p>
@@ -216,20 +325,20 @@ body.locked{overflow:hidden}
    <p>A agenda ainda tem espaço. Com 10 a 15 festas por mês e cerca de 30 horários livres só ao fim de semana, a procura não está esgotada. O que falta é ganhar a escolha da mãe.</p>
   </div>
   <div class="ans">
-   <h3>O que encontrei em Chaves</h3>
+   <h3>Em resumo</h3>
    <dl>
-    <div><dt>Piruli Park</dt><dd>150 € até 25 crianças. Bolo não incluído, tema +50 €. Com tudo, cerca de 230 €. Respondeu "durante a festa eles brincam".</dd></div>
-    <div><dt>Arco Íris Mágico</dt><dd>8 a 10 € por criança + 25 € de decoração. Mesmos equipamentos que o Imaginarium. Mandou os cartazes e despediu-se com um "Obrigada".</dd></div>
-    <div><dt>Utopia</dt><dd>175 € até 20 crianças, com bolo (160 € em promoção). Decoração só com balões. Demorou mais de 2 horas a responder à segunda pergunta.</dd></div>
-    <div><dt>Chaves Kids Fest</dt><dd>200 € até 20 crianças, tudo incluído. Fotografias fortes e foi o único que perguntou o tema.</dd></div>
-    <div><dt>Os teus números</dt><dd><b>Outubro:</b> 8 festas e 2 exteriores. <b>Novembro:</b> 15 festas e 1 festa do pijama. <b>Dezembro:</b> 10 festas e 2 exteriores.</dd></div>
+    <div><dt>O preço não é o problema</dt><dd>Com 15 crianças ao sábado, o mercado está todo entre 175 e 235 €. O Imaginarium já estava no meio.</dd></div>
+    <div><dt>Os brinquedos são iguais</dt><dd>Todos os parques de Chaves têm insuflável, trampolim e monitores.</dd></div>
+    <div><dt>A agenda tem espaço</dt><dd>10 a 15 festas por mês ocupam cerca de um terço dos horários.</dd></div>
+    <div><dt>Ninguém está a vender bem</dt><dd>Nenhum dos 4 concorrentes perguntou o nome da criança nem voltou a escrever.</dd></div>
    </dl>
   </div>
  </div>
+ </div>
 </div></section>
 
-<section id="tens" class="band"><div class="wrap">
- <p class="eyebrow">2 · O que já tens a teu favor</p>
+<section id="tens"><div class="wrap">
+ <p class="eyebrow">3 · O que já tens a teu favor</p>
  <h2>Não começas do zero</h2>
  <p class="intro">Os concorrentes copiam brinquedos. Isto é mais difícil de copiar.</p>
  <div class="grid3">
@@ -239,8 +348,82 @@ body.locked{overflow:hidden}
  </div>
 </div></section>
 
-<section id="whatsapp"><div class="wrap">
- <p class="eyebrow">3 · O WhatsApp visto por uma mãe que pede orçamento</p>
+<section id="diagnostico" class="band">
+<div class="wrap">
+<p class="eyebrow">4 · Os documentos atuais</p>
+<h2>A descida de preço deu desconto a quem já ia reservar</h2>
+<p>Os documentos novos trocaram “acresce IVA” por “preço final” e acabaram com a diferença entre semana e fim de semana. Escrever preço final foi certo. O problema é que, feitas as contas, o fim de semana perdeu entre 3 e 4,50 € por criança. E é ao fim de semana que se fazem a maioria das festas.</p>
+<div class="two">
+<div>
+<h3>Preço por criança: antes e agora</h3>
+<div class="scroll"><table>
+<thead><tr><th>Menu</th><th class="num">Antes, semana</th><th class="num">Antes, fim de semana</th><th class="num">Agora</th></tr></thead>
+<tbody>
+<tr><td>Floresta</td><td class="num">≈ 11,07 €</td><td class="num">≈ 14,76 €</td><td class="num">11 €</td></tr>
+<tr><td>Reino</td><td class="num">≈ 13,53 €</td><td class="num">≈ 15,99 €</td><td class="num">12 €</td></tr>
+<tr><td>Happy</td><td class="num">≈ 15,99 €</td><td class="num">≈ 18,45 €</td><td class="num">14 €</td></tr>
+</tbody></table></div>
+<p class="note">Antigo com IVA a 23%. Se a taxa aplicada for 13%, a perda ao fim de semana fica perto de 2,50 € por criança no Floresta.</p>
+<p>Ao mesmo tempo, o mínimo desceu de 12 para 8 crianças, entrou o “só pagas as que vêm” sem limite e passaram a estar incluídos balões, monitoras e aniversariante grátis. Cada mudança, sozinha, vende. Todas juntas, e com preço mais baixo, apertam muito a margem.</p>
+</div>
+<div>
+<h3>O que estava mal nos documentos atuais</h3>
+<ul class="clean">
+<li><b>“Só pagas as crianças que vêm” não tem limite.</b> Com Happy Meals já comprados, o parque paga as faltas.</li>
+<li><b>A Festa Grande contradiz a promessa.</b> Diz “preço fixo” e o cabeçalho diz “só pagas as que vêm”.</li>
+<li><b>“Todos os menus incluem bolo”</b>, mas só a partir de 12 crianças.</li>
+<li><b>“Sandes de queijo, fiambre e Nutella”</b> lê-se como uma única sandes com tudo.</li>
+<li><b>Transferência “no dia”</b> não chega a tempo.</li>
+<li><b>“Mudar de data”</b> está nas regras do dia e devia estar junto da reserva.</li>
+<li><b>“Disponibilidade”</b> aparece três vezes e soa a desculpa.</li>
+<li><b>A Festa Noturna</b> aparece a destaque e não tem explicação.</li>
+<li><b>Usar “Happy Meal do McDonald’s”</b> no nome de um menu traz risco de marca.</li>
+<li><b>Desapareceram extras com margem:</b> Champomy, refrigerantes, bolo de cake design.</li>
+<li><b>Problemas de forma:</b> “30 / €” partido em duas linhas, espaço duplo e muito espaço vazio no fim.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section id="concorrencia">
+<div class="wrap">
+<p class="eyebrow">5 · A concorrência em Chaves</p>
+<h2>Em Chaves todos têm os mesmos brinquedos</h2>
+<p>Pedi orçamento aos quatro parques por WhatsApp, com a mesma mensagem: 6 anos, sábado à tarde, 15 amigos. Todos têm insuflável e trampolim. O Arco Íris tem praticamente o mesmo que o Imaginarium, monitores incluídos. Os equipamentos não distinguem ninguém.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Parque</th><th>Preço base</th><th>Até</th><th>Bolo</th><th>Tema</th><th>Outros incluídos</th><th class="num">15 crianças, completa</th></tr></thead>
+<tbody id="comp"></tbody>
+</table></div>
+<p class="note">≈ estimativa minha: bolo do Piruli entre 25 e 35 €; lembranças do Arco Íris entre 1 e 1,50 € por criança.</p>
+
+<h3>Como responderam</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Parque</th><th>Tempo de resposta</th><th>Deu o total?</th><th>Perguntou nome ou tema?</th><th>Mostrou fotos?</th><th>Convidou a visitar?</th></tr></thead>
+<tbody id="resp"></tbody>
+</table></div>
+
+<div class="two" style="margin-top:22px">
+<div>
+<h3>As duas ameaças reais</h3>
+<p><b>Arco Íris Mágico.</b> Tem os mesmos equipamentos, é mais barato e inclui o tema por 25 €. É o concorrente direto.</p>
+<p><b>Chaves Kids Fest.</b> Tem o melhor marketing: fotografias reais de arcos de balões e bolos com o nome da criança. Foi o único que perguntou o tema. Vende a fotografia que a mãe partilha.</p>
+</div>
+<div>
+<h3>Onde estão a falhar</h3>
+<ul class="clean">
+<li><b>Ninguém vende uma festa com programa.</b> O Piruli respondeu “durante a festa eles brincam”.</li>
+<li><b>O Piruli esconde os extras.</b> 150 € parece barato, mas sem bolo e com tema a +50 € chega aos 230 €.</li>
+<li><b>Ninguém falou de certificação, segurança ou espaço exclusivo.</b></li>
+<li><b>Ninguém convidou a visitar o espaço nem voltou a escrever depois.</b></li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section id="whatsapp" class="band"><div class="wrap">
+ <p class="eyebrow">6 · O WhatsApp visto por uma mãe que pede orçamento</p>
  <h2>Os quatro concorrentes responderam, mas nenhum vendeu</h2>
  <p class="intro">Mandei a mesma mensagem a todos: 6 anos, sábado à tarde, uns 15 amigos. Ninguém perguntou o nome da criança, ninguém confirmou se havia vaga, ninguém convidou a visitar o espaço e ninguém voltou a escrever. É aqui que o Imaginarium ganha festas sem tocar no preço.</p>
  <div class="ig">
@@ -285,23 +468,15 @@ Ele gosta de quê? Mando-lhe já fotografias de uma festa com esse tema. Se quis
  </div>
 </div></section>
 
-<section id="decisoes" class="band"><div class="wrap">
- <p class="eyebrow">4 · As 3 decisões para os próximos 30 dias</p>
+<section id="decisoes"><div class="wrap">
+ <p class="eyebrow">7 · As 3 decisões para os próximos 30 dias</p>
  <h2>Por esta ordem, sem saltar passos</h2>
  <p class="intro">Uma de cada vez. Cada uma tem um sinal claro para saberes se resultou.</p>
  <div class="dec">
   <article class="d"><div class="n">1</div><div>
    <h3>Um preço por festa, até 20 crianças</h3>
    <p>Deixa de vender por criança. Cada menu tem um preço para a semana e outro para o fim de semana, e mais nada a calcular.</p>
-   <div class="scroll"><table class="tbl">
-    <thead><tr><th>Menu, até 20 crianças</th><th class="v">Segunda e quarta</th><th class="v">Fim de semana e feriados</th></tr></thead>
-    <tbody>
-     <tr><td>Floresta Mágica</td><td class="v">175 €</td><td class="v">210 €</td></tr>
-     <tr><td>Reino dos Sabores</td><td class="v">195 €</td><td class="v">230 €</td></tr>
-     <tr><td>Happy Imaginarium</td><td class="v">235 €</td><td class="v">270 €</td></tr>
-     <tr><td>Festa Noturna, sábado 19h30</td><td class="v">—</td><td class="v">250 €</td></tr>
-    </tbody></table></div>
-   <p style="margin-top:12px">Incluído: parque exclusivo durante 2 horas, monitoras, bolo com tema e nome, decoração temática, balões, brindes e convites. Mais de 20 crianças: orçamento à parte.</p>
+   <p>Floresta Mágica a <strong>175 € à semana</strong> e <strong>210 € ao fim de semana</strong>, até 20 crianças, tudo incluído. A tabela completa está na secção 8.</p>
    <div class="row"><div><strong>Porquê</strong>A mãe compara totais. Com 15 crianças ao sábado, o Imaginarium fica a 10 € do Kids Fest e abaixo do Piruli com extras, com mais incluído do que qualquer um.</div><div><strong>Como sabes que resultou</strong>Antes de publicar, as contas ao custo de uma festa de 20 crianças confirmam que há margem. Depois, a pergunta "quanto fica?" deixa de aparecer.</div></div>
   </div></article>
   <article class="d"><div class="n">2</div><div>
@@ -317,34 +492,190 @@ Ele gosta de quê? Mando-lhe já fotografias de uma festa com esse tema. Se quis
  </div>
 </div></section>
 
-<section id="plano"><div class="wrap">
- <p class="eyebrow">5 · O plano de 30 dias</p>
+<section id="precos" class="band">
+<div class="wrap">
+<p class="eyebrow">8 · A nova tabela de preços</p>
+<h2>Nova tabela: um preço fechado, sem contas</h2>
+<p>A concorrência comunica “200 € até 20 crianças” e a mãe percebe logo. O Imaginarium passa a fazer o mesmo: <b>um valor fechado, tudo incluído</b>. A semana ataca a concorrência. O fim de semana fica mais caro e defende-se com valor: parque exclusivo, certificação, decoração e bolo com o nome.</p>
+<h3>Um preço por festa, até 20 crianças</h3>
+<div class="scroll"><table>
+<thead><tr><th>Menu, até 20</th><th class="num">Seg. e qua.</th><th class="num">Fim de semana</th></tr></thead>
+<tbody>
+<tr class="hl"><td>Floresta Mágica</td><td class="num">175 €</td><td class="num">210 €</td></tr>
+<tr><td>Reino dos Sabores</td><td class="num">195 €</td><td class="num">230 €</td></tr>
+<tr><td>Happy Imaginarium</td><td class="num">235 €</td><td class="num">270 €</td></tr>
+<tr><td>Festa Noturna, sábado</td><td class="num">—</td><td class="num">250 €</td></tr>
+</tbody></table></div>
+<p class="note">Mais de 20 crianças: orçamento à parte, pedido por WhatsApp.</p>
+<div class="two">
+<div>
+<h3>Regras de preço</h3>
+<ul class="clean">
+<li><b>Preço fixo por festa, até 20 crianças.</b> No cartaz não se explica mais nada, como fazem os concorrentes.</li>
+<li><b>Sinal de 30 €,</b> descontado no total.</li>
+<li><b>Preço final, com IVA incluído.</b></li>
+</ul>
+<h3>Extras (onde está a margem)</h3>
+<ul class="clean">
+<li><b>Champomy para os parabéns:</b> 6 € a garrafa. <b>Coca-Cola ou Ice Tea:</b> 1 € por criança.</li>
+<li><b>Decoração Premium (arco de balões):</b> desde 40 €. <b>Bolo de cake design:</b> 20 € o quilo.</li>
+<li><b>Pinturas faciais:</b> 30 €. <b>Mini croissants:</b> 1 € por criança. <b>Lembranças personalizadas:</b> sob orçamento.</li>
+<li><b>Tempo extra:</b> 40 € por meia hora. <b>Meias antiderrapantes à venda</b> <span class="pend">preço a definir</span></li>
+</ul>
+</div>
+<div>
+<h3>Comparação, sábado com 15 crianças</h3>
+<div class="scroll"><table>
+<thead><tr><th>Parque</th><th class="num">Total</th><th>O que falta</th></tr></thead>
+<tbody>
+<tr><td>Utopia</td><td class="num">175 €</td><td>Decoração (só balões)</td></tr>
+<tr><td>Arco Íris</td><td class="num">≈ 178 €</td><td>Lembranças pagas à parte</td></tr>
+<tr><td>Chaves Kids Fest</td><td class="num">200 €</td><td>Tema só se existir</td></tr>
+<tr class="hl"><td>Imaginarium</td><td class="num">210 €</td><td>Nada: parque exclusivo, tema, bolo, brindes</td></tr>
+<tr><td>Piruli Park</td><td class="num">≈ 230 €</td><td>Bolo e tema pagos à parte</td></tr>
+</tbody></table></div>
+<p class="note">Ao fim de semana fica 10 € acima do Kids Fest e abaixo do Piruli com extras. À semana, com 175 €, fica ao nível da Utopia.</p>
+
+</div>
+</div>
+<p class="callout">Antes de publicar, faz as contas ao custo real de uma festa de 20 crianças: comida, bolo, decoração, brindes e horas das monitoras. Pelas minhas estimativas há margem com estes valores, mas são estimativas. Os teus números decidem.</p>
+</div>
+</section>
+
+<section id="documentos">
+<div class="wrap">
+<p class="eyebrow">9 · O menu e as regras, reescritos</p>
+<h2>Os dois documentos, reescritos</h2>
+<p>Texto final para passar para o Canva, com o mesmo estilo visual de agora. As etiquetas tracejadas marcam o que só se preenche depois da tua decisão.</p>
+<div class="posters">
+
+<article class="poster" aria-label="Maqueta: menus e preços">
+<div class="ptop"><div><h4>Festas de Aniversário</h4><div class="tag">O parque só para vocês, 2 horas, com monitoras</div></div><span class="pseal">Selo da certificação</span></div>
+<div class="pbox dash"><h5>Um preço por festa, até 20 crianças</h5>Tudo incluído.</div>
+<div class="ptab">
+<div></div><div class="h">Seg. e qua.</div><div class="h">Fim de semana</div>
+<div class="pn m1"><b class="nm">Floresta Mágica</b><span>Sandes mistas e de Nutella · Batatas fritas · Pipocas e bolachas · Gelatina · Fruta · Marshmallows · Sumo sem gás e água</span></div><div class="pv">175 €</div><div class="pv we2">210 €</div>
+<div class="pn m2"><b class="nm">Reino dos Sabores</b><span>Tudo do Floresta, mais <b class="bl">mini cachorros ou mini pizzas</b>. Na sobremesa, <b class="bl">mousse de chocolate</b>.</span></div><div class="pv">195 €</div><div class="pv we2">230 €</div>
+<div class="pn m3"><b class="nm">Happy Imaginarium</b><span>Menu de hambúrguer com batatas e bebida · Gelatina · Fruta · Marshmallows</span></div><div class="pv">235 €</div><div class="pv we2">270 €</div>
+</div>
+<p style="margin:8px 0 0;font-size:13px">Mais de 20 crianças? Pede orçamento.</p>
+<div class="pbox"><h5>Tudo incluído</h5><ul class="cols">
+<li>O parque só para vocês, 2 horas</li><li>Monitoras sempre com as crianças</li><li>Bolo com o tema e o nome</li><li>Decoração temática</li><li>Balões nas cores do tema</li><li>Brindes para os convidados</li><li>Convites em papel ou digitais</li><li>Parabéns com a família</li><li>Aniversariante não conta</li></ul></div>
+<div class="pbox gold"><h5>Extras</h5>Decoração Premium <b class="bl">desde 40 €</b> · Pinturas faciais <b class="bl">30 €</b> · Bolo de cake design <b class="bl">20 €/kg</b> · Mini croissants <b class="bl">1 €/criança</b> · Champomy para os parabéns <b class="bl">6 €</b> · Coca-Cola ou Ice Tea <b class="bl">1 €/criança</b> · Lembranças personalizadas <b class="bl">sob orçamento</b></div>
+<div class="cta">Reserva no WhatsApp · 928 255 297</div>
+</article>
+
+<article class="poster" aria-label="Maqueta: como funciona a festa">
+<h4>Como funciona a festa</h4>
+<div class="tag">Três passos e uma festa sem preocupações</div>
+<div class="steps">
+<div><i>1</i><b>Reserva</b><br>Escolhe a data e o menu. Sinal de 30&nbsp;€, não reembolsável, descontado no total. Mudar de data: até 10 dias antes, sem perder o sinal.</div>
+<div><i>2</i><b>Confirma</b><br>5 dias antes, diz-nos quantas crianças vêm, o tema e se há alergias.</div>
+<div><i>3</i><b>Paga no dia</b><br>O valor que combinámos, sem extras escondidos. Em dinheiro ou MB Way.</div>
+</div>
+<div class="pbox gold"><h5>Horários · 2 horas</h5><dl class="sched">
+<dt>Segunda e quarta</dt><dd>17h30–19h30</dd>
+<dt>Sábado</dt><dd>10h30 · 14h30 · 17h00 · <b class="bl">19h30 Festa Noturna</b></dd>
+<dt>Domingo</dt><dd>10h30 · 14h30 · 17h30</dd>
+<dt>Sexta-feira</dt><dd>Sextas-feiras Imaginárias</dd>
+<dt>Terça e quinta</dt><dd>Sem festas</dd></dl></div>
+<div class="pbox dash"><h5>Como corre a festa</h5><div class="prog">
+<span>0h00</span><div>As crianças entram, os pais podem ir à vontade</div>
+<span>0h05</span><div>Parque com as monitoras sempre por perto</div>
+<span>1h05</span><div>Lanche, só com as crianças</div>
+<span>1h30</span><div>Pais, avós e amigos entram para cantar os parabéns</div>
+<span>1h40</span><div>As crianças voltam a brincar</div>
+<span>1h55</span><div>Saída com brinde</div></div></div>
+<div class="pbox"><h5>No dia da festa</h5><ul>
+<li>Chegada até 10 min antes, saída até 10 min depois.</li>
+<li><b>Meias antiderrapantes obrigatórias.</b> Se te esqueceres, vendemos no parque.</li>
+<li>Dentro do parque ficam só as crianças. Os pais podem espreitar e entram todos para os parabéns.</li>
+<li>Tempo extra: 40 € por meia hora, pedido na reserva.</li>
+<li>Fotografias das crianças só com autorização dos pais.</li></ul></div>
+<div class="pbox"><h5>Para brincar</h5>Casinha com escorrega · piscina de bolas · trampolim · insuflável · mini campo de futebol · matraquilhos · faz de conta · discoteca</div>
+<div class="pbox sage"><b class="bl">Também temos</b> brincadeira livre, Sextas-feiras Imaginárias, animação em eventos e campos de férias.<br><b class="bl">WhatsApp 928 255 297</b> · @imaginariumpark_altamentepark · Av. General Ribeiro de Carvalho, Bl. 4, Chaves</div>
+</article>
+</div>
+<p class="note" style="margin-top:14px">Sobre o Happy Imaginarium: no cartaz, evitar o nome da marca de fast food. Na conversa por WhatsApp pode dizer-se que é um Happy Meal.</p>
+</div>
+</section>
+
+<section id="plano" class="band"><div class="wrap">
+ <p class="eyebrow">10 · O plano de 30 dias</p>
  <h2>Quatro semanas até janeiro estar a vender</h2>
  <p class="intro">Depois do Natal, os pais começam a marcar os aniversários de fevereiro e março. Em fevereiro já houve uma quebra quando abriu um concorrente. Usa dezembro para preparar e janeiro para vender.</p>
  <div class="weeks">
   <div class="wk"><span class="dot">1</span><h3>Decidir</h3><ul><li>Contas ao custo de uma festa com o prompt 1</li><li>Fechar a tabela de preços</li><li>Passar menu e regras para o Canva</li></ul></div>
-  <div class="wk"><span class="dot">2</span><h3>Arrumar a montra</h3><ul><li>Montar os primeiros kits de decoração</li><li>Mensagem-modelo como resposta rápida no WhatsApp</li><li>Fotografias e vídeo curto do parque</li></ul></div>
-  <div class="wk"><span class="dot">3</span><h3>Vender</h3><ul><li>Responder em menos de 15 minutos</li><li>Mensagem 24 horas depois a quem não reservou</li><li>Cartão no brinde de cada convidado</li></ul></div>
+  <div class="wk"><span class="dot">2</span><h3>Arrumar a montra</h3><ul><li>Montar os primeiros kits de decoração</li><li>Mensagem-modelo como resposta rápida no WhatsApp</li><li>Preparar o momento dos parabéns</li><li>Fotografias e vídeo curto do parque</li></ul></div>
+  <div class="wk"><span class="dot">3</span><h3>Vender</h3><ul><li>Responder em menos de 15 minutos</li><li>Mensagem 24 horas depois a quem não reservou</li><li>Apontar cada pedido e se deu reserva</li><li>Cartão no brinde de cada convidado</li></ul></div>
   <div class="wk"><span class="dot">4</span><h3>Medir</h3><ul><li>Contar pedidos e reservas</li><li>Pedir avaliações no Google</li><li>Preparar a Festa Noturna de janeiro</li></ul></div>
  </div>
+<div style="margin-top:34px"><div class="phase"><h3>Depois, meses 2 e 3</h3><ul class="check">
+<li>Entregar o cartão de convidado em cada festa e criar a lista de aniversários dos irmãos.</li>
+<li>Lançar a Festa Noturna como produto premium, com pijama, lanternas, luzes e uma história no fim.</li>
+<li>Lançar uma campanha com urgência mas sem desconto: “Reservas até 31 de janeiro: Decoração Premium oferecida.”</li>
+<li>Contactar os jardins de infância e ATL de Chaves para festas de turma.</li>
+<li>Testar publicações no Instagram dirigidas a Verín.</li>
+<li>Rever os números: festas por mês, preço médio, taxa de fecho dos orçamentos.</li>
+</ul></div></div>
 </div></section>
 
+<section id="mensagens">
+<div class="wrap">
+<p class="eyebrow">11 · Mensagens prontas a usar</p>
+<h2>Mensagens prontas a usar</h2>
+<div class="two">
+<div>
+<div class="tpl"><div class="hd"><b>Primeira resposta no WhatsApp</b><button data-c="t1">Copiar</button></div><pre id="t1">Olá! Que bom, 6 anos! 🎉 Como se chama?
+
+Ao sábado tenho vaga às 14h30 e às 17h00.
+
+Festa Imaginarium: 210 €, até 20 crianças, tudo incluído.
+
+O parque fica só para vocês durante 2 horas: trampolim, insuflável, piscina de bolas, futebol e discoteca, com as monitoras sempre com eles. No fim, a família entra para cantar os parabéns.
+
+✔️ Bolo com o tema e o nome dele
+✔️ Decoração temática
+✔️ Brindes para os convidados e convites
+✔️ O parque só para vocês
+
+Preço fechado, sem extras escondidos.
+
+Ele gosta de quê? Mando-lhe já um vídeo de uma festa com esse tema. Se quiser vir ver o parque antes, é só dizer! 😊</pre></div>
+<div class="tpl"><div class="hd"><b>Se não responder em 24 horas</b><button data-c="t2">Copiar</button></div><pre id="t2">Olá! Ainda tenho o sábado livre para a festa. Quer que guarde o horário durante 48 horas enquanto decide? 😊</pre></div>
+</div>
+<div>
+<div class="tpl"><div class="hd"><b>Pedido de avaliação, no dia a seguir</b><button data-c="t3">Copiar</button></div><pre id="t3">Olá! Obrigada por terem festejado connosco. Se a festa correu bem, ajuda-nos muito deixar uma avaliação no Google. Demora um minuto: (link do Google)</pre></div>
+<div class="tpl"><div class="hd"><b>Cartão de convidado, entregue com o brinde</b><button data-c="t4">Copiar</button></div><pre id="t4">Gostaste da festa? 🎈
+O teu aniversário também pode ser aqui.
+Reserva até 2 meses antes e as pinturas faciais são oferta.
+WhatsApp 928 255 297 · Imaginarium Park</pre></div>
+<p class="note">Regras: dar sempre o total, perguntar o nome e o tema, enviar fotografias reais, convidar a visitar.</p>
+</div>
+</div>
+</div>
+</section>
+
 <section id="prompts" class="band"><div class="wrap">
- <p class="eyebrow">6 · Os teus 3 prompts</p>
+ <p class="eyebrow">12 · Os teus 3 prompts</p>
  <h2>Feitos para o teu negócio, com o método FIBRA</h2>
  <p class="intro">Copia, cola no ChatGPT ou no Claude e afina a resposta. Troca o que está a cor pelos teus dados.</p>
  <div id="list"></div>
 </div></section>
 
-<section><div class="wrap">
- <p class="eyebrow">7 · O que podes criar já esta semana</p>
- <h2>Três coisas que demoram menos de uma hora cada</h2>
- <div class="grid3" style="margin-top:20px">
-  <div class="card"><b>A resposta rápida no WhatsApp</b><p>Guarda a mensagem-modelo como resposta rápida no WhatsApp Business. A partir de hoje, todos os pedidos recebem a mesma resposta boa.</p></div>
-  <div class="card"><b>O cartão de convidado</b><p>"Gostaste da festa? O teu aniversário também pode ser aqui. Reserva até 2 meses antes e as pinturas faciais são oferta." Vai no saco do brinde.</p></div>
-  <div class="card"><b>O pedido de avaliação</b><p>Uma mensagem no dia a seguir à festa, com o link do Google pronto. Mais avaliações recentes pesam mais do que um desconto.</p></div>
- </div>
-</div></section>
+<section id="pendentes">
+<div class="wrap">
+<p class="eyebrow">13 · O que falta decidir</p>
+<h2>O que falta decidir</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Decisão</th><th>Porque importa</th><th>Quem</th></tr></thead>
+<tbody>
+<tr><td>Nome exato da certificação</td><td>É o argumento que mais nenhum concorrente tem. Entra no cartaz e no WhatsApp.</td><td>Tu</td></tr>
+<tr><td>Custo real de uma festa de 20 crianças</td><td>Confirma se os 175 e 210 € têm margem.</td><td>Tu</td></tr>
+<tr><td>Sábado: 30 minutos entre festas</td><td>Das 14h30–16h30 para as 17h00 ficam 30 minutos para limpar. Confirma que chega.</td><td>Tu</td></tr>
+</tbody></table></div>
+</div>
+</section>
 </main>
 
 <footer class="end"><section><div class="wrap">
@@ -379,6 +710,27 @@ const show=m=>{t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTime
 document.getElementById('list').addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b)return;
  try{await navigator.clipboard.writeText(P[+b.dataset.i][2]);b.textContent='Copiado';show('Prompt copiado');setTimeout(()=>b.textContent='Copiar prompt',1800)}
  catch(x){const r=document.createRange();r.selectNodeContents(b.previousElementSibling);const s=getSelection();s.removeAllRanges();s.addRange(r);show('Texto selecionado: copia com o teclado')}});
+}
+</script>
+<script>
+{
+const months=[["Outubro",8,3,"8 festas, 2 exteriores e Halloween"],["Novembro",15,1,"15 festas e 1 festa do pijama (4 crianças)"],["Dezembro",10,2,"10 festas e 2 exteriores"]];
+document.getElementById('months').innerHTML=months.map(m=>`<div class="mrow"><div class="lab">${m[0]}</div><div class="mbar"><i style="width:${m[1]/18*100}%"></i><i class="e" style="width:${m[2]/18*100}%"></i></div><small>${m[3]}</small></div>`).join('');
+const comp=[
+["Piruli Park","150 € fixo","25","Não incluído","+50 €","Pinturas faciais, convites, lembranças","≈ 225–235 €"],
+["Arco Íris Mágico","8–10 € por criança + 25 €","mín. 5","Caseiro, a partir de 12","Incluído","Convite. Lembranças pagas à parte","≈ 175–180 €"],
+["Utopia","175 € (160 € em promoção)","20","Incluído","Só balões","Lanche completo","175 €"],
+["Chaves Kids Fest","200 €","20","Personalizado","Incluído, se existir","Lembranças","200 €"],
+["Imaginarium, proposta","210 € fechado (175 € à semana)","20","Com tema e nome","Incluído","Monitoras, brindes, convites, parque exclusivo","210 €"]];
+document.getElementById('comp').innerHTML=comp.map((r,i)=>`<tr class="${i==4?'hl':''}">${r.map((c,j)=>`<td class="${j==6?'num':''}">${c}</td>`).join('')}</tr>`).join('');
+const Y='<span class="y">Sim</span>',X='<span class="x">Não</span>';
+const resp=[
+["Arco Íris Mágico","6 min · 2.ª em 7 min",X+", só os cartazes",X,X,X],
+["Utopia","26 min · 2.ª em 2h19",Y+", 175 €",X,X,X],
+["Chaves Kids Fest","2.ª em 1 min",Y+", 200 €","Perguntou o tema","Cartaz com fotografias",X],
+["Piruli Park","2.ª em 4 min","Só quando lhe perguntei",X,"Mandou ver o Facebook",X]];
+document.getElementById('resp').innerHTML=resp.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(!b)return;const t=document.getElementById(b.dataset.c).textContent;navigator.clipboard.writeText(t).then(()=>{b.textContent='Copiado';setTimeout(()=>b.textContent='Copiar',1600)}).catch(()=>{b.textContent='Seleciona e copia'})});
 }
 </script>
 </body>
