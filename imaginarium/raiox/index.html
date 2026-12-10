@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="Raio-X Fibra · Imaginarium Park">
+<meta property="og:description" content="Preparado por Tânia Silveira">
+<title>Raio-X Fibra · Imaginarium Park</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+/* VOICE: direta, próxima, de estratega para empreendedora — sem algodão
+   IDEA: uma ficha de diagnóstico: o que trava, o que decidir, o plano de 4 semanas
+   PICTURE: a resposta no WhatsApp antes/depois + linha de 4 semanas
+   COLOUR and TYPE: castanho #5c3b2e, terracota #b26d47, areia #bfa795, branco quente; Cormorant Garamond + Raleway
+   LAYOUT: capa, diagnóstico, forças, Instagram, 3 decisões, plano 30 dias, 3 prompts, fecho */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf8f5,#241a15);--card:light-dark(#ffffff,#2f231d);--ink:light-dark(#3a2620,#f3ebe5);
+--soft:light-dark(#7a6358,#cdb9ad);--line:light-dark(#e6dad1,#4a3830);--brown:#5c3b2e;--terra:#b26d47;
+--terra2:light-dark(#b26d47,#d38a62);--sand:#bfa795;--tint:light-dark(#f3ebe4,#2a1e18);--code:light-dark(#f6efe9,#1e1612);
+--ok:light-dark(#4f6b3a,#9cc07e);--no:light-dark(#a4452c,#e08a6e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Raleway,system-ui,sans-serif;overflow-x:clip}
+.serif{font-family:"Cormorant Garamond",Georgia,serif}
+.wrap{max-width:1000px;margin:0 auto;padding:0 max(5vw,16px)}
+section{padding:clamp(36px,5vw,64px) 0}
+.band{background:var(--tint)}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,44px);line-height:1.05;margin:0 0 10px}
+.intro{color:var(--soft);max-width:64ch;margin:0 0 26px}
+.eyebrow{font-size:14px;font-weight:600;color:var(--terra2);margin:0 0 8px}
+
+.capa{background:var(--brown);color:#fbf3ec;padding:clamp(40px,7vw,84px) 0}
+.capa .by{color:#e2cfc2;font-size:14px;margin:0 0 14px}
+.capa h1{font-size:clamp(44px,7vw,76px);line-height:1;margin:0 0 6px;color:#fff}
+.capa .biz{font:600 clamp(26px,3.4vw,36px)/1.1 "Cormorant Garamond",Georgia,serif;color:#e7b08d;margin:0 0 22px}
+.capa .verdict{font-size:clamp(18px,2vw,21px);max-width:58ch;color:#f2e6dd;margin:0;border-left:3px solid var(--terra);padding-left:16px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:22px;font-size:14px;color:#d9c3b4}
+.meta span{white-space:nowrap}
+
+.toc{display:flex;gap:6px 20px;overflow-x:auto;padding:14px max(5vw,16px);border-bottom:1px solid var(--line);font-size:15px;background:var(--bg)}
+.toc a{color:var(--ink);text-decoration:none;font-weight:600;white-space:nowrap;padding:6px 0;flex:none}
+.toc a:hover{color:var(--terra2)}
+@media(min-width:900px){.toc{position:sticky;top:0;z-index:2;justify-content:center}}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+
+.trava{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px;align-items:start}
+.big{font:600 clamp(26px,3vw,32px)/1.2 "Cormorant Garamond",Georgia,serif;margin:0 0 14px}
+.trava p{margin:0 0 12px}
+.ans{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px}
+.ans h3{font-size:20px;margin:0 0 8px}
+.ans dl{margin:0;display:grid;gap:10px;font-size:15px}
+.ans dt{font-weight:600}.ans dd{margin:0;color:var(--soft)}
+@media(max-width:760px){.trava{grid-template-columns:minmax(0,1fr)}}
+
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:760px){.grid3{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px}
+.card b{display:block;font:600 22px/1.2 "Cormorant Garamond",Georgia,serif;margin-bottom:6px}
+.card p{margin:0;color:var(--soft);font-size:15.5px}
+.card.plus{border-top:4px solid var(--sand)}
+
+.ig{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+@media(max-width:760px){.ig{grid-template-columns:minmax(0,1fr)}}
+.prof{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+.prof .tag{display:inline-block;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;margin-bottom:12px}
+.tag.bad{background:light-dark(#f6e2db,#3d2620);color:var(--no)}.tag.good{background:light-dark(#e6eedd,#25301d);color:var(--ok)}
+.ph{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.av{width:58px;height:58px;border-radius:50%;background:var(--sand);display:grid;place-items:center;color:#fff;font:600 24px "Cormorant Garamond",Georgia,serif;flex:none}
+.handle{font-weight:700}.name{font-size:14px;color:var(--soft)}
+.bio{font-size:15.5px;line-height:1.55}
+.bio p{margin:0}
+.bio .link{color:var(--terra2);font-weight:600}
+.checks{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.checks li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;align-items:start}
+.checks .y{color:var(--ok);font-weight:700}.checks .n{color:var(--no);font-weight:700}
+.checks small{display:block;color:var(--soft);font-size:14.5px}
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+@media(max-width:760px){.pillars{grid-template-columns:minmax(0,1fr)}}
+.pil{border-radius:8px;padding:16px;color:#fff}
+.pil b{display:block;font:600 21px/1.15 "Cormorant Garamond",Georgia,serif}.pil span{font-size:14.5px;opacity:.92}
+.p1{background:var(--terra)}.p2{background:#8f6a55}.p3{background:var(--brown)}
+
+.dec{display:grid;gap:14px}
+.d{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px}
+.d .n{font:600 54px/0.9 "Cormorant Garamond",Georgia,serif;color:var(--terra2)}
+.d h3{font-size:26px;margin:0 0 6px;line-height:1.15}
+.d p{margin:0 0 10px}
+.d .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.d .row div{background:var(--tint);border-radius:6px;padding:10px 12px;font-size:15px}
+.d .row strong{display:block;font-size:13px;color:var(--terra2)}
+@media(max-width:600px){.d{grid-template-columns:minmax(0,1fr)}.d .row{grid-template-columns:minmax(0,1fr)}}
+
+.weeks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;position:relative;margin-top:10px}
+.wk{padding:0 12px 0 0;position:relative}
+.wk::before{content:'';position:absolute;left:0;right:0;top:15px;height:3px;background:var(--line)}
+.wk:first-child::before{left:15px}.wk:last-child::before{right:auto;width:15px}
+.dot{position:relative;width:32px;height:32px;border-radius:50%;background:var(--terra);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px;z-index:1}
+.wk:last-child .dot{background:var(--brown)}
+.wk h3{font-size:22px;margin:12px 0 6px;line-height:1.15}
+.wk ul{margin:0;padding-left:18px;font-size:15px;color:var(--soft)}.wk li{margin:3px 0}
+@media(max-width:760px){.weeks{grid-template-columns:minmax(0,1fr);gap:18px}.wk::before{display:none}.wk{padding:0 0 0 46px}.dot{position:absolute;left:0;top:0}.wk h3{margin-top:2px}}
+
+.p{padding:22px 0;border-top:1px solid var(--line)}.p:first-of-type{border-top:0}
+.p h3{font-size:24px;margin:0 0 4px}
+.p .why{color:var(--soft);margin:0 0 10px;font-size:15.5px}
+.box{background:var(--code);border:1px solid var(--line);border-radius:6px;padding:14px 16px;white-space:pre-wrap;font-size:15px;line-height:1.6}
+.hl{color:var(--terra2);font-weight:600}
+.copy{margin-top:10px;min-height:44px;padding:8px 16px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px Raleway,system-ui,sans-serif;cursor:pointer}
+.copy:hover{border-color:var(--terra);color:var(--terra2)}
+.copy:focus-visible,.toc a:focus-visible{outline:3px solid color-mix(in srgb,var(--terra) 55%,transparent);outline-offset:2px}
+
+.quick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:760px){.quick{grid-template-columns:minmax(0,1fr)}}
+.end{background:var(--brown);color:#fbf3ec;text-align:center}
+.end h2{color:#fff}.end p{max-width:56ch;margin:0 auto 10px;color:#f2e6dd}
+.end small{color:#d9c3b4}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--brown);color:#fff;padding:10px 18px;border-radius:6px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+
+
+/* abertura premium */
+.gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px;color:#f6ece3;
+ background:radial-gradient(120% 90% at 50% 40%,#6f4a3a 0%,#4a2f24 70%,#3a241b 100%);transition:opacity .9s ease,transform .9s ease}
+.gate::before{content:'';position:absolute;inset:0;opacity:.18;pointer-events:none;
+ background:repeating-linear-gradient(0deg,rgba(255,255,255,.08) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(0,0,0,.12) 0 1px,transparent 1px 3px)}
+.gate.out{opacity:0;transform:translateY(-3%);pointer-events:none}
+.env{position:relative;text-align:center;max-width:520px;width:100%}
+.env .small{font-size:13px;letter-spacing:.28em;color:#d9c3b4;margin:0 0 26px}
+.seal{width:118px;height:118px;border-radius:50%;margin:0 auto 26px;display:grid;place-items:center;position:relative;
+ background:radial-gradient(circle at 35% 30%,#d08a62 0%,#b26d47 45%,#8f4f30 100%);box-shadow:0 18px 40px -14px rgba(0,0,0,.6),inset 0 -6px 12px rgba(0,0,0,.25),inset 0 4px 8px rgba(255,220,190,.3)}
+.seal::after{content:'';position:absolute;inset:10px;border-radius:50%;border:1.5px dashed rgba(255,235,215,.55)}
+.seal span{font:600 52px/1 "Cormorant Garamond",Georgia,serif;color:#fff3e8}
+.env .for{font:500 18px "Cormorant Garamond",Georgia,serif;font-style:italic;color:#e2cfc2;margin:0}
+.env .who{font:400 clamp(56px,12vw,88px)/1.1 "Great Vibes",cursive;color:#f7e3d2;margin:2px 0 6px}
+.env .what{font:600 clamp(22px,3vw,28px)/1.2 "Cormorant Garamond",Georgia,serif;margin:0 0 30px;color:#fff}
+.open-btn{min-height:52px;padding:14px 30px;border-radius:999px;border:1.5px solid #e7b08d;background:transparent;color:#fff;font:600 15px Raleway,system-ui,sans-serif;letter-spacing:.12em;cursor:pointer;transition:background .3s,color .3s}
+.open-btn:hover,.open-btn:focus-visible{background:#e7b08d;color:#3a241b;outline:none}
+.env .sig{margin-top:34px;font-size:13px;letter-spacing:.2em;color:#cdb4a4}
+@media (prefers-reduced-motion:no-preference){
+ .env>*{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+ .env>*:nth-child(2){animation-delay:.15s}.env>*:nth-child(3){animation-delay:.3s}.env>*:nth-child(4){animation-delay:.42s}.env>*:nth-child(5){animation-delay:.55s}.env>*:nth-child(6){animation-delay:.7s}
+ @keyframes rise{from{opacity:0;transform:translateY(14px)}}
+ .gate.opening .seal{animation:crack .7s ease forwards}
+ @keyframes crack{to{transform:scale(1.25) rotate(-12deg);opacity:0}}
+}
+@media (prefers-reduced-motion:reduce){.gate{transition:none}}
+body.locked{overflow:hidden}
+/* carta */
+.letter{background:var(--card);border:1px solid var(--line);border-radius:4px;max-width:680px;margin:0 auto;padding:clamp(26px,5vw,48px);box-shadow:0 24px 50px -30px rgba(60,30,15,.45);position:relative}
+.letter::before{content:'';position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,var(--terra),var(--sand))}
+.letter p{margin:0 0 14px;font:500 20px/1.55 "Cormorant Garamond",Georgia,serif}
+.letter .hi{font-size:24px;font-weight:600}
+.letter .sign{font:400 46px/1 "Great Vibes",cursive;color:var(--terra2);margin:18px 0 0}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.toast{transition:none}}
+.ans dd b{color:var(--ink)}
+.msg{background:light-dark(#f3ebe4,#2a1e18);border-radius:10px;padding:12px 14px;font-size:15px;line-height:1.55;white-space:pre-wrap;margin-bottom:6px}
+.msg.in{background:light-dark(#e6eedd,#25301d)}
+.mt{font-size:13px;color:var(--soft);margin:0 0 14px}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;margin-top:18px}
+.tbl th{text-align:left;font-size:13.5px;color:var(--soft);border-bottom:2px solid var(--terra);padding:6px 10px 6px 0}
+.tbl td{padding:8px 10px 8px 0;border-bottom:1px solid var(--line)}
+.tbl td.v{text-align:right;white-space:nowrap;font-weight:700}
+.tbl th.v{text-align:right}
+.scroll{overflow-x:auto}
+</style>
+</head>
+<body class="locked">
+<div class="gate" id="gate" role="dialog" aria-label="Abertura do Raio-X">
+ <div class="env">
+  <p class="small">RAIO-X FIBRA</p>
+  <div class="seal" aria-hidden="true"><span>I</span></div>
+  <p class="for">Preparado para</p>
+  <p class="who">Lisete</p>
+  <p class="what">Imaginarium Park</p>
+  <div><button class="open-btn" id="openBtn" type="button">ABRIR O MEU RAIO-X</button><p class="sig">POR TÂNIA SILVEIRA</p></div>
+ </div>
+</div>
+<header class="capa">
+ <div class="wrap">
+  <p class="by">Raio-X Fibra · por Tânia Silveira</p>
+  <h1>Imaginarium Park</h1>
+  <p class="biz">Festas de aniversário · Chaves</p>
+  <p class="verdict">O Imaginarium não perde festas pelo preço. Perde porque vende uma tabela, e os outros vendem uma festa. Baixar o preço não trouxe as mães de volta. Um preço simples, uma festa que se vê nas fotografias e respostas no WhatsApp que vendam, trazem.</p>
+  <div class="meta"><span>Dezembro 2026</span><span>Diagnóstico · 3 decisões · plano de 30 dias · 3 prompts</span></div>
+ </div>
+</header>
+
+<nav class="toc" aria-label="Secções">
+ <a href="#trava">O que trava</a><a href="#tens">O que já tens</a><a href="#whatsapp">WhatsApp</a><a href="#decisoes">3 decisões</a><a href="#plano">Plano 30 dias</a><a href="#prompts">3 prompts</a>
+</nav>
+
+<main>
+<section id="carta"><div class="wrap">
+ <div class="letter">
+  <p class="hi">Lisete,</p>
+  <p>Olhei para os teus menus, para as tuas regras e para os teus números. Depois fiz o que faz uma mãe em Chaves: pedi orçamento aos quatro parques da concorrência, para um sábado à tarde com 15 crianças.</p>
+  <p>O que vais ler é direto, porque é assim que eu trabalho. A boa notícia é que o problema não está no parque nem na equipa. Está na forma como a festa é mostrada e vendida, e isso muda-se depressa.</p>
+  <p>Lê com calma, escolhe uma decisão e começa por ela esta semana.</p>
+  <p class="sign">Tânia</p>
+ </div>
+</div></section>
+
+<section id="trava" class="band"><div class="wrap">
+ <p class="eyebrow">1 · O que está a travar o negócio</p>
+ <div class="trava">
+  <div>
+   <p class="big">Os parques novos levaram clientes, e a resposta foi baixar o preço. Não resultou porque o preço não era o problema.</p>
+   <p>Em fevereiro abriu um parque e as reservas caíram. Em junho abriram outros. Outubro e junho foram os meses mais fracos. Para responder, os preços desceram e deixou de haver diferença entre a semana e o fim de semana. Feitas as contas, o fim de semana perdeu 3 a 4 € por criança.</p>
+   <p>Ao mesmo tempo, com 15 crianças a um sábado, o Imaginarium já estava a meio da tabela. A concorrência comunica <strong>"200 € até 20 crianças"</strong> e a mãe percebe logo. O Imaginarium comunicava <strong>preço por criança, mínimos, extras e regras</strong>, e a mãe tinha de fazer contas.</p>
+   <p>Em Chaves todos têm insuflável, trampolim e monitores. Os brinquedos não distinguem ninguém. O que distingue é o que a mãe vê antes de reservar: o preço, as fotografias da festa e a forma como é atendida.</p>
+   <p>A agenda ainda tem espaço. Com 10 a 15 festas por mês e cerca de 30 horários livres só ao fim de semana, a procura não está esgotada. O que falta é ganhar a escolha da mãe.</p>
+  </div>
+  <div class="ans">
+   <h3>O que encontrei em Chaves</h3>
+   <dl>
+    <div><dt>Piruli Park</dt><dd>150 € até 25 crianças. Bolo não incluído, tema +50 €. Com tudo, cerca de 230 €. Respondeu "durante a festa eles brincam".</dd></div>
+    <div><dt>Arco Íris Mágico</dt><dd>8 a 10 € por criança + 25 € de decoração. Mesmos equipamentos que o Imaginarium. Mandou os cartazes e despediu-se com um "Obrigada".</dd></div>
+    <div><dt>Utopia</dt><dd>175 € até 20 crianças, com bolo (160 € em promoção). Decoração só com balões. Demorou mais de 2 horas a responder à segunda pergunta.</dd></div>
+    <div><dt>Chaves Kids Fest</dt><dd>200 € até 20 crianças, tudo incluído. Fotografias fortes e foi o único que perguntou o tema.</dd></div>
+    <div><dt>Os teus números</dt><dd><b>Outubro:</b> 8 festas e 2 exteriores. <b>Novembro:</b> 15 festas e 1 festa do pijama. <b>Dezembro:</b> 10 festas e 2 exteriores.</dd></div>
+   </dl>
+  </div>
+ </div>
+</div></section>
+
+<section id="tens" class="band"><div class="wrap">
+ <p class="eyebrow">2 · O que já tens a teu favor</p>
+ <h2>Não começas do zero</h2>
+ <p class="intro">Os concorrentes copiam brinquedos. Isto é mais difícil de copiar.</p>
+ <div class="grid3">
+  <div class="card plus"><b>Um parque completo e certificado</b><p>Casinha com escorrega, piscina de bolas, trampolim, insuflável, campo de futebol e monitoras sempre com as crianças. Nenhum concorrente falou de certificação ou segurança.</p></div>
+  <div class="card plus"><b>Produtos que mais ninguém tem</b><p>O Happy Imaginarium e a Festa Noturna não existem em mais nenhum parque de Chaves. A festa do pijama de novembro mostra que há interesse.</p></div>
+  <div class="card plus"><b>Clientes e receita fora do parque</b><p>10 a 15 festas por mês, festas exteriores, Sextas-feiras Imaginárias e campos de férias. Cada festa traz 15 a 20 crianças que também vão fazer anos.</p></div>
+ </div>
+</div></section>
+
+<section id="whatsapp"><div class="wrap">
+ <p class="eyebrow">3 · O WhatsApp visto por uma mãe que pede orçamento</p>
+ <h2>Os quatro concorrentes responderam, mas nenhum vendeu</h2>
+ <p class="intro">Mandei a mesma mensagem a todos: 6 anos, sábado à tarde, uns 15 amigos. Ninguém perguntou o nome da criança, ninguém confirmou se havia vaga, ninguém convidou a visitar o espaço e ninguém voltou a escrever. É aqui que o Imaginarium ganha festas sem tocar no preço.</p>
+ <div class="ig">
+  <div class="prof">
+   <span class="tag bad">Como a concorrência responde</span>
+   <div class="ph"><div class="av">P</div><div><div class="handle">Parque da concorrência</div><div class="name">Resposta real, sábado de manhã</div></div></div>
+   <div class="msg">Olá bom dia
+Deixo os menus com os valores e tudo o que está incluído
+[2 cartazes]
+Obrigada</div>
+   <p class="mt">Respondido em 6 minutos. Sem mais nenhuma mensagem.</p>
+   <ul class="checks">
+    <li><span class="y">✓</span><div>Respondeu depressa<small>A rapidez conta. Quem responde primeiro costuma ficar com a festa.</small></div></li>
+    <li><span class="n">✕</span><div>Não deu o total<small>A mãe pediu "quanto fica" e teve de fazer as contas sozinha.</small></div></li>
+    <li><span class="n">✕</span><div>Não criou ligação<small>Não perguntou o nome nem o tema e não convidou a visitar.</small></div></li>
+   </ul>
+  </div>
+  <div class="prof">
+   <span class="tag good">Proposta para o Imaginarium</span>
+   <div class="ph"><div class="av">I</div><div><div class="handle">Imaginarium Park</div><div class="name">Mensagem-modelo</div></div></div>
+   <div class="msg in">Olá! Que bom, 6 anos! 🎉 Como se chama?
+
+Ao sábado tenho vaga às 14h30 e às 17h00.
+
+Festa Imaginarium: 210 €, até 20 crianças, tudo incluído.
+
+O parque fica só para vocês durante 2 horas, com as monitoras sempre com eles. Bolo com o tema e o nome dele, decoração, brindes e convites. No fim, a família entra para cantar os parabéns.
+
+Ele gosta de quê? Mando-lhe já fotografias de uma festa com esse tema. Se quiser vir ver o parque, é só dizer! 😊</div>
+   <ul class="checks" style="margin-top:12px">
+    <li><span class="y">✓</span><div>Dá o total logo<small>Um valor, até 20 crianças. Sem contas.</small></div></li>
+    <li><span class="y">✓</span><div>Fala da criança, não do parque<small>Nome, tema, fotografias. A mãe sente que a festa já começou.</small></div></li>
+    <li><span class="y">✓</span><div>Deixa um passo seguinte<small>Escolher o tema ou vir ver o parque. Se não responder, nova mensagem 24 horas depois.</small></div></li>
+   </ul>
+  </div>
+ </div>
+ <p class="intro" style="margin:26px 0 0">Na comunicação, no cartaz e no Instagram, tudo assenta em três argumentos:</p>
+ <div class="pillars">
+  <div class="pil p1"><b>Um preço, até 20 crianças</b><span>175 € à semana, 210 € ao fim de semana. Tudo incluído. É o que a mãe compara primeiro.</span></div>
+  <div class="pil p2"><b>O parque só para vocês</b><span>Duas horas, parque exclusivo, certificado, com monitoras. É o que a mãe compra.</span></div>
+  <div class="pil p3"><b>Os parabéns com a família</b><span>Pais, avós e amigos entram para cantar. É o que a mãe vai lembrar.</span></div>
+ </div>
+</div></section>
+
+<section id="decisoes" class="band"><div class="wrap">
+ <p class="eyebrow">4 · As 3 decisões para os próximos 30 dias</p>
+ <h2>Por esta ordem, sem saltar passos</h2>
+ <p class="intro">Uma de cada vez. Cada uma tem um sinal claro para saberes se resultou.</p>
+ <div class="dec">
+  <article class="d"><div class="n">1</div><div>
+   <h3>Um preço por festa, até 20 crianças</h3>
+   <p>Deixa de vender por criança. Cada menu tem um preço para a semana e outro para o fim de semana, e mais nada a calcular.</p>
+   <div class="scroll"><table class="tbl">
+    <thead><tr><th>Menu, até 20 crianças</th><th class="v">Segunda e quarta</th><th class="v">Fim de semana e feriados</th></tr></thead>
+    <tbody>
+     <tr><td>Floresta Mágica</td><td class="v">175 €</td><td class="v">210 €</td></tr>
+     <tr><td>Reino dos Sabores</td><td class="v">195 €</td><td class="v">230 €</td></tr>
+     <tr><td>Happy Imaginarium</td><td class="v">235 €</td><td class="v">270 €</td></tr>
+     <tr><td>Festa Noturna, sábado 19h30</td><td class="v">—</td><td class="v">250 €</td></tr>
+    </tbody></table></div>
+   <p style="margin-top:12px">Incluído: parque exclusivo durante 2 horas, monitoras, bolo com tema e nome, decoração temática, balões, brindes e convites. Mais de 20 crianças: orçamento à parte.</p>
+   <div class="row"><div><strong>Porquê</strong>A mãe compara totais. Com 15 crianças ao sábado, o Imaginarium fica a 10 € do Kids Fest e abaixo do Piruli com extras, com mais incluído do que qualquer um.</div><div><strong>Como sabes que resultou</strong>Antes de publicar, as contas ao custo de uma festa de 20 crianças confirmam que há margem. Depois, a pergunta "quanto fica?" deixa de aparecer.</div></div>
+  </div></article>
+  <article class="d"><div class="n">2</div><div>
+   <h3>Responder no WhatsApp para vender, não para informar</h3>
+   <p>Usa a mensagem-modelo acima em todos os pedidos. Responde em menos de 15 minutos, pergunta o nome e o tema, dá o total e envia fotografias reais. Se a mãe não responder, escreve de novo 24 horas depois.</p>
+   <div class="row"><div><strong>Porquê</strong>Os quatro concorrentes despacham a mãe. É a forma mais rápida de ganhar festas sem mexer no preço.</div><div><strong>Como sabes que resultou</strong>Aponta todos os pedidos e quantos dão reserva. A meta é pelo menos 4 reservas em cada 10 pedidos.</div></div>
+  </div></article>
+  <article class="d"><div class="n">3</div><div>
+   <h3>Mostrar a festa que a mãe vai querer fotografar</h3>
+   <p>Monta 5 ou 6 kits de decoração reutilizáveis (futebol, princesas, dinossauros, unicórnio, super-heróis, arco-íris) com painel de nome e idade. Prepara o momento dos parabéns com luzes e música. Fotografa a mesa e o bolo de cada festa, sem caras, e pede uma avaliação no Google no dia seguinte.</p>
+   <div class="row"><div><strong>Porquê</strong>O Kids Fest vende com fotografias. O parabéns é o único momento que os pais veem e é o que vão contar às outras mães.</div><div><strong>Como sabes que resultou</strong>Ao fim de 30 dias tens 10 fotografias reais para enviar no WhatsApp e mais 10 avaliações no Google.</div></div>
+  </div></article>
+ </div>
+</div></section>
+
+<section id="plano"><div class="wrap">
+ <p class="eyebrow">5 · O plano de 30 dias</p>
+ <h2>Quatro semanas até janeiro estar a vender</h2>
+ <p class="intro">Depois do Natal, os pais começam a marcar os aniversários de fevereiro e março. Em fevereiro já houve uma quebra quando abriu um concorrente. Usa dezembro para preparar e janeiro para vender.</p>
+ <div class="weeks">
+  <div class="wk"><span class="dot">1</span><h3>Decidir</h3><ul><li>Contas ao custo de uma festa com o prompt 1</li><li>Fechar a tabela de preços</li><li>Passar menu e regras para o Canva</li></ul></div>
+  <div class="wk"><span class="dot">2</span><h3>Arrumar a montra</h3><ul><li>Montar os primeiros kits de decoração</li><li>Mensagem-modelo como resposta rápida no WhatsApp</li><li>Fotografias e vídeo curto do parque</li></ul></div>
+  <div class="wk"><span class="dot">3</span><h3>Vender</h3><ul><li>Responder em menos de 15 minutos</li><li>Mensagem 24 horas depois a quem não reservou</li><li>Cartão no brinde de cada convidado</li></ul></div>
+  <div class="wk"><span class="dot">4</span><h3>Medir</h3><ul><li>Contar pedidos e reservas</li><li>Pedir avaliações no Google</li><li>Preparar a Festa Noturna de janeiro</li></ul></div>
+ </div>
+</div></section>
+
+<section id="prompts" class="band"><div class="wrap">
+ <p class="eyebrow">6 · Os teus 3 prompts</p>
+ <h2>Feitos para o teu negócio, com o método FIBRA</h2>
+ <p class="intro">Copia, cola no ChatGPT ou no Claude e afina a resposta. Troca o que está a cor pelos teus dados.</p>
+ <div id="list"></div>
+</div></section>
+
+<section><div class="wrap">
+ <p class="eyebrow">7 · O que podes criar já esta semana</p>
+ <h2>Três coisas que demoram menos de uma hora cada</h2>
+ <div class="grid3" style="margin-top:20px">
+  <div class="card"><b>A resposta rápida no WhatsApp</b><p>Guarda a mensagem-modelo como resposta rápida no WhatsApp Business. A partir de hoje, todos os pedidos recebem a mesma resposta boa.</p></div>
+  <div class="card"><b>O cartão de convidado</b><p>"Gostaste da festa? O teu aniversário também pode ser aqui. Reserva até 2 meses antes e as pinturas faciais são oferta." Vai no saco do brinde.</p></div>
+  <div class="card"><b>O pedido de avaliação</b><p>Uma mensagem no dia a seguir à festa, com o link do Google pronto. Mais avaliações recentes pesam mais do que um desconto.</p></div>
+ </div>
+</div></section>
+</main>
+
+<footer class="end"><section><div class="wrap">
+ <h2>Bora fazer acontecer, Lisete.</h2>
+ <p>O parque já é bom e a equipa já sabe fazer festas. Falta a mãe perceber isso antes de reservar. Se quiseres ajuda nesse passo, fala comigo.</p>
+ <small>Tânia Silveira · Estratégia de Marcas de Moda e Negócios · taniasilveira.pt</small>
+</div></section></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const g=document.getElementById('gate'),b=document.getElementById('openBtn');
+const open=()=>{g.classList.add('opening');setTimeout(()=>{g.classList.add('out');document.body.classList.remove('locked');setTimeout(()=>g.remove(),950)},matchMedia('(prefers-reduced-motion: reduce)').matches?0:550)};
+b.addEventListener('click',open);
+if(location.hash&&location.hash!=='#'){g.remove();document.body.classList.remove('locked')}
+setTimeout(()=>{try{b.focus({preventScroll:true})}catch(e){}},900);
+}
+
+{
+const P=[
+ ['1 · O custo real de uma festa','Para a decisão 1. A IA ajuda-te a fazer as contas, mas a decisão do preço é tua.',
+ 'És consultora de pequenos negócios em Portugal. Tenho um parque infantil em Chaves que faz festas de aniversário de 2 horas, com o parque exclusivo, monitoras, lanche, bolo com tema, decoração, brindes e convites.\nQuero vender cada festa a um preço fixo até 20 crianças: 175 € à semana e 210 € ao fim de semana no menu base.\nOs meus custos por festa são: comida por criança [valor], bolo [valor], decoração [valor], brindes por criança [valor], monitoras [número] a [valor] por hora, e custos fixos do espaço por mês [valor] para cerca de [número] festas.\nAntes de responderes, faz-me 3 perguntas, uma de cada vez. Depois mostra-me numa tabela o custo e a margem de uma festa com 12, 15 e 20 crianças, à semana e ao fim de semana, e diz-me se os preços têm margem suficiente. Português de Portugal, direto, sem frases feitas.'],
+ ['2 · Respostas no WhatsApp','Para a decisão 2. Para as perguntas que as mães fazem sempre.',
+ 'Tenho um parque infantil em Chaves, o Imaginarium Park. Vendo festas de aniversário a preço fixo até 20 crianças: [colar a tabela de preços e o que está incluído].\nA minha resposta-base a um pedido de orçamento é esta: [colar a mensagem-modelo].\nEscreve-me respostas curtas de WhatsApp, no máximo 60 palavras cada, para estas situações: 1) "Noutro parque fazem por 150 €"; 2) "Vão só 10 crianças, fica mais barato?"; 3) "Os pais podem ficar lá dentro?"; 4) a mãe não responde há 24 horas; 5) a mãe quer vir ver o parque. Tom próximo, seguro e sem pressão, em português de Portugal. Nunca baixar o preço: responder com o que está incluído.'],
+ ['3 · Duas semanas de Instagram','Para a decisão 3. Tudo a apontar para a reserva.',
+ 'Tenho o Imaginarium Park, um parque infantil em Chaves com festas de aniversário, brincadeira livre, Sextas-feiras Imaginárias e campos de férias. O Instagram é @imaginariumpark_altamentepark.\nCria um calendário de 2 semanas, 3 publicações por semana, em três pilares: um preço até 20 crianças (o que está incluído), o parque só para vocês (espaço, monitoras, certificação) e os parabéns com a família (fotografias reais de festas, sem caras de crianças).\nPara cada publicação: formato (reel, carrossel ou post), tema, gancho da primeira linha e objetivo (atrair, criar confiança ou vender). A última de cada semana convida a pedir orçamento no WhatsApp 928 255 297. Apresenta numa tabela. Português de Portugal.']
+];
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])).replace(/\[[^\]]+\]/g,m=>`<span class="hl">${m}</span>`);
+document.getElementById('list').innerHTML=P.map((p,i)=>`<article class="p"><h3>${p[0]}</h3><p class="why">${p[1]}</p><div class="box">${esc(p[2])}</div><button class="copy" type="button" data-i="${i}">Copiar prompt</button></article>`).join('');
+const t=document.getElementById('toast');let tt;
+const show=m=>{t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1800)};
+document.getElementById('list').addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b)return;
+ try{await navigator.clipboard.writeText(P[+b.dataset.i][2]);b.textContent='Copiado';show('Prompt copiado');setTimeout(()=>b.textContent='Copiar prompt',1800)}
+ catch(x){const r=document.createRange();r.selectNodeContents(b.previousElementSibling);const s=getSelection();s.removeAllRanges();s.addRange(r);show('Texto selecionado: copia com o teclado')}});
+}
+</script>
+</body>
+</html>
