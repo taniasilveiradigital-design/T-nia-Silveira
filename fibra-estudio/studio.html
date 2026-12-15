@@ -335,7 +335,7 @@ nav.subtabs button.sus[aria-selected="true"]{background:#db5c58;color:#fff;box-s
           </div>
           <div class="grid2">
             <label class="f" for="titulo">2 · Título (1 a 3 palavras)<input type="text" id="titulo" maxlength="40" placeholder="Menos cozinha"></label>
-            <label class="f" for="remate">Remate<input type="text" id="remate" maxlength="48" placeholder="mais mesa"></label>
+            <label class="f" for="remate">Remate<input type="text" id="remate" maxlength="70" placeholder="mais mesa"></label>
           </div>
           <div>
             <div class="eyebrow">Linha de conteúdo</div>
@@ -344,6 +344,7 @@ nav.subtabs button.sus[aria-selected="true"]{background:#db5c58;color:#fff;box-s
               <button type="button" data-v="couture" aria-pressed="false">Couture</button>
               <button type="button" data-v="bimby" aria-pressed="false">Bimby</button>
               <button type="button" data-v="dia" aria-pressed="false">Dia a dia</button>
+              <button type="button" data-v="advento" aria-pressed="false">Calendário do Advento</button>
             </div>
           </div>
           <div class="slotinfo" id="slotInfo" hidden></div>
@@ -577,7 +578,7 @@ const W=1080,H=1920;
 const FILTRO="sepia(.22) saturate(1.15) contrast(.95) brightness(1.03) hue-rotate(-6deg)"; /* filtro Nicau: igual à foto do post "De volta" */
 const COL={lilas:"#f2e8f6",menta:"#e0f4e2",ardosia:"#2d404b",coral:"#db5c58",creme:"#fbf8f4"};
 const CHIPS=[["lilas","Lilás"],["menta","Menta"],["creme","Creme"],["ardosia","Ardósia"],["coral","Coral"]];
-const LINHAS={sextas:{nome:"Sextas do Receber",tag:"SEXTAS DO RECEBER"},couture:{nome:"Couture",tag:"COUTURE"},bimby:{nome:"Bimby",tag:""},dia:{nome:"Dia a dia",tag:""}};
+const LINHAS={sextas:{nome:"Sextas do Receber",tag:"SEXTAS DO RECEBER"},couture:{nome:"Couture",tag:"COUTURE"},bimby:{nome:"Bimby",tag:""},dia:{nome:"Dia a dia",tag:""},advento:{nome:"Calendário do Advento",tag:""}};
 const PLANO=[
   {pos:"base",align:"centro"},{pos:"topo",align:"esquerda"},{pos:"base",align:"centro",respiro:true},
   {pos:"topo",align:"centro"},{pos:"base",align:"direita"},{pos:"meio",align:"esquerda",respiro:true},
@@ -600,7 +601,7 @@ const TEMAS=[
   {id:"livre",nome:"Livre",linha:"dia",desc:"Descanso. Não é obrigatório publicar."}];
 const TEMA=Object.fromEntries(TEMAS.map(t=>[t.id,t]));
 const DOW_TEMA={2:"bimby",4:"atelier",5:"sextas"};
-const LINHA_COR={sextas:COL.coral,couture:COL.ardosia,bimby:"#7FB98A",dia:"#B9A2C6"};
+const LINHA_COR={advento:"#C9A227",sextas:COL.coral,couture:COL.ardosia,bimby:"#7FB98A",dia:"#B9A2C6"};
 const BRAND_DEF={nome:"Susana Nicau | Bimby® & Couture",bio:"Agente Bimby® · cozinha sem glúten\nJalecas e aventais feitos no meu atelier\nSextas do Receber, todas as semanas\n↓ Comprar Bimby · Encomendar peças",destaques:"Bimby · Couture · Sem Glúten · Clientes · Imprensa"};
 
 let db=null,user=null,downloads=null,canWrite=true;
@@ -780,7 +781,7 @@ function renderPlan(){
     const fig=document.createElement("figure");
     const lay=sm.linha==="sextas"?{pos:"base",align:"centro",respiro:false}:{pos:s.pos,align:s.align,respiro:!!s.respiro};
     fig.appendChild(coverEl(Object.assign({crop:"full"},sm,lay,{respiro:!!sm.respiro})));
-    const cap=document.createElement("figcaption"); cap.textContent=(i+1)+"º · "+(sm.linha==="sextas"?"Sextas, fixa":(sm.respiro?"respiro, só foto":"título "+POSN[s.pos]+", "+ALN[s.align]));
+    const cap=document.createElement("figcaption"); cap.textContent=(i+1)+"º · "+(sm.linha==="sextas"?"Sextas, fixa":sm.linha==="advento"?"Advento, fixa":(sm.respiro?"respiro, só foto":"título "+POSN[s.pos]+", "+ALN[s.align]));
     fig.appendChild(cap); p.appendChild(fig);});
 }
 function savedEl(it){const el=document.createElement("div");el.className="rc grid";if(it.thumb)el.style.backgroundImage="url("+it.thumb+")";
@@ -846,7 +847,7 @@ const base=document.createElement("canvas"); base.width=W; base.height=H; const 
 let img=null, linha="sextas", fromDate=null, peso="800", cT=null, cA=null, chosen=null, recommended=null, respiroManual=null;
 const LAYS=[{pos:"topo",align:"esquerda"},{pos:"topo",align:"centro"},{pos:"topo",align:"direita"},{pos:"meio",align:"centro"},{pos:"base",align:"esquerda"},{pos:"base",align:"centro"},{pos:"base",align:"direita"},{pos:"meio",align:"esquerda"}];
 function planSlot(){return slotFor(BASE_N+feed.length)}
-function isRespiro(){if(linha==="sextas")return false;if(respiroManual!=null)return respiroManual;const temTexto=!!(($("#titulo").value||"").trim()||($("#remate").value||"").trim());return !!planSlot().respiro&&!temTexto}
+function isRespiro(){if(FIXA(linha))return false;if(respiroManual!=null)return respiroManual;const temTexto=!!(($("#titulo").value||"").trim()||($("#remate").value||"").trim());return !!planSlot().respiro&&!temTexto}
 function zoneY(pos){return pos==="topo"?330:pos==="meio"?820:1180}
 function drawBase(){
   bctx.clearRect(0,0,W,H);
@@ -880,7 +881,7 @@ function renderCover(c,lay,opts){
   if(needShadow){const darkTxt=lt<.3;c.shadowColor=darkTxt?"rgba(255,255,255,.9)":"rgba(0,0,0,.65)";c.shadowBlur=34;c.shadowOffsetY=darkTxt?0:3;}
   if(isRespiro()){ /* só a foto */ }
   else{
-    const sx=linha==="sextas";
+    const sx=FIXA(linha);
     if(L.tag){c.fillStyle=colA;c.font="300 "+(sx?35:30)+"px 'Agrandir Grand', Arial";c.letterSpacing="8px";c.fillText(L.tag,x,y+30);c.letterSpacing="0px";y+=44;}
     const kz=sx?1:(+$("#tsize").value||100)/100;
     if(titulo){let fs=sx?85:Math.round(112*kz);c.fillStyle=colT;c.font=peso+" "+fs+"px 'Agrandir Grand', Arial";
@@ -896,13 +897,13 @@ function buildCands(){
   const box=$("#cands"); box.innerHTML="";
   if(!img){box.innerHTML='<p class="note">Carrega uma foto para veres as opções.</p>';recommended=null;return;}
   drawBase();
-  const ps=planSlot(), plan=linha==="sextas"?{pos:"base",align:"centro"}:{pos:ps.pos,align:ps.align};
-  if(linha==="sextas"){chosen={pos:"base",align:"centro"};recommended=null;
+  const ps=planSlot(), plan=FIXA(linha)?{pos:"base",align:"centro"}:{pos:ps.pos,align:ps.align};
+  if(FIXA(linha)){chosen={pos:"base",align:"centro"};recommended=null;
     const b=document.createElement("button");b.type="button";b.className="cand";b.setAttribute("aria-pressed","true");
     const t=document.createElement("canvas");t.width=180;t.height=320;const tc=t.getContext("2d");tc.scale(180/W,320/H);renderCover(tc,chosen,{auto:true});b.appendChild(t);
     const r=document.createElement("span");r.className="rec";r.textContent="Capa fixa";b.appendChild(r);
-    const cl=document.createElement("span");cl.className="cl";cl.textContent="Sextas do Receber";b.appendChild(cl);box.appendChild(b);
-    const n=document.createElement("p");n.className="note";n.style.gridColumn="1/-1";n.textContent="Sextas do Receber tem sempre a mesma capa. Só escolhes a foto e, se precisares, a cor.";box.appendChild(n);return;}
+    const cl=document.createElement("span");cl.className="cl";cl.textContent=LINHAS[linha].nome;b.appendChild(cl);box.appendChild(b);
+    const n=document.createElement("p");n.className="note";n.style.gridColumn="1/-1";n.textContent=linha==="advento"?"O Calendário do Advento tem sempre a mesma capa. Só escolhes a foto e escreves o dia e o tema no remate.":"Sextas do Receber tem sempre a mesma capa. Só escolhes a foto e, se precisares, a cor.";box.appendChild(n);return;}
   const all=[plan].concat(LAYS.filter(l=>layKey(l)!==layKey(plan)));
   const scored=all.map(l=>Object.assign({},l,{v:zoneStats(l).varc}));
   const minV=Math.min(...scored.map(s=>s.v));
@@ -924,6 +925,7 @@ function buildCands(){
 }
 function renderSlotInfo(){
   const s=planSlot(), n=BASE_N+feed.length+1;
+  if(linha==="advento"){$("#slotInfo").textContent="Calendário do Advento: capa fixa. O título já está escrito. No remate escreves o dia e o tema, por exemplo «Dia 12 Ideias de Embalagens Para Presentes».";return;}
   if(linha==="sextas"){$("#slotInfo").textContent="Sextas do Receber: capa fixa, título em baixo ao centro, com a etiqueta da rubrica.";return;}
   $("#slotInfo").textContent="Esta é a capa nº "+n+" do feed. O plano pede "+(s.respiro?"uma capa de respiro, com a frase "+POSN[s.pos]:"o título "+POSN[s.pos]+", "+ALN[s.align])+".";
 }
@@ -982,8 +984,13 @@ $("#filtro").addEventListener("change",()=>draw());
 $("#respiro").addEventListener("change",e=>{respiroManual=e.target.checked;draw()});
 $$("#linhaSeg button").forEach(b=>b.addEventListener("click",()=>{setLinha(b.dataset.v);chosen=null;draw()}));
 $$("#pesoSeg button").forEach(b=>b.addEventListener("click",()=>{peso=b.dataset.v;$$("#pesoSeg button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));draw()}));
-function setLinha(v){linha=v;$$("#linhaSeg button").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.v===v)))}
-function resetAuto(){cT=null;cA=null;syncT();syncA();["zoom"].forEach(id=>$("#"+id).value=100);["panX","panY","dy"].forEach(id=>$("#"+id).value=0);$("#tsize").value=100;$("#shadowSel").value="auto";$("#filtro").checked=true;respiroManual=null;$("#respiro").checked=!!planSlot().respiro;chosen=null;}
+const ADVENTO_TITULO="Calendário do Advento da Nicau";
+function FIXA(v){return v==="sextas"||v==="advento"}
+function setLinha(v){const antes=linha;
+  if(v==="advento"&&antes!=="advento"){$("#titulo").value=ADVENTO_TITULO;if(!$("#remate").value.trim()){const d=new Date();$("#remate").value=d.getMonth()===11&&d.getDate()<=24?"Dia "+d.getDate()+" ":"Dia ";}cT="ardosia";cA="coral";try{syncT();syncA();}catch(e){}}
+  if(antes==="advento"&&v!=="advento"&&$("#titulo").value.trim()===ADVENTO_TITULO){$("#titulo").value="";$("#remate").value="";cT=null;cA=null;try{syncT();syncA();}catch(e){}}
+  linha=v;$$("#linhaSeg button").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.v===v)))}
+function resetAuto(){cT=null;cA=null;if(linha==="advento"){cT="ardosia";cA="coral";if(!$("#titulo").value.trim())$("#titulo").value=ADVENTO_TITULO;}syncT();syncA();["zoom"].forEach(id=>$("#"+id).value=100);["panX","panY","dy"].forEach(id=>$("#"+id).value=0);$("#tsize").value=100;$("#shadowSel").value="auto";$("#filtro").checked=true;respiroManual=null;$("#respiro").checked=!!planSlot().respiro;chosen=null;}
 $("#btnReset").addEventListener("click",()=>{resetAuto();draw();});
 function thumb(){const t=document.createElement("canvas");t.width=360;t.height=640;t.getContext("2d").drawImage(cv,0,0,360,640);return t.toDataURL("image/jpeg",0.74)}
 $("#btnSave").addEventListener("click",async()=>{
