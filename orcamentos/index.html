@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Central de orçamentos</title>
+<meta name="claude:search" content="Central de orçamentos e propostas comerciais: lista de propostas com estado (rascunho, enviado, aceite, recusado), totais em aberto e aceites, e editor com pré-visualização A4. Cada proposta tem linhas de âmbito com valores, IVA, condições de adjudicação e exporta para PDF. Semelhante a um gestor de faturas ou de orçamentos.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;500&family=Open+Sans:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f8f7f5,#171513);--card:light-dark(#fff,#211e1b);--ink:light-dark(#232120,#eeeae5);--mute:light-dark(#6f6a65,#a8a199);--line:light-dark(#e4dfd8,#38332e);--ac:light-dark(#b4612f,#df8a55);--soft:light-dark(#efedea,#2a2622);--ok:light-dark(#2f7a4b,#6cc28d);--no:light-dark(#a33a2a,#e3806f);--sent:light-dark(#1f5f8f,#7db6e2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Open Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.serif{font-family:"Noto Serif",Georgia,serif;font-weight:400}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:8px;min-height:44px;padding:0 16px}
+button.pri{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:600}
+button.ghost{background:none;border-color:transparent;color:var(--mute)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+input,select,textarea{width:100%;font-size:16px;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:10px 12px}
+textarea{resize:vertical}
+label{display:block;font-size:13px;font-weight:600;color:var(--mute);margin:14px 0 5px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{border-top:6px solid var(--ac);padding:26px 0 18px}
+header .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between}
+header h1{margin:0;font-size:clamp(32px,5vw,46px);line-height:1.05}
+header p{margin:4px 0 0;color:var(--mute)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:8px 0 22px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.kpi b{display:block;font-family:"Noto Serif",serif;font-weight:400;font-size:28px;line-height:1.1;color:var(--ac)}
+.kpi span{font-size:13px;color:var(--mute)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.bar input{flex:1 1 220px;width:auto}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{min-height:38px;padding:0 12px;font-size:14px;border-radius:99px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.list{display:grid;gap:8px;margin-bottom:40px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;cursor:pointer;text-align:left;width:100%;min-height:auto}
+.row:hover{border-color:var(--ac)}
+.row .t{font-weight:600}
+.row .s{font-size:14px;color:var(--mute)}
+.row .v{font-family:"Noto Serif",serif;font-size:20px;white-space:nowrap}
+.pill{font-size:13px;font-weight:600;border-radius:99px;padding:3px 10px;white-space:nowrap;background:var(--soft)}
+.pill.enviado{color:var(--sent)}.pill.aceite{color:var(--ok)}.pill.recusado{color:var(--no)}.pill.rascunho{color:var(--mute)}
+.empty{padding:40px 20px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:10px}
+.ed{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:28px;align-items:start;padding-bottom:40px}
+.ed form{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 18px 18px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.ln{display:grid;grid-template-columns:minmax(0,1fr) 110px 40px;gap:6px;margin-bottom:6px}
+.ln button,.cd button{min-height:44px;padding:0;color:var(--mute)}
+.cd{display:grid;grid-template-columns:minmax(0,1fr) 40px;gap:6px;margin-bottom:6px}
+.add{margin-top:4px;font-size:14px}
+.hint{font-size:13px;color:var(--mute);margin:4px 0 0}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 16px}
+.msg{font-size:14px;color:var(--mute);min-height:1.4em}
+.pvbox{position:sticky;top:16px}
+.page{background:#f9f8f6;color:#2a2826;aspect-ratio:210/297;width:100%;border-radius:4px;box-shadow:0 10px 30px rgba(0,0,0,.15);border-top:6px solid #b4612f;container-type:inline-size;position:relative;font-family:"Open Sans",sans-serif;overflow:hidden}
+.page .in{padding:6cqw 8cqw 0}
+.page .hd{display:flex;justify-content:space-between;border-bottom:.15cqw solid #d9b9a3;padding-bottom:2.6cqw}
+.page .br{font-family:"Noto Serif",serif;color:#b4612f;font-size:3.6cqw;line-height:1}
+.page .tg{font-size:1.25cqw;font-weight:700;color:#6b6762;margin-top:1.1cqw}
+.page .dt{font-size:1.4cqw;color:#6b6762}
+.page h3{font-family:"Noto Serif",serif;font-weight:400;font-size:6.2cqw;line-height:1.1;margin:2cqw 0 0}
+.page h4{font-family:"Noto Serif",serif;font-weight:400;font-size:4.3cqw;line-height:1.15;margin:.6cqw 0 0;color:#b4612f}
+.page .sb{font-size:1.8cqw;color:#6b6762;margin:1.6cqw 0 0}
+.page .ds{font-size:1.8cqw;line-height:1.6;margin:3cqw 0 6cqw}
+.page .sec{font-size:1.75cqw;font-weight:700;color:#b4612f;margin:0 0 1.5cqw}
+.page .it{display:flex;justify-content:space-between;font-size:1.75cqw;padding:.85cqw 1.6cqw}
+.page .it:nth-child(odd){background:#efedea}
+.page .it b{white-space:nowrap}
+.page .tot{display:flex;justify-content:space-between;align-items:flex-start;background:#e6e4e0;padding:2.3cqw 2cqw;margin:3cqw 0 3.6cqw}
+.page .tot small{display:block;font-size:1.5cqw;font-weight:700;color:#b4612f}
+.page .tot big{display:block;font-family:"Noto Serif",serif;font-size:5.6cqw;color:#b4612f;line-height:1.2}
+.page .tot .r{text-align:right;font-size:1.5cqw}
+.page .tot .r b{display:block;font-size:1.9cqw;margin-top:1.6cqw}
+.page ul{list-style:none;padding:0;margin:0;font-size:1.65cqw;line-height:1.8}
+.page .ft{position:absolute;left:8cqw;right:8cqw;bottom:4cqw;border-top:.15cqw solid #d9b9a3;padding-top:1.8cqw;display:flex;justify-content:space-between;font-size:1.4cqw;color:#6b6762}
+.page .ft b{color:#b4612f}
+dialog{border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);max-width:380px}
+dialog::backdrop{background:rgba(0,0,0,.35)}
+[hidden]{display:none!important}
+@media(max-width:900px){.ed{grid-template-columns:minmax(0,1fr)}.pvbox{position:static}}
+@media(max-width:560px){.row{grid-template-columns:minmax(0,1fr) auto}.row .pill{grid-column:1;justify-self:start}.row .v{grid-row:1;grid-column:2}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div><h1 id="hTitle">Central de orçamentos</h1><p id="hSub">Propostas da Tânia Silveira: do rascunho à adjudicação.</p></div>
+  <div class="acts" style="margin:0"><button class="ghost" id="back" hidden>← Todos os orçamentos</button><button class="pri" id="novo">Novo orçamento</button></div>
+</div></header>
+
+<main class="wrap">
+<section id="vList">
+  <div class="kpis" id="kpis"></div>
+  <div class="bar">
+    <input id="q" type="search" placeholder="Procurar cliente ou projeto" aria-label="Procurar">
+    <div class="chips" id="chips"></div>
+  </div>
+  <div class="list" id="list"><div class="empty">A carregar…</div></div>
+</section>
+
+<section id="vEd" hidden>
+  <div class="ed">
+    <form id="f" autocomplete="off">
+      <div class="two">
+        <div><label for="fNum">Número</label><input id="fNum"></div>
+        <div><label for="fData">Data</label><input id="fData" type="date"></div>
+      </div>
+      <label for="fEstado">Estado</label>
+      <select id="fEstado"><option value="rascunho">Rascunho</option><option value="enviado">Enviado</option><option value="aceite">Aceite</option><option value="recusado">Recusado</option></select>
+      <label for="fCliente">Cliente</label><input id="fCliente" placeholder="Nome do cliente ou da marca">
+      <label for="fTitulo">Título do documento</label><input id="fTitulo">
+      <label for="fSub">Projeto</label><input id="fSub" placeholder="O que vais fazer, numa linha">
+      <label for="fDesc">Descrição</label><textarea id="fDesc" rows="5"></textarea>
+      <label>Âmbito e investimento (sem IVA)</label>
+      <div id="lns"></div>
+      <button type="button" class="add" id="addLn">+ Linha</button>
+      <div class="two">
+        <div><label for="fIva">IVA (%)</label><input id="fIva" type="number" min="0" step="1" inputmode="numeric"></div>
+        <div><label for="fFase">Pagamento na adjudicação (%)</label><input id="fFase" type="number" min="0" max="100" step="5" inputmode="numeric"></div>
+      </div>
+      <label>Condições de adjudicação</label>
+      <div id="cds"></div>
+      <button type="button" class="add" id="addCd">+ Condição</button>
+      <p class="hint">{fase} escreve o valor de cada fase. Ex.: 525,00 €</p>
+      <label for="fNotas">Notas internas (não saem no PDF)</label><textarea id="fNotas" rows="2" placeholder="Follow-up, contacto, o que ficou combinado"></textarea>
+      <div class="acts">
+        <button type="button" class="pri" id="pdf">Descarregar PDF</button>
+        <button type="button" id="dup">Duplicar</button>
+        <button type="button" class="ghost" id="del">Apagar</button>
+      </div>
+      <div class="msg" id="msg" role="status"></div>
+    </form>
+    <div class="pvbox"><div class="page" id="pv"></div></div>
+  </div>
+</section>
+</main>
+
+<dialog id="dlg"><p id="dlgT"></p><div class="acts" style="margin-bottom:0"><button id="dlgOk" class="pri">Apagar</button><button id="dlgNo">Cancelar</button></div></dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ESTADOS={rascunho:'Rascunho',enviado:'Enviado',aceite:'Aceite',recusado:'Recusado'};
+const MESES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const KEY='central-orcamentos-v1';
+const euro=n=>{n=Math.round((+n||0)*100)/100;const neg=n<0;n=Math.abs(n);let [i,d]=n.toFixed(2).split('.');i=i.replace(/\B(?=(\d{3})+(?!\d))/g,'.');return (neg?'-':'')+i+','+d+' €'};
+const hoje=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const dataLonga=s=>{if(!s)return'';const [y,m,d]=s.split('-').map(Number);return d+' de '+MESES[m-1]+' de '+y};
+const num=v=>{const n=parseFloat(String(v).replace(/\s/g,'').replace(/\.(?=\d{3}(\D|$))/g,'').replace(',','.'));return isNaN(n)?0:n};
+const sub=o=>(o.linhas||[]).reduce((a,l)=>a+num(l.v),0);
+const tot=o=>{const s=sub(o),i=s*(num(o.iva)/100);return {s,i,t:s+i,f:s*(num(o.fase)/100)}};
+const condTxt=(o,c)=>String(c).replace(/\{fase\}/g,euro(tot(o).f));
+
+let items=[], cur=null, filtro='todos', db=null, timer=null;
+
+/* ---------- guardar ---------- */
+const local={load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch{return []}},save(){try{localStorage.setItem(KEY,JSON.stringify(items))}catch{}}};
+async function persist(o){
+  local.save();
+  if(!db)return;
+  try{await db.doc('orcamentos/'+o.id).set(JSON.parse(JSON.stringify(o)));setMsg('Guardado.')}
+  catch(e){setMsg('Não consegui guardar na nuvem. Ficou guardado neste browser.')}
+}
+async function remove(o){local.save();if(db){try{await db.doc('orcamentos/'+o.id).delete()}catch{}}}
+
+function novo(base){
+  const ano=new Date().getFullYear();
+  const n=items.filter(x=>String(x.num||'').includes(ano)).length+1;
+  return Object.assign({
+    id:'o'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),
+    num:'ORC-'+ano+'-'+String(n).padStart(3,'0'),data:hoje(),estado:'rascunho',
+    cliente:'',titulo:'Proposta comercial',subtitulo:'',descricao:'',
+    linhas:[{d:'',v:''}],iva:23,fase:50,
+    condicoes:['Pagamento: 50% na adjudicação e 50% na entrega ({fase} + IVA por fase).','Inclui uma ronda de alterações.','Prazo de entrega a acordar. Alterações adicionais sujeitas a orçamento próprio.'],
+    notas:'',criado:Date.now()
+  },base||{});
+}
+
+/* ---------- lista ---------- */
+function renderList(){
+  const q=$('q').value.trim().toLowerCase();
+  const soma=e=>items.filter(o=>o.estado===e).reduce((a,o)=>a+tot(o).s,0);
+  const dec=items.filter(o=>o.estado==='aceite'||o.estado==='recusado');
+  const taxa=dec.length?Math.round(items.filter(o=>o.estado==='aceite').length/dec.length*100)+'%':'—';
+  $('kpis').innerHTML=[
+    [euro(soma('enviado')),'Em aberto (enviados, sem IVA)'],
+    [euro(soma('aceite')),'Aceites (sem IVA)'],
+    [taxa,'Taxa de aceitação'],
+    [String(items.filter(o=>o.estado==='rascunho').length),'Rascunhos por enviar']
+  ].map(([b,s])=>`<div class="kpi"><b>${esc(b)}</b><span>${s}</span></div>`).join('');
+  const cnt=e=>e==='todos'?items.length:items.filter(o=>o.estado===e).length;
+  $('chips').innerHTML=['todos',...Object.keys(ESTADOS)].map(e=>`<button type="button" data-f="${e}" aria-pressed="${filtro===e}">${e==='todos'?'Todos':ESTADOS[e]} · ${cnt(e)}</button>`).join('');
+  const vis=items.filter(o=>(filtro==='todos'||o.estado===filtro)&&(!q||(o.cliente+' '+o.subtitulo+' '+o.num).toLowerCase().includes(q)))
+    .sort((a,b)=>(b.data||'').localeCompare(a.data||'')||(b.criado||0)-(a.criado||0));
+  $('list').innerHTML=vis.length?vis.map(o=>`<button type="button" class="row" data-id="${esc(o.id)}">
+      <span><span class="t">${esc(o.cliente||'Sem cliente')}</span><br><span class="s">${esc(o.num)} · ${esc(dataLonga(o.data))}${o.subtitulo?' · '+esc(o.subtitulo):''}</span></span>
+      <span class="pill ${esc(o.estado)}">${ESTADOS[o.estado]||''}</span>
+      <span class="v">${esc(euro(tot(o).s))}</span></button>`).join('')
+    :`<div class="empty">${items.length?'Nada com este filtro.':'Ainda não há orçamentos. Carrega em «Novo orçamento».'}</div>`;
+}
+
+/* ---------- editor ---------- */
+function open(o){
+  cur=o;$('vList').hidden=true;$('vEd').hidden=false;$('back').hidden=false;$('novo').hidden=true;
+  $('hTitle').textContent=o.cliente||'Novo orçamento';$('hSub').textContent=o.num;
+  $('fNum').value=o.num;$('fData').value=o.data;$('fEstado').value=o.estado;$('fCliente').value=o.cliente;$('fTitulo').value=o.titulo;
+  $('fSub').value=o.subtitulo;$('fDesc').value=o.descricao;$('fIva').value=o.iva;$('fFase').value=o.fase;$('fNotas').value=o.notas||'';
+  drawLines();drawConds();preview();setMsg('');window.scrollTo(0,0);
+}
+function closeEd(){cur=null;$('vList').hidden=false;$('vEd').hidden=true;$('back').hidden=true;$('novo').hidden=false;$('hTitle').textContent='Central de orçamentos';$('hSub').textContent='Propostas da Tânia Silveira: do rascunho à adjudicação.';renderList()}
+function drawLines(){$('lns').innerHTML=cur.linhas.map((l,i)=>`<div class="ln"><input data-l="${i}" data-k="d" value="${esc(l.d)}" placeholder="Descrição" aria-label="Descrição da linha ${i+1}"><input data-l="${i}" data-k="v" value="${esc(l.v)}" inputmode="decimal" placeholder="0,00" aria-label="Valor da linha ${i+1}"><button type="button" data-rl="${i}" aria-label="Apagar linha">✕</button></div>`).join('')}
+function drawConds(){$('cds').innerHTML=cur.condicoes.map((c,i)=>`<div class="cd"><input data-c="${i}" value="${esc(c)}" aria-label="Condição ${i+1}"><button type="button" data-rc="${i}" aria-label="Apagar condição">✕</button></div>`).join('')}
+function preview(){
+  const o=cur,t=tot(o);
+  $('pv').innerHTML=`<div class="in"><div class="hd"><div><div class="br">TÂNIA SILVEIRA</div><div class="tg">ESTRATÉGIA &nbsp;/&nbsp; DESENVOLVIMENTO CRIATIVO</div></div><div class="dt">${esc(dataLonga(o.data).toUpperCase())}</div></div>
+  <h3>${esc(o.titulo)}</h3><h4>${esc(o.cliente||'Cliente')}</h4>${o.subtitulo?`<p class="sb">${esc(o.subtitulo)}</p>`:''}
+  <p class="ds">${esc(o.descricao)}</p>
+  <p class="sec">01 &nbsp;/&nbsp; ÂMBITO E INVESTIMENTO</p>
+  <div>${o.linhas.filter(l=>l.d||l.v).map(l=>`<div class="it"><span>${esc(l.d)}</span><b>${esc(euro(num(l.v)))}</b></div>`).join('')}</div>
+  <div class="tot"><div><small>INVESTIMENTO TOTAL SEM IVA</small><big>${esc(euro(t.s))}</big></div><div class="r">IVA (${esc(num(o.iva))}%): ${esc(euro(t.i))}<b>Total com IVA: ${esc(euro(t.t))}</b></div></div>
+  <p class="sec">02 &nbsp;/&nbsp; CONDIÇÕES DE ADJUDICAÇÃO</p>
+  <ul>${o.condicoes.filter(Boolean).map(c=>`<li>• ${esc(condTxt(o,c))}</li>`).join('')}</ul></div>
+  <div class="ft"><b>taniasilveira.pt</b><span>PROPOSTA &nbsp;/&nbsp; ${esc((o.cliente||'').toUpperCase())}</span></div>`;
+}
+function changed(){preview();$('hTitle').textContent=cur.cliente||'Novo orçamento';$('hSub').textContent=cur.num;clearTimeout(timer);setMsg('A guardar…');timer=setTimeout(()=>persist(cur),600)}
+function setMsg(t){$('msg').textContent=t}
+
+const map={fNum:'num',fData:'data',fEstado:'estado',fCliente:'cliente',fTitulo:'titulo',fSub:'subtitulo',fDesc:'descricao',fIva:'iva',fFase:'fase',fNotas:'notas'};
+$('f').addEventListener('input',e=>{
+  const el=e.target;if(!cur)return;
+  if(map[el.id])cur[map[el.id]]=el.value;
+  else if(el.dataset.l!=null)cur.linhas[+el.dataset.l][el.dataset.k]=el.value;
+  else if(el.dataset.c!=null)cur.condicoes[+el.dataset.c]=el.value;
+  changed();
+});
+$('f').addEventListener('submit',e=>e.preventDefault());
+$('f').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||!cur)return;
+  if(b.dataset.rl!=null){cur.linhas.splice(+b.dataset.rl,1);if(!cur.linhas.length)cur.linhas.push({d:'',v:''});drawLines();changed()}
+  if(b.dataset.rc!=null){cur.condicoes.splice(+b.dataset.rc,1);drawConds();changed()}
+});
+$('addLn').onclick=()=>{cur.linhas.push({d:'',v:''});drawLines();$('lns').lastElementChild.querySelector('input').focus()};
+$('addCd').onclick=()=>{cur.condicoes.push('');drawConds();$('cds').lastElementChild.querySelector('input').focus()};
+$('novo').onclick=()=>{const o=novo();items.push(o);persist(o);open(o)};
+$('back').onclick=closeEd;
+$('dup').onclick=()=>{const c=JSON.parse(JSON.stringify(cur));delete c.id;delete c.num;delete c.criado;const o=novo(Object.assign(c,{estado:'rascunho',data:hoje(),notas:''}));items.push(o);persist(o);open(o);setMsg('Cópia criada. Estás a editar a cópia.')};
+$('del').onclick=()=>{$('dlgT').textContent='Apagar o orçamento '+cur.num+(cur.cliente?' · '+cur.cliente:'')+'?';$('dlg').showModal()};
+$('dlgNo').onclick=()=>$('dlg').close();
+$('dlgOk').onclick=()=>{const o=cur;items=items.filter(x=>x.id!==o.id);remove(o);$('dlg').close();closeEd()};
+$('q').oninput=renderList;
+$('chips').onclick=e=>{const b=e.target.closest('button');if(b){filtro=b.dataset.f;renderList()}};
+$('list').onclick=e=>{const b=e.target.closest('.row');if(b){const o=items.find(x=>x.id===b.dataset.id);if(o)open(o)}};
+
+/* ---------- PDF ---------- */
+function buildPdf(o){
+  const {jsPDF}=window.jspdf;const d=new jsPDF({unit:'mm',format:'a4'});
+  const AC=[180,97,47],GR=[107,103,98],INK=[42,40,38],L=20,R=190,W=R-L,t=tot(o);
+  const bg=()=>{d.setFillColor(249,248,246);d.rect(0,0,210,297,'F');d.setFillColor(...AC);d.rect(0,0,210,3.4,'F')};
+  const foot=()=>{d.setDrawColor(217,185,163);d.setLineWidth(.25);d.line(L,284,R,284);d.setFont('helvetica','bold');d.setFontSize(9);d.setTextColor(...AC);d.text('taniasilveira.pt',L,290);d.setFont('helvetica','normal');d.setFontSize(7.5);d.setTextColor(...GR);d.text('PROPOSTA  /  '+(o.cliente||'').toUpperCase(),R,290,{align:'right'})};
+  let y;const need=h=>{if(y+h>278){foot();d.addPage();bg();y=20}};
+  bg();
+  d.setFont('times','normal');d.setFontSize(19);d.setTextColor(...AC);d.text('TÂNIA SILVEIRA',L,19);
+  d.setFont('helvetica','bold');d.setFontSize(6.8);d.setTextColor(...GR);d.text('ESTRATÉGIA  /  DESENVOLVIMENTO CRIATIVO',L,25);
+  d.setFont('helvetica','normal');d.setFontSize(7.5);d.text(dataLonga(o.data).toUpperCase(),R,18,{align:'right'});
+  d.setDrawColor(217,185,163);d.setLineWidth(.25);d.line(L,30,R,30);
+  d.setFont('times','normal');d.setFontSize(30);d.setTextColor(...INK);d.text(o.titulo||'',L,43);
+  d.setFontSize(21);d.setTextColor(...AC);d.text(o.cliente||'',L,53);y=53;
+  if(o.subtitulo){d.setFont('helvetica','normal');d.setFontSize(9.5);d.setTextColor(...GR);y+=8;d.text(o.subtitulo,L,y)}
+  if(o.descricao){d.setFontSize(10);d.setTextColor(...INK);const ls=d.splitTextToSize(o.descricao,W);y+=10;d.text(ls,L,y,{lineHeightFactor:1.6});y+=(ls.length-1)*5.6}
+  y+=16;
+  const sec=s=>{need(14);d.setFont('helvetica','bold');d.setFontSize(9.5);d.setTextColor(...AC);d.text(s,L,y);y+=4};
+  sec('01  /  ÂMBITO E INVESTIMENTO');
+  o.linhas.filter(l=>l.d||l.v).forEach((l,i)=>{
+    const ls=d.splitTextToSize(l.d||'',W-40),h=Math.max(7.6,ls.length*4.6+3);need(h);
+    if(i%2===0){d.setFillColor(239,237,234);d.rect(L,y,W,h,'F')}
+    d.setFont('helvetica','normal');d.setFontSize(9.5);d.setTextColor(...INK);d.text(ls,L+3,y+5);
+    d.setFont('helvetica','bold');d.text(euro(num(l.v)),R-3,y+5,{align:'right'});y+=h});
+  y+=5;need(26);d.setFillColor(230,228,224);d.rect(L,y,W,21,'F');
+  d.setFont('helvetica','bold');d.setFontSize(8);d.setTextColor(...AC);d.text('INVESTIMENTO TOTAL SEM IVA',L+4,y+7);
+  d.setFont('times','normal');d.setFontSize(25);d.text(euro(t.s),L+4,y+17);
+  d.setFont('helvetica','normal');d.setFontSize(8);d.setTextColor(...INK);d.text('IVA ('+num(o.iva)+'%): '+euro(t.i),R-4,y+7,{align:'right'});
+  d.setFont('helvetica','bold');d.setFontSize(10);d.text('Total com IVA: '+euro(t.t),R-4,y+14,{align:'right'});
+  y+=33;sec('02  /  CONDIÇÕES DE ADJUDICAÇÃO');y+=2;
+  d.setFont('helvetica','normal');d.setFontSize(8.8);d.setTextColor(...INK);
+  o.condicoes.filter(Boolean).forEach(c=>{const ls=d.splitTextToSize('• '+condTxt(o,c),W);need(ls.length*5.2);d.text(ls,L,y+1);y+=ls.length*5.2});
+  foot();return d.output('arraybuffer');
+}
+const fname=o=>('Proposta_'+(o.cliente||o.num)).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^\w-]+/g,'_').replace(/_+/g,'_')+'.pdf';
+$('pdf').onclick=async()=>{
+  if(!window.jspdf){setMsg('O gerador de PDF ainda não carregou. Tenta daqui a uns segundos.');return}
+  let buf;try{buf=buildPdf(cur)}catch(e){setMsg('Erro a gerar o PDF.');return}
+  const dl=window.claude?await window.claude.use('downloads'):null;
+  if(dl){try{await dl.save({filename:fname(cur),data:buf});setMsg('PDF descarregado.')}catch(e){setMsg(e&&e.code==='declined'?'Download cancelado.':'Não deu para descarregar aqui. Abre a página no browser do computador.')}}
+  else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([buf],{type:'application/pdf'}));a.download=fname(cur);a.click();setMsg('PDF descarregado.')}
+};
+
+/* ---------- arranque ---------- */
+items=local.load();renderList();
+(async()=>{
+  if(!window.claude)return;
+  db=await window.claude.use('db');if(!db)return;
+  const t=setTimeout(()=>{},10000);
+  try{
+    db.collection('orcamentos').onSnapshot(s=>{
+      clearTimeout(t);if(s.metadata&&s.metadata.fromCache&&!s.docs.length)return;
+      const remoto=s.docs.map(x=>x.data());
+      const ids=new Set(remoto.map(x=>x.id));
+      const so=items.filter(x=>!ids.has(x.id));
+      items=remoto.map(r=>cur&&cur.id===r.id?cur:JSON.parse(JSON.stringify(r))).concat(so);
+      so.forEach(o=>persist(o));
+      local.save();if(!cur)renderList();
+    },()=>clearTimeout(t));
+  }catch{}
+})();
+}
+</script>
+</body>
+</html>
