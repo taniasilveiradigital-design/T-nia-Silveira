@@ -1,230 +1,212 @@
 {
- "atualizado": "2026-11-20T12:15",
+ "atualizado": "2026-12-15T01:05",
  "conta": "taniasilveira.digital@gmail.com",
- "resumo": "Três urgências: a fatura duplicada nas Finanças, o pagamento dos anúncios do Facebook recusado e as fotos de branding para descarregar. No setor, a semana é de eventos à porta: Fórum da ATP a 24/11 e MODAPORTUGAL a 25/11.",
+ "resumo": "Hoje: aceitar a reunião com a Sarah às 13h30 (está por responder) e a fatura duplicada nas Finanças continua sem resposta da Sílvia desde 13/11. No setor: França e Itália querem o país de origem obrigatório no Passaporte Digital, e as importações chinesas subiram 27% em volume em dois anos.",
  "pendentes": [
   {
    "p": "alta",
-   "t": "Fatura duplicada nas Finanças: anular com urgência",
-   "s": "A contabilista da Sílvia confirmou a 12/11 que a fatura não está anulada nem creditada. Pediste urgência à Sílvia a 13/11 e não há resposta. Fala com o teu contabilista e emite a nota de crédito.",
+   "t": "Aceitar a reunião com a Sarah Moreira",
+   "s": "Reunião Mountain hoje, 13h30, por Zoom. O convite no taniasilveira.digital continua por responder. Começa 30 min depois da consulta no hospital.",
    "q": "Hoje"
   },
   {
    "p": "alta",
-   "t": "Pagamento dos anúncios do Facebook recusado",
-   "s": "Meta, 19/11. Os anúncios param até pagares. Sem isto não há anúncios na Black Week da lista. Atualiza o cartão no Gestor de Anúncios.",
-   "q": "Hoje"
-  },
-  {
-   "p": "alta",
-   "t": "Fotos de branding prontas para descarregar",
-   "s": "Joana Mota Fotografia, 18/11. Descarrega já: o link do Pixieset expira e são as fotos novas que faltam ao teu feed.",
-   "q": "Hoje"
-  },
-  {
-   "p": "alta",
-   "t": "Inscrever no 28.º Fórum da Indústria Têxtil (ATP)",
-   "s": "24/11, 14h, Fábrica de Santo Thyrso. Tema: Made in Portugal, captar valor na próxima década. É o teu público de 2027. Choca com as unhas às 14h.",
-   "q": "Até 23/11"
-  },
-  {
-   "p": "alta",
-   "t": "Decidir e inscrever no «O Futuro da Indústria da Moda»",
-   "s": "MODAPORTUGAL / CENIT, 25/11, 10h, Guimarães. Está na agenda como por confirmar.",
-   "q": "Até 24/11"
-  },
-  {
-   "p": "media",
-   "t": "Responder ao convite da Hélia Carvalho",
-   "s": "Mentoria HELIUM a 30/11, 10h30. Ainda está por aceitar.",
+   "t": "Fatura duplicada nas Finanças: anular",
+   "s": "A contabilista da Sílvia confirmou a 12/11 que a fatura não está anulada nem creditada. Pediste urgência a 13/11 e não há resposta até hoje. Fala com o teu contabilista e emite a nota de crédito.",
    "q": "Esta semana"
   },
   {
    "p": "media",
-   "t": "Ver as menções da Sarah no Trello",
-   "s": "20/11: cartão «Quarta: análise de uma IA usada de forma errada na marca». 19/11: «Segunda: perguntas de quem está a começar». 17/11: «Terça: o fornecedor que todos indicam».",
-   "q": "Hoje"
-  },
-  {
-   "p": "media",
-   "t": "Webinar Textile Futures 2040 choca com a Aula Impulsia",
-   "s": "25/11 às 15h. Estás inscrita. Pede a gravação ao Forum for the Future.",
-   "q": "Até 25/11"
-  },
-  {
-   "p": "baixa",
-   "t": "Confirmar a autorização no Supabase",
-   "s": "18/11: foi autorizada uma aplicação nova na tua organização. Se não foste tu, revoga.",
+   "t": "Responder ao suporte da OpenAI (Business Hub)",
+   "s": "O Miro respondeu a 12/12: quer saber que workspace do ChatGPT estava selecionado na tentativa de 7/12 (pessoal ou outro). Pede para não mexeres no ficheiro HTML nem no DNS. A 13/12 chegou um lembrete automático.",
    "q": "Esta semana"
   },
   {
+   "p": "media",
+   "t": "Ver as notificações da Sarah no Trello",
+   "s": "11/12: 12 notificações, entre elas o cartão «Sábado: um pouco da minha trajetória no mercado da moda em fotos». 2/12: renovar fixados e destaques para o funil princípio.",
+   "q": "Esta semana"
+  },
+  {
+   "p": "media",
+   "t": "SAL Beach Couture: pagamentos e faturação",
+   "s": "A Lara reencaminhou a 3/12 os dados de adesão à Ifthenpay. As credenciais da API do TOConline chegaram a 2/12 e só valiam 72 horas: se não as guardaste, pede novas.",
+   "q": "—"
+  },
+  {
+   "p": "media",
+   "t": "Próximos passos da sessão com a Mariana (IMPULSIA)",
+   "s": "Recap de 4/12: estruturar o método para empresas com diagnóstico por departamento, focar no têxtil, falar com uma advogada sobre RGPD antes de automatizar emails e dados, ponderar formação de formadores.",
+   "q": "—"
+  },
+  {
    "p": "baixa",
-   "t": "Teste do Supermetrics a acabar",
-   "s": "Se não usas, deixa acabar. Não pagues.",
+   "t": "Confirmar acessos novos às tuas contas",
+   "s": "9/12: login novo no Instagram (Google Pixel 10, Guimarães), contas adicionadas ao Centro de Contas da Meta e login novo no Notion. Se foste tu, ignora.",
+   "q": "—"
+  },
+  {
+   "p": "baixa",
+   "t": "Conta do LinkedIn encerrada",
+   "s": "30/11: código, senha redefinida e conta encerrada. Se não foste tu, recupera já.",
+   "q": "—"
+  },
+  {
+   "p": "baixa",
+   "t": "Higgsfield pede cartão novo",
+   "s": "1/12, via Stripe. Se não usas, deixa cair.",
    "q": "—"
   }
  ],
  "radar": [
   {
    "a": "Têxtil",
-   "f": "T Jornal (ATP)",
-   "d": "2026-11-18",
-   "t": "28.º Fórum da Indústria Têxtil a 24/11",
-   "x": "30 anos do Fórum. Painéis com Pascal Morand (FHCM), Mário Jorge Machado (EURATEX) e EURATEX/Comissão Europeia. Keynote de João Filipe Torneiro sobre criar e captar valor.",
-   "w": "É exatamente a tua conversa de 2027: a fábrica que quer marca própria e margem. Ir, ouvir, fazer contactos."
-  },
-  {
-   "a": "IA",
-   "f": "Portugal Têxtil · T Jornal",
-   "d": "2026-11-19",
-   "t": "Smartex.ai lança plataforma de IA com apoio da H&M",
-   "x": "Tony Fadell (iPod, iPhone, Nest) é o novo presidente da tecnológica portuguesa. A empresa apresenta em Hong Kong uma solução para produtores e marcas e o equipamento Inspect.",
-   "w": "IA no chão de fábrica, feita em Portugal. Prova para o teu discurso de IA aplicada à produção."
+   "f": "Portugal Têxtil",
+   "d": "2026-12-10",
+   "t": "França e Itália querem origem obrigatória no Passaporte Digital",
+   "x": "Defenderam no Conselho Competitividade da UE que o Passaporte Digital do Produto inclua o país de origem dos bens importados.",
+   "w": "Se passar, o Made in Portugal fica visível na etiqueta digital. Argumento direto para marcas que produzem cá."
   },
   {
    "a": "Têxtil",
    "f": "Portugal Têxtil",
-   "d": "2026-11-18",
-   "t": "80% dos consumidores não conhecem o Passaporte Digital de Produto",
-   "x": "Estudo da Universidade do Minho e do CITEVE, publicado na Sustainability.",
-   "w": "As marcas vão ter de explicar o produto antes de o cliente perguntar. Tema forte para conteúdo."
+   "d": "2026-12-09",
+   "t": "Importações chinesas sobem 27% em volume",
+   "x": "43 mil milhões de euros nos 12 meses até junho de 2026, segundo a Euratex, que identificou 30 categorias com sinais de distorção comercial.",
+   "w": "Mais pressão de preço sobre as fábricas portuguesas. Quem não se diferencia, perde."
+  },
+  {
+   "a": "Têxtil",
+   "f": "T Jornal (ATP)",
+   "d": "2026-12-11",
+   "t": "Comissão propõe o European Product Act",
+   "x": "Mais controlo dos produtos colocados no mercado da UE, incluindo os vendidos em plataformas digitais, com os mesmos requisitos para operadores europeus e estrangeiros.",
+   "w": "Regulação a apertar para quem importa barato. Bom contexto para a conversa da produção de proximidade."
+  },
+  {
+   "a": "Têxtil",
+   "f": "Portugal Têxtil",
+   "d": "2026-12-14",
+   "t": "Vestuário domina o descarte de não vendidos",
+   "x": "17 retalhistas declararam cerca de 1.480 toneladas de produtos não vendidos descartados; 74% é vestuário (2B Policy).",
+   "w": "Stock parado e produção a mais: o teu tema. Número forte para conteúdo."
   },
   {
    "a": "Negócios",
-   "f": "Portugal Têxtil · ModaPortugal",
-   "d": "2026-11-19",
-   "t": "Vestuário profissional pede para ser valorizado",
-   "x": "Axfilia, Jobs Uniforms, Trot, Profartic/Naivest e HR Proteção defendem durabilidade, especialização técnica e serviço contra a concorrência só pelo preço.",
-   "w": "Nicho com margem e procura. Fábricas deste segmento podem precisar de ti para comunicar valor."
+   "f": "Portugal Têxtil",
+   "d": "2026-12-11",
+   "t": "Prémios de Excelência ModaPortugal",
+   "x": "Ramiro & Carvalho, AAC Têxteis, Petratex, A Line, Silsa e Pedrosa & Rodrigues distinguidas.",
+   "w": "Fábricas de referência do vestuário: o público da tua linha de 2027."
+  },
+  {
+   "a": "Negócios",
+   "f": "T Jornal (ATP)",
+   "d": "2026-12-14",
+   "t": "ATP lança o PT À PORTER",
+   "x": "Novo projeto que apresenta a moda portuguesa como oferta coletiva em sete mercados prioritários.",
+   "w": "Fábricas e marcas pequenas a exportar em grupo. Porta para clientes que precisam de se organizar."
+  },
+  {
+   "a": "Têxtil",
+   "f": "T Jornal (ATP)",
+   "d": "2026-12-09",
+   "t": "Anbievolution abre loja online de malhas",
+   "x": "Mais de 100 referências de malhas premium em stock, expedição imediata, pensada para pequenas quantidades.",
+   "w": "Fornecedor útil para marcas que começam. Entra na tua Lista de Fornecedores."
   },
   {
    "a": "Moda",
    "f": "T Jornal (ATP)",
-   "d": "2026-11-19",
-   "t": "Marcas portuguesas em showcase em Seul",
-   "x": "Laranjinha, Wolf & Rita, Susana Bettencourt, Play Up e outras no Made in Portugal Naturally, da AICEP.",
-   "w": "Muitas são de moda infantil: referência útil para a Traços D'Amor."
+   "d": "2026-12-14",
+   "t": "Miss Juggles faz camisas com deadstock português",
+   "x": "Tecidos excedentes de fábricas portuguesas; na última coleção, tecido da Somelos e confeção na Marfel, em Felgueiras.",
+   "w": "Exemplo real de marca pequena a usar excedentes da indústria. Caso para conteúdo."
+  },
+  {
+   "a": "Negócios",
+   "f": "T Jornal (ATP)",
+   "d": "2026-12-11",
+   "t": "Exportações portuguesas sobem 17,2% em outubro",
+   "x": "Variação homóloga nominal, segundo o INE. Os preços das exportações continuam a subir desde março.",
+   "w": "Contexto geral, não só têxtil."
+  },
+  {
+   "a": "Moda",
+   "f": "T Jornal (ATP)",
+   "d": "2026-12-11",
+   "t": "Tendam compra 65% da Silbon",
+   "x": "Operação a fechar no primeiro trimestre de 2027; a marca espanhola continua autónoma. Valores não revelados.",
+   "w": "Marcas que crescem com estrutura atraem grupos. Pouco impacto direto em ti."
+  },
+  {
+   "a": "Têxtil",
+   "f": "FashionNetwork",
+   "d": "2026-12-10",
+   "t": "Grupo Paulo de Oliveira investe 4 milhões na reciclagem",
+   "x": "Assinala 90 anos com o investimento (resumo da newsletter).",
+   "w": "Fábrica portuguesa a investir em circularidade: sinal do setor."
   },
   {
    "a": "Negócios",
    "f": "FashionNetwork",
-   "d": "2026-11-17",
-   "t": "Pure Cotton (Barcelos) com dívida de 11,5 milhões",
-   "x": "Despede 31 pessoas e pede perdão de 70% aos credores.",
-   "w": "Caso real de fábrica a cair. Mostra o risco de depender de poucos clientes e de preço."
-  },
-  {
-   "a": "Negócios",
-   "f": "FashionNetwork",
-   "d": "2026-11-19",
-   "t": "Fábrica de calçado Asial, em Vizela, fecha",
-   "x": "130 trabalhadores sem emprego, seis anos depois da abertura.",
-   "w": "Mesmo padrão: a indústria do Vale do Ave sob pressão. Contexto para o Fórum de dia 24."
+   "d": "2026-12-11",
+   "t": "Amazon.pt chega em 2027",
+   "x": "Só o anúncio no resumo da newsletter.",
+   "w": "Novo canal e nova concorrência para marcas pequenas. Ficar atenta."
   },
   {
    "a": "Moda",
    "f": "FashionNetwork",
-   "d": "2026-11-19",
-   "t": "Josefinas promove Daniela Brito a CEO",
-   "x": "Mariano Shoes lança linha masculina com Paulo Battista.",
-   "w": "Marcas portuguesas a profissionalizar a gestão: o perfil de cliente que já vende."
-  },
-  {
-   "a": "Negócios",
-   "f": "FashionNetwork",
-   "d": "2026-11-20",
-   "t": "Sonae com lucros de 245 milhões até setembro (+23%)",
-   "x": "Chiado é a zona comercial mais cara do país. A newsletter fala também do Passaporte Digital de Produto.",
-   "w": "Contexto de retalho. Pouco impacto direto em ti."
-  },
-  {
-   "a": "Têxtil",
-   "f": "Portugal Têxtil",
-   "d": "2026-11-17",
-   "t": "Bangladesh: protestos e cerca de 500 fábricas fechadas",
-   "x": "O salário mínimo de 90 euros está no centro dos confrontos.",
-   "w": "Prazos de produção na Ásia em risco. Argumento para a produção de proximidade."
-  },
-  {
-   "a": "Têxtil",
-   "f": "Portugal Têxtil",
-   "d": "2026-11-16",
-   "t": "Portugal produz menos resíduos têxteis, mas recicla abaixo da média",
-   "x": "70.858 toneladas em 2024, menos 12,4% do que em 2022. Na UE subiu 9,7%.",
-   "w": "Bom número para posts sobre stock parado e produção a mais."
-  },
-  {
-   "a": "Têxtil",
-   "f": "Portugal Têxtil",
-   "d": "2026-11-16",
-   "t": "ZDHC alarga a lista de químicos restritos",
-   "x": "16 compostos novos e regras mais exigentes para os PFAS.",
-   "w": "Fichas técnicas e acabamentos: quem não prova, perde clientes de exportação."
-  },
-  {
-   "a": "Têxtil",
-   "f": "Portugal Têxtil",
-   "d": "2026-11-19",
-   "t": "Produção mundial de algodão revista em baixa",
-   "x": "117,48 milhões de fardos em 2026/27. A China vendeu 1,9 milhões das reservas.",
-   "w": "Pode pressionar o preço do algodão nas próximas coleções."
-  },
-  {
-   "a": "Têxtil",
-   "f": "T Jornal (ATP)",
-   "d": "2026-11-19",
-   "t": "Recover e SUPIMA criam algodão reciclado premium",
-   "x": "Os resíduos de produção do algodão SUPIMA passam a fibra e fio reciclado.",
-   "w": "Reciclado a entrar no segmento premium."
+   "d": "2026-12-07",
+   "t": "Designers portugueses usam materiais do Projeto Lusitano",
+   "x": "Materiais criados pelo consórcio Projeto Lusitano (resumo da newsletter).",
+   "w": "Ligação entre investigação têxtil e marcas de autor."
   }
  ],
  "eventos": [
   {
-   "d": "2026-11-24",
-   "t": "28.º Fórum da Indústria Têxtil · ATP",
-   "l": "Santo Tirso, 14h"
+   "d": "2026-12-15",
+   "t": "Webinar ITV+Digital: sustentabilidade, rastreabilidade e Passaporte Digital",
+   "l": "Online, 9h30 (na tua agenda)"
   },
   {
-   "d": "2026-11-25",
-   "t": "O Futuro da Indústria da Moda · MODAPORTUGAL",
-   "l": "Guimarães, 10h"
-  },
-  {
-   "d": "2026-11-25",
-   "t": "Webinar Textile Futures 2040",
-   "l": "Online, 15h"
-  },
-  {
-   "d": "2026-12-09",
-   "t": "Blossom Première Vision",
-   "l": "Paris, 9 e 10/12"
+   "d": "2026-12-16",
+   "t": "Workshop ATP «Antes que perguntem.» · regras da UE e sustentabilidade",
+   "l": "Online e gratuito, 10h30 às 12h30"
   },
   {
    "d": "2027-01-12",
-   "t": "London Textile Fair · Heimtextil · Pitti Uomo",
-   "l": "12 a 15/01"
+   "t": "London Textile Fair (12 e 13/01) · Heimtextil e Pitti Uomo (12 a 15/01)",
+   "l": "Londres, Frankfurt, Florença"
+  },
+  {
+   "d": "2027-01-14",
+   "t": "SCEMAI apresenta diagnóstico sobre desenvolvimento de cor",
+   "l": "Data anunciada pelo T Jornal"
+  },
+  {
+   "d": "2027-02-02",
+   "t": "Milano Unica, com mais de 30 empresas portuguesas",
+   "l": "Milão, 2 a 4/02"
   }
  ],
  "pinterest": {
-  "leitura": "O Pinterest está a mostrar-te sobretudo templates de Canva para psicólogas, nutricionistas e moda infantil. Isto vem do trabalho para a Traços D'Amor e dos packs de Canva, não da tua marca. Para a taniasilveira.pt quase nada serve.",
+  "leitura": "Esta semana o Pinterest mostrou quase só Natal (fotos de Natal, Natal infantil, autocolantes) e fato de banho. Isto serve à Traços D'Amor e à Lara, não à taniasilveira.pt.",
   "ideias": [
    {
-    "t": "Moodboard de coleção",
-    "d": "Um pin «moodboard» apareceu a 17/11. Formato bom para um carrossel teu: o moodboard de uma coleção e as decisões de produto que saem dele."
+    "t": "Moda balnear para a SAL",
+    "d": "«Mode Balnéaire» (9/12) e o álbum «Lançamento dos biquínis» (5/12): leva estas referências para a próxima sessão com a Lara."
    },
    {
-    "t": "Story «desentulhar o closet»",
-    "d": "Inspiração de stories (13/11). Adapta para «desentulhar o stock»: o que cortar da coleção antes de produzir."
+    "t": "Natal infantil para a Traços D'Amor",
+    "d": "«Fotos de Natal Infantis» (9 e 12/12) e «Costura infantil» (7/12): formatos de fotografia e produto para a marca."
    },
    {
-    "t": "Black Friday Kids",
-    "d": "Tema recomendado a 12/11. Serve à Traços D'Amor, não a ti."
-   },
-   {
-    "t": "Treinar o Pinterest",
-    "d": "Para ele te mostrar coisas úteis, cria uma pasta com pins de fichas técnicas, chão de fábrica e tecidos, e guarda 10 a 15 pins. As recomendações mudam em poucos dias."
+    "t": "Treinar o Pinterest para a tua marca",
+    "d": "Os álbuns «Ideias de carrossel» e «Produção de conteúdo» (7/12) mostram que já lê interesse em conteúdo. Cria uma pasta com fichas técnicas, chão de fábrica e tecidos e guarda 10 a 15 pins."
    }
   ]
  },
- "arrumado": "Hoje: 15 emails do Pinterest lidos e movidos para a pasta PINTEREST. As newsletters do setor (Portugal Têxtil, T Jornal/ATP, FashionNetwork, WGSN) já estavam arrumadas nas pastas pelo radar diário. O convite da MODAPORTUGAL ficou na caixa de entrada porque pede decisão."
+ "arrumado": "Lidas e postas nas pastas: newsletters do setor de 2 a 14/12 (Portugal Têxtil, T Jornal, FashionNetwork, WGSN) e 19 emails do Pinterest. Arquivadas só a FashionNetwork de 9, 11 e 14/12; as outras ficaram na pasta mas ainda na caixa de entrada porque a ligação ao Gmail caiu a meio. O workshop da ATP de 16/12 fica na caixa de entrada porque pede decisão. As newsletters antigas, anteriores a 2/12, não foram tocadas."
 }
