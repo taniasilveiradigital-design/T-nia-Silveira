@@ -122,7 +122,7 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
       <label>Próximos passos (formatos seguintes)</label>
       <div id="sgs"></div>
       <button type="button" class="add" id="addSg">+ Formato</button>
-      <p class="hint">Escreve «Título: texto». Ex.: «Cada música: vídeo até 3 minutos.»</p>
+      <p class="hint">Escreve «Título: texto | preço». Ex.: «Cada música: vídeo até 3 minutos. | 400 € + IVA»</p>
       <label for="fProx">Como avançar</label><textarea id="fProx" rows="3"></textarea>
       <label for="fNotas">Notas internas (o cliente não vê)</label><textarea id="fNotas" rows="2" placeholder="Follow-up, contacto, o que ficou combinado"></textarea>
 
@@ -233,6 +233,7 @@ ul li::before{content:"---";position:absolute;left:0;color:var(--terra);letter-s
 .fmt div{background:#f4e9df;border-top:2px solid var(--terra);padding:22px 24px;break-inside:avoid}
 .fmt b{display:block;font-family:var(--serif);font-weight:500;font-size:26px;line-height:1.15;margin-bottom:8px}
 .fmt span{font-size:16px;color:#5c3b2e}
+.fmt .pr{display:block;font-family:var(--serif);font-size:30px;line-height:1.1;margin:0 0 10px}
 .sig{font-family:"Dr Sugiyama",cursive;font-size:64px;line-height:1;color:var(--terra)}
 .sig+p{margin:6px 0 0;font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
 footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding-block:28px;font-size:13px;color:#cdb8a8}
@@ -245,7 +246,7 @@ nav .w{padding-block:9mm 6mm}.hero .w{padding-block:12mm 14mm;gap:10mm}.hero h1{
 .tag{max-width:72mm;box-shadow:none}.tag p{font-size:15px}.tag p span{font-size:12.5px}
 section.s{padding-block:10mm}.desc{font-size:18px}.cols{grid-template-columns:48mm minmax(0,1fr);gap:8mm}.cols h2{font-size:30px}
 ol li{padding:2.6mm 0}ol b{font-size:16px}.inv .w{padding-block:10mm}.big{font-size:60px}.sum div{padding:2.4mm 0}.sum div:last-child{font-size:20px}
-ul li{padding:2.2mm 0 2.2mm 10mm}.next .tx{font-size:14px;margin-bottom:5mm}.fmt{margin-bottom:6mm;gap:4mm}.fmt div{padding:4mm 5mm}.fmt b{font-size:18px}.fmt span{font-size:12.5px}.sig{font-size:44px}
+ul li{padding:2.2mm 0 2.2mm 10mm}.next .tx{font-size:14px;margin-bottom:5mm}.fmt{margin-bottom:6mm;gap:4mm}.fmt div{padding:4mm 5mm}.fmt b{font-size:18px}.fmt span{font-size:12.5px}.fmt .pr{font-size:21px;margin-bottom:2mm}.sig{font-size:44px}
 .inv,.next{break-inside:avoid}footer button{display:none}}
 </style></head>
 <body>
@@ -272,7 +273,7 @@ ${o.descricao?`<section class="s"><div class="w cols"><div><p class="eb">Ref. 01
 </div></section>
 ${C.length?`<section class="s"><div class="w cols"><div><p class="eb">Ref. 04</p><h2>${md(o.t4||TX.t4)}</h2></div><ul>${C.map(c=>`<li>${esc(condTxt(o,c))}</li>`).join('')}</ul></div></section>`:''}
 <section class="s next"><div class="w cols"><div><p class="eb">Ref. 05</p><h2>${md(o.t5||TX.t5)}</h2></div>
-<div>${(o.seguintes||[]).filter(Boolean).length?`<div class="fmt">${o.seguintes.filter(Boolean).map(x=>{const i=x.indexOf(':');return i>0?`<div><b>${esc(x.slice(0,i))}</b><span>${esc(x.slice(i+1).trim())}</span></div>`:`<div><span>${esc(x)}</span></div>`}).join('')}</div>`:''}${o.proximo?`<p class="tx">${esc(o.proximo)}</p>`:''}<div class="sig">Tânia Silveira</div><p>${esc(o.assinatura||TX.assinatura)}</p></div></div></section>
+<div>${(o.seguintes||[]).filter(Boolean).length?`<div class="fmt">${o.seguintes.filter(Boolean).map(x=>{let pr='';const k=x.lastIndexOf('|');if(k>0){pr=x.slice(k+1).trim();x=x.slice(0,k).trim()}const i=x.indexOf(':');const P=pr?`<em class="pr">${esc(pr)}</em>`:'';return i>0?`<div><b>${esc(x.slice(0,i))}</b>${P}<span>${esc(x.slice(i+1).trim())}</span></div>`:`<div>${P}<span>${esc(x)}</span></div>`}).join('')}</div>`:''}${o.proximo?`<p class="tx">${esc(o.proximo)}</p>`:''}<div class="sig">Tânia Silveira</div><p>${esc(o.assinatura||TX.assinatura)}</p></div></div></section>
 </main>
 <footer class="dark"><div class="w"><a href="https://taniasilveira.pt">taniasilveira.pt</a><span>Guimarães · Portugal</span><button type="button" onclick="window.print()">Guardar em PDF</button></div></footer>
 </body></html>`;
