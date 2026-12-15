@@ -62,26 +62,50 @@
   {
    "a": "Têxtil",
    "f": "Portugal Têxtil",
-   "d": "2026-12-10",
-   "t": "França e Itália querem origem obrigatória no Passaporte Digital",
-   "x": "Defenderam no Conselho Competitividade da UE que o Passaporte Digital do Produto inclua o país de origem dos bens importados.",
-   "w": "Se passar, o Made in Portugal fica visível na etiqueta digital. Argumento direto para marcas que produzem cá."
+   "d": "2026-12-14",
+   "t": "Restrições às exportações em máximo",
+   "x": "Medidas restritivas abrangiam cerca de 1,41 biliões de euros em comércio no fim de junho, o valor mais alto desde 2009 (OMC).",
+   "w": "Fornecedor longe fica mais incerto. Proximidade volta a ser argumento de prazo."
   },
   {
    "a": "Têxtil",
    "f": "Portugal Têxtil",
-   "d": "2026-12-09",
-   "t": "Importações chinesas sobem 27% em volume",
-   "x": "43 mil milhões de euros nos 12 meses até junho de 2026, segundo a Euratex, que identificou 30 categorias com sinais de distorção comercial.",
-   "w": "Mais pressão de preço sobre as fábricas portuguesas. Quem não se diferencia, perde."
+   "d": "2026-12-14",
+   "t": "Lã que estica sem elastano",
+   "x": "A Francis Moore Specialist Weavers criou um tecido de lã com elasticidade natural ativada na lavagem.",
+   "w": "Monomaterial: mais fácil de reciclar e de explicar na ficha."
   },
   {
-   "a": "Têxtil",
+   "a": "Moda",
+   "f": "Portugal Têxtil",
+   "d": "2026-12-14",
+   "t": "Texworld: primavera-verão 2028 inspirada no Carnaval",
+   "x": "Expressão individual, desconstrução, transformação de materiais, formas, texturas e cores.",
+   "w": "Referência de tendência para quem desenvolve coleção com fábrica."
+  },
+  {
+   "a": "Negócios",
+   "f": "FashionNetwork",
+   "d": "2026-12-14",
+   "t": "Bruxelas quer nova taxa sobre envios da Temu e da Shein",
+   "x": "Reforço contra produtos perigosos ou contrafeitos vindos das plataformas, com uma taxa nova.",
+   "w": "Encurta a distância de preço para quem produz na Europa."
+  },
+  {
+   "a": "Moda",
+   "f": "FashionNetwork",
+   "d": "2026-12-14",
+   "t": "Marta Amorim com a melhor coleção portuguesa no ModaPortugal Links",
+   "x": "Prémio principal para a italiana Isabel Antonia Richter, entre 18 jovens designers europeus.",
+   "w": "Talento novo que vai precisar de fábrica e estrutura."
+  },
+  {
+   "a": "Negócios",
    "f": "T Jornal (ATP)",
-   "d": "2026-12-11",
-   "t": "Comissão propõe o European Product Act",
-   "x": "Mais controlo dos produtos colocados no mercado da UE, incluindo os vendidos em plataformas digitais, com os mesmos requisitos para operadores europeus e estrangeiros.",
-   "w": "Regulação a apertar para quem importa barato. Bom contexto para a conversa da produção de proximidade."
+   "d": "2026-12-14",
+   "t": "T Jornal entra em pausa de Natal",
+   "x": "Newsletter para mais cedo; o site fica em manutenção e volta renovado em 2027.",
+   "w": "Menos notícias do setor até janeiro."
   },
   {
    "a": "Têxtil",
@@ -93,27 +117,11 @@
   },
   {
    "a": "Negócios",
-   "f": "Portugal Têxtil",
-   "d": "2026-12-11",
-   "t": "Prémios de Excelência ModaPortugal",
-   "x": "Ramiro & Carvalho, AAC Têxteis, Petratex, A Line, Silsa e Pedrosa & Rodrigues distinguidas.",
-   "w": "Fábricas de referência do vestuário: o público da tua linha de 2027."
-  },
-  {
-   "a": "Negócios",
    "f": "T Jornal (ATP)",
    "d": "2026-12-14",
    "t": "ATP lança o PT À PORTER",
    "x": "Novo projeto que apresenta a moda portuguesa como oferta coletiva em sete mercados prioritários.",
    "w": "Fábricas e marcas pequenas a exportar em grupo. Porta para clientes que precisam de se organizar."
-  },
-  {
-   "a": "Têxtil",
-   "f": "T Jornal (ATP)",
-   "d": "2026-12-09",
-   "t": "Anbievolution abre loja online de malhas",
-   "x": "Mais de 100 referências de malhas premium em stock, expedição imediata, pensada para pequenas quantidades.",
-   "w": "Fornecedor útil para marcas que começam. Entra na tua Lista de Fornecedores."
   },
   {
    "a": "Moda",
@@ -122,6 +130,22 @@
    "t": "Miss Juggles faz camisas com deadstock português",
    "x": "Tecidos excedentes de fábricas portuguesas; na última coleção, tecido da Somelos e confeção na Marfel, em Felgueiras.",
    "w": "Exemplo real de marca pequena a usar excedentes da indústria. Caso para conteúdo."
+  },
+  {
+   "a": "Têxtil",
+   "f": "T Jornal (ATP)",
+   "d": "2026-12-11",
+   "t": "Comissão propõe o European Product Act",
+   "x": "Mais controlo dos produtos colocados no mercado da UE, incluindo os vendidos em plataformas digitais, com os mesmos requisitos para operadores europeus e estrangeiros.",
+   "w": "Regulação a apertar para quem importa barato. Bom contexto para a conversa da produção de proximidade."
+  },
+  {
+   "a": "Negócios",
+   "f": "Portugal Têxtil",
+   "d": "2026-12-11",
+   "t": "Prémios de Excelência ModaPortugal",
+   "x": "Ramiro & Carvalho, AAC Têxteis, Petratex, A Line, Silsa e Pedrosa & Rodrigues distinguidas.",
+   "w": "Fábricas de referência do vestuário: o público da tua linha de 2027."
   },
   {
    "a": "Negócios",
@@ -140,6 +164,22 @@
    "w": "Marcas que crescem com estrutura atraem grupos. Pouco impacto direto em ti."
   },
   {
+   "a": "Negócios",
+   "f": "FashionNetwork",
+   "d": "2026-12-11",
+   "t": "Amazon.pt chega em 2027",
+   "x": "Só o anúncio no resumo da newsletter.",
+   "w": "Novo canal e nova concorrência para marcas pequenas. Ficar atenta."
+  },
+  {
+   "a": "Têxtil",
+   "f": "Portugal Têxtil",
+   "d": "2026-12-10",
+   "t": "França e Itália querem origem obrigatória no Passaporte Digital",
+   "x": "Defenderam no Conselho Competitividade da UE que o Passaporte Digital do Produto inclua o país de origem dos bens importados.",
+   "w": "Se passar, o Made in Portugal fica visível na etiqueta digital. Argumento direto para marcas que produzem cá."
+  },
+  {
    "a": "Têxtil",
    "f": "FashionNetwork",
    "d": "2026-12-10",
@@ -149,11 +189,27 @@
   },
   {
    "a": "Negócios",
-   "f": "FashionNetwork",
-   "d": "2026-12-11",
-   "t": "Amazon.pt chega em 2027",
-   "x": "Só o anúncio no resumo da newsletter.",
-   "w": "Novo canal e nova concorrência para marcas pequenas. Ficar atenta."
+   "f": "FormulaXN (Rui Cunha)",
+   "d": "2026-12-10",
+   "t": "Balanço do mês em meia hora",
+   "x": "Separar a quem faz sentido voltar a vender e o quê, antes de outra campanha.",
+   "w": "Ideia simples para aplicar às tuas clientes FIBRA."
+  },
+  {
+   "a": "Têxtil",
+   "f": "Portugal Têxtil",
+   "d": "2026-12-09",
+   "t": "Importações chinesas sobem 27% em volume",
+   "x": "43 mil milhões de euros nos 12 meses até junho de 2026, segundo a Euratex, que identificou 30 categorias com sinais de distorção comercial.",
+   "w": "Mais pressão de preço sobre as fábricas portuguesas. Quem não se diferencia, perde."
+  },
+  {
+   "a": "Têxtil",
+   "f": "T Jornal (ATP)",
+   "d": "2026-12-09",
+   "t": "Anbievolution abre loja online de malhas",
+   "x": "Mais de 100 referências de malhas premium em stock, expedição imediata, pensada para pequenas quantidades.",
+   "w": "Fornecedor útil para marcas que começam. Entra na tua Lista de Fornecedores."
   },
   {
    "a": "Moda",
@@ -162,6 +218,214 @@
    "t": "Designers portugueses usam materiais do Projeto Lusitano",
    "x": "Materiais criados pelo consórcio Projeto Lusitano (resumo da newsletter).",
    "w": "Ligação entre investigação têxtil e marcas de autor."
+  },
+  {
+   "a": "Têxtil",
+   "f": "Portugal Têxtil",
+   "d": "2026-12-04",
+   "t": "Futuro da indústria europeia discutido em Leixões",
+   "x": "Capacidade produtiva, competitividade e transformação tecnológica.",
+   "w": "Discurso de reindustrialização a favor do saber-fazer."
+  },
+  {
+   "a": "Têxtil",
+   "f": "T Jornal (ATP)",
+   "d": "2026-12-04",
+   "t": "Nordic Fabric Fair estreia o formato Fashion & Function",
+   "x": "Nova feira de tecidos nórdica.",
+   "w": "Mercado nórdico atento a função e durabilidade."
+  },
+  {
+   "a": "Moda",
+   "f": "WGSN",
+   "d": "2026-12-03",
+   "t": "Luminous Blue é a cor de 2027",
+   "x": "Previsão da WGSN, feita com dois anos de antecedência.",
+   "w": "Referência de cor para clientes em desenvolvimento de coleção."
+  },
+  {
+   "a": "Negócios",
+   "f": "FashionNetwork",
+   "d": "2026-12-03",
+   "t": "Inditex: lucro +7,8% em nove meses",
+   "x": "Vendas acima de 30.000 milhões de euros.",
+   "w": "O gigante continua a crescer. Contexto de preço para as marcas pequenas."
+  },
+  {
+   "a": "Negócios",
+   "f": "Portugal Têxtil",
+   "d": "2026-12-03",
+   "t": "Moda cresce pouco ou nada em 2027",
+   "x": "Instabilidade geopolítica, pressão nas margens e mudança de hábitos de consumo.",
+   "w": "Ano de margem, não de volume. Base para a tua mensagem de janeiro."
+  },
+  {
+   "a": "Têxtil",
+   "f": "T Jornal (ATP)",
+   "d": "2026-12-03",
+   "t": "Dezenas de empresas da ITV entre as PME Excelência 2025",
+   "x": "Distinção anual do IAPMEI.",
+   "w": "Lista de empresas sólidas para prospeção."
+  },
+  {
+   "a": "Negócios",
+   "f": "Portugal Têxtil",
+   "d": "2026-12-02",
+   "t": "ModaPortugal Shift apoia 28 PME",
+   "x": "Intervenções em eficiência, digitalização, diferenciação e marca, no Norte e Centro.",
+   "w": "As fábricas estão a ser empurradas para marca: o teu terreno."
+  },
+  {
+   "a": "Moda",
+   "f": "FashionNetwork",
+   "d": "2026-12-02",
+   "t": "Grupo Prada passa a chamar-se 1913 Group",
+   "x": "Virginia Burlina é a nova diretora criativa da Alexander McQueen; a Ecco recua na proposta aos trabalhadores.",
+   "w": "Mudanças no topo do luxo. Pouco impacto direto."
+  },
+  {
+   "a": "Negócios",
+   "f": "Marta Lobo",
+   "d": "2026-12-01",
+   "t": "Quanto precisas de faturar por mês para não perder dinheiro",
+   "x": "Newsletter sobre o número mínimo de faturação antes de definir objetivos para 2027.",
+   "w": "Útil para fechares o teu próprio número de 2027."
+  },
+  {
+   "a": "Têxtil",
+   "f": "T Jornal (ATP)",
+   "d": "2026-11-30",
+   "t": "Portugal com novas construções e acabamentos na Texpremium",
+   "x": "Empresas portuguesas mostram tecidos novos na feira.",
+   "w": "Fonte de novos fornecedores de tecido."
+  },
+  {
+   "a": "Moda",
+   "f": "FashionNetwork",
+   "d": "2026-11-30",
+   "t": "Bárbara Atanásio reinterpreta o casaco Firebird da adidas Originals",
+   "x": "Colaboração de uma estilista portuguesa com a marca alemã.",
+   "w": "Designers portugueses a trabalhar com marcas globais."
+  },
+  {
+   "a": "Têxtil",
+   "f": "Portugal Têxtil",
+   "d": "2026-11-27",
+   "t": "Fashion Forward: 146 empresas na circularidade",
+   "x": "Com CITEVE e Têxteis Penedo; 48 toneladas de resíduos analisadas.",
+   "w": "Casos reais de circularidade para conteúdo."
+  },
+  {
+   "a": "Têxtil",
+   "f": "FashionNetwork",
+   "d": "2026-11-27",
+   "t": "Projeto Lusitano cria produtos e processos de reciclagem",
+   "x": "A newsletter refere ainda encerramentos no têxtil e na moda.",
+   "w": "Inovação e encerramentos lado a lado: o setor a separar-se."
+  },
+  {
+   "a": "Negócios",
+   "f": "Vera Pereira",
+   "d": "2026-11-26",
+   "t": "5 conteúdos para vender em dezembro",
+   "x": "As clientes estão a decidir como começar o ano: dezembro é mês de vender o arranque.",
+   "w": "Encaixa no lançamento do FIBRA para janeiro."
+  },
+  {
+   "a": "Têxtil",
+   "f": "Portugal Têxtil",
+   "d": "2026-11-26",
+   "t": "ITV ganha produtividade, mas perde rentabilidade",
+   "x": "A indústria produz melhor mas gera menos dinheiro para as empresas.",
+   "w": "Prova de que o problema é valor e preço, não produção."
+  },
+  {
+   "a": "Negócios",
+   "f": "FashionNetwork",
+   "d": "2026-11-26",
+   "t": "Vestuário e calçado juntos para o mercado dos EUA",
+   "x": "Exportações de joalharia portuguesa +190% entre 2020 e 2025.",
+   "w": "Exportação em grupo ganha força."
+  },
+  {
+   "a": "Têxtil",
+   "f": "T Jornal (ATP)",
+   "d": "2026-11-26",
+   "t": "Positive Materials reforça a expansão da fibra SPINNOVA",
+   "x": "Papel reforçado na distribuição da fibra.",
+   "w": "Fibra alternativa a seguir para clientes de nicho."
+  },
+  {
+   "a": "Negócios",
+   "f": "T Jornal (ATP)",
+   "d": "2026-11-25",
+   "t": "Fórum ATP aponta à próxima década",
+   "x": "Mais competitividade, mais valor.",
+   "w": "Mesma mensagem do setor: valor, não volume."
+  },
+  {
+   "a": "Têxtil",
+   "f": "Portugal Têxtil",
+   "d": "2026-11-24",
+   "t": "ITV pede mudança de rumo na política europeia",
+   "x": "Na conferência Europa em Circuito, a indústria pediu revisão das políticas da UE.",
+   "w": "Pressão regulatória é tema quente nas fábricas."
+  },
+  {
+   "a": "Negócios",
+   "f": "FashionNetwork",
+   "d": "2026-11-24",
+   "t": "Calçado executou mais de 90% do PRR",
+   "x": "Esforço superior a 120 milhões; Béhen e Sandro numa colaboração de denim de dois anos.",
+   "w": "Calçado à frente na execução de fundos."
+  },
+  {
+   "a": "Moda",
+   "f": "WGSN",
+   "d": "2026-11-24",
+   "t": "Unserious Everything: tendência com impacto sério",
+   "x": "Análise da WGSN sobre humor e leveza no consumo.",
+   "w": "Ângulo para conteúdo de marca."
+  },
+  {
+   "a": "Têxtil",
+   "f": "Portugal Têxtil",
+   "d": "2026-11-23",
+   "t": "ModaPortugal: \"O futuro da indústria da moda\" em Guimarães",
+   "x": "Conferência a 25/11 sobre marcas, inovação e criação de valor.",
+   "w": "Evento na tua cidade, com o teu tema."
+  },
+  {
+   "a": "Moda",
+   "f": "FashionNetwork",
+   "d": "2026-11-23",
+   "t": "H&M reabre na Rua do Carmo com segunda mão",
+   "x": "Primeira oferta de segunda mão da marca em Portugal.",
+   "w": "A revenda chega ao centro de Lisboa."
+  },
+  {
+   "a": "Têxtil",
+   "f": "T Jornal (ATP)",
+   "d": "2026-11-23",
+   "t": "Playvest lança leggings de compressão com fibras naturais",
+   "x": "Produto técnico sem sintéticos.",
+   "w": "Exemplo de função explicada na ficha."
+  },
+  {
+   "a": "Moda",
+   "f": "Portugal Têxtil",
+   "d": "2026-11-20",
+   "t": "Miguel Vieira reforça o luxo",
+   "x": "Matérias-primas de topo, peças exclusivas e distribuição seletiva, sobretudo no Médio Oriente.",
+   "w": "Posicionamento claro como caminho para a margem."
+  },
+  {
+   "a": "Negócios",
+   "f": "FashionNetwork",
+   "d": "2026-11-20",
+   "t": "Lucros da Sonae sobem 23%",
+   "x": "245 milhões até setembro; Nau Verde inaugurou a fábrica a 26/11.",
+   "w": "Contexto de retalho nacional."
   }
  ],
  "eventos": [
