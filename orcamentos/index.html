@@ -109,6 +109,15 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
       <div id="cds"></div>
       <button type="button" class="add" id="addCd">+ Condição</button>
       <p class="hint">{fase} escreve o valor de cada fase. Ex.: 525,00 €</p>
+      <details class="pub" style="margin-top:14px"><summary style="cursor:pointer;font-weight:600">Textos da página (linguagem do cliente)</summary>
+      <label for="fAss">Linha por baixo do teu nome</label><input id="fAss">
+      <label for="fFr">Frase da etiqueta</label><input id="fFr">
+      <label for="fT1">Título · descrição</label><input id="fT1">
+      <label for="fT2">Título · o que está incluído</label><input id="fT2">
+      <label for="fT4">Título · condições</label><input id="fT4">
+      <label for="fT5">Título · próximo passo</label><input id="fT5">
+      <p class="hint">Uma palavra entre *asteriscos* fica em itálico terracota.</p>
+      </details>
       <label for="fVal">Validade da proposta (opcional)</label><input id="fVal" placeholder="Ex.: 15 dias">
       <label for="fProx">Próximo passo</label><textarea id="fProx" rows="3"></textarea>
       <label for="fNotas">Notas internas (o cliente não vê)</label><textarea id="fNotas" rows="2" placeholder="Follow-up, contacto, o que ficou combinado"></textarea>
@@ -154,7 +163,9 @@ const tot=o=>{const s=sub(o),i=s*(num(o.iva)/100);return {s,i,t:s+i,f:s*(num(o.f
 const condTxt=(o,c)=>String(c).replace(/\{fase\}/g,euro(tot(o).f));
 const slugify=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const slugOf=o=>o.slug||slugify(o.cliente)||slugify(o.num);
-const fill=o=>Object.assign({validade:'',proximo:PROX,slug:''},o);
+const TX={assinatura:'Estratégia para moda e têxtil',frase:'Feito com critério. Sem atalhos.',t1:'O *projeto*',t2:'O que está *incluído*',t4:'*Condições* de adjudicação',t5:'Próximo *passo*'};
+const fill=o=>Object.assign({validade:'',proximo:PROX,slug:''},TX,o);
+const md=s=>esc(s).replace(/\*([^*]+)\*/g,'<em>$1</em>');
 
 /* ---------- a proposta que o cliente vê ---------- */
 function docHTML(o){
@@ -231,7 +242,7 @@ ul li{padding:2.2mm 0 2.2mm 10mm}.next .tx{font-size:14px;margin-bottom:5mm}.sig
 </style></head>
 <body>
 <header class="dark">
-<nav><div class="w"><div class="logo">Tânia Silveira<small>ESTRATÉGIA PARA MODA E TÊXTIL</small></div><div class="ref">Ref. ${esc(o.num)}<br>${esc(dataLonga(o.data))}</div></div></nav>
+<nav><div class="w"><div class="logo">Tânia Silveira<small>${esc((o.assinatura||TX.assinatura).toUpperCase())}</small></div><div class="ref">Ref. ${esc(o.num)}<br>${esc(dataLonga(o.data))}</div></div></nav>
 <div class="hero"><div class="w">
   <div><p class="eb">Ref. ${esc(o.num)} · ${esc(o.titulo||'Proposta comercial')}</p>
   <h1>${esc(o.titulo||'Proposta comercial')} <em>${cli}</em></h1>
@@ -239,21 +250,21 @@ ul li{padding:2.2mm 0 2.2mm 10mm}.next .tx{font-size:14px;margin-bottom:5mm}.sig
   <aside class="tag"><div><p class="eb">Proposta</p>
     <p><span>Para</span> ${cli}</p><p><span>Data</span> ${esc(dataLonga(o.data))}</p><p><span>Investimento</span> ${esc(euro(t.s))} + IVA</p>
     ${o.validade?`<p><span>Validade</span> ${esc(o.validade)}</p>`:''}
-    <div class="ct" style="border:0;padding:0">Feito em Guimarães · Portugal</div><i>Feito com critério. Sem atalhos.</i></div></aside>
+    <div class="ct" style="border:0;padding:0">Feito em Guimarães · Portugal</div>${o.frase?`<i>${esc(o.frase)}</i>`:''}</div></aside>
 </div></div>
 </header>
 <hr class="stitch">
 <main>
-${o.descricao?`<section class="s"><div class="w cols"><div><p class="eb">Ref. 01</p><h2>O <em>projeto</em></h2></div><p class="desc">${esc(o.descricao)}</p></div></section>`:''}
-<section class="s"><div class="w cols"><div><p class="eb">Ref. 02</p><h2>O que está <em>incluído</em></h2></div>
+${o.descricao?`<section class="s"><div class="w cols"><div><p class="eb">Ref. 01</p><h2>${md(o.t1||TX.t1)}</h2></div><p class="desc">${esc(o.descricao)}</p></div></section>`:''}
+<section class="s"><div class="w cols"><div><p class="eb">Ref. 02</p><h2>${md(o.t2||TX.t2)}</h2></div>
 <ol>${L.map(l=>`<li><span>${esc(l.d)}</span><b>${esc(euro(num(l.v)))}</b></li>`).join('')}</ol></div></section>
 <section class="inv dark"><div class="w">
   <div><p class="eb">Ref. 03 · Investimento</p><div class="big">${esc(euro(t.s))}</div><p>Total sem IVA</p></div>
   <div class="sum"><div><span>Subtotal</span><span>${esc(euro(t.s))}</span></div><div><span>IVA (${esc(num(o.iva))}%)</span><span>${esc(euro(t.i))}</span></div><div><span>Total com IVA</span><span>${esc(euro(t.t))}</span></div></div>
 </div></section>
-${C.length?`<section class="s"><div class="w cols"><div><p class="eb">Ref. 04</p><h2><em>Condições</em> de adjudicação</h2></div><ul>${C.map(c=>`<li>${esc(condTxt(o,c))}</li>`).join('')}</ul></div></section>`:''}
-<section class="s next"><div class="w cols"><div><p class="eb">Ref. 05</p><h2>Próximo <em>passo</em></h2></div>
-<div>${o.proximo?`<p class="tx">${esc(o.proximo)}</p>`:''}<div class="sig">Tânia Silveira</div><p>Estratégia para moda e têxtil</p></div></div></section>
+${C.length?`<section class="s"><div class="w cols"><div><p class="eb">Ref. 04</p><h2>${md(o.t4||TX.t4)}</h2></div><ul>${C.map(c=>`<li>${esc(condTxt(o,c))}</li>`).join('')}</ul></div></section>`:''}
+<section class="s next"><div class="w cols"><div><p class="eb">Ref. 05</p><h2>${md(o.t5||TX.t5)}</h2></div>
+<div>${o.proximo?`<p class="tx">${esc(o.proximo)}</p>`:''}<div class="sig">Tânia Silveira</div><p>${esc(o.assinatura||TX.assinatura)}</p></div></div></section>
 </main>
 <footer class="dark"><div class="w"><a href="https://taniasilveira.pt">taniasilveira.pt</a><span>Guimarães · Portugal</span><button type="button" onclick="window.print()">Guardar em PDF</button></div></footer>
 </body></html>`;
@@ -280,7 +291,7 @@ function novo(base){
     cliente:'',titulo:'Proposta comercial',subtitulo:'',descricao:'',
     linhas:[{d:'',v:''}],iva:23,fase:50,
     condicoes:['Pagamento: 50% na adjudicação e 50% na entrega ({fase} + IVA por fase).','Inclui uma ronda de alterações.','Prazo de entrega a acordar. Alterações adicionais sujeitas a orçamento próprio.'],
-    validade:'',proximo:PROX,slug:'',notas:'',criado:Date.now()
+    validade:'',proximo:PROX,slug:'',notas:'',...TX,criado:Date.now()
   },base||{});
 }
 
@@ -308,7 +319,7 @@ function renderList(){
 }
 
 /* ---------- editor ---------- */
-const map={fNum:'num',fData:'data',fEstado:'estado',fCliente:'cliente',fTitulo:'titulo',fSub:'subtitulo',fDesc:'descricao',fIva:'iva',fFase:'fase',fVal:'validade',fProx:'proximo',fSlug:'slug',fNotas:'notas'};
+const map={fNum:'num',fData:'data',fEstado:'estado',fCliente:'cliente',fTitulo:'titulo',fSub:'subtitulo',fDesc:'descricao',fIva:'iva',fFase:'fase',fVal:'validade',fProx:'proximo',fSlug:'slug',fNotas:'notas',fAss:'assinatura',fFr:'frase',fT1:'t1',fT2:'t2',fT4:'t4',fT5:'t5'};
 function head(){$('hTitle').textContent=cur.cliente||'Novo orçamento';$('hSub').textContent=cur.num+' · '+(ESTADOS[cur.estado]||'')}
 function open(o){
   cur=fill(o);items[items.indexOf(o)]=cur;
