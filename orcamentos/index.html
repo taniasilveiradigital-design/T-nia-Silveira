@@ -119,7 +119,11 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
       <p class="hint">Uma palavra entre *asteriscos* fica em itálico terracota.</p>
       </details>
       <label for="fVal">Validade da proposta (opcional)</label><input id="fVal" placeholder="Ex.: 15 dias">
-      <label for="fProx">Próximo passo</label><textarea id="fProx" rows="3"></textarea>
+      <label>Próximos passos (formatos seguintes)</label>
+      <div id="sgs"></div>
+      <button type="button" class="add" id="addSg">+ Formato</button>
+      <p class="hint">Escreve «Título: texto». Ex.: «Cada música: vídeo até 3 minutos.»</p>
+      <label for="fProx">Como avançar</label><textarea id="fProx" rows="3"></textarea>
       <label for="fNotas">Notas internas (o cliente não vê)</label><textarea id="fNotas" rows="2" placeholder="Follow-up, contacto, o que ficou combinado"></textarea>
 
       <div class="pub">
@@ -164,7 +168,7 @@ const condTxt=(o,c)=>String(c).replace(/\{fase\}/g,euro(tot(o).f));
 const slugify=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const slugOf=o=>o.slug||slugify(o.cliente)||slugify(o.num);
 const TX={assinatura:'Estratégia para moda e têxtil',frase:'Feito com critério. Sem atalhos.',t1:'O *projeto*',t2:'O que está *incluído*',t4:'*Condições* de adjudicação',t5:'Próximo *passo*'};
-const fill=o=>Object.assign({validade:'',proximo:PROX,slug:''},TX,o);
+const fill=o=>Object.assign({validade:'',proximo:PROX,slug:'',seguintes:[]},TX,o);
 const md=s=>esc(s).replace(/\*([^*]+)\*/g,'<em>$1</em>');
 
 /* ---------- a proposta que o cliente vê ---------- */
@@ -225,6 +229,10 @@ ul{list-style:none;margin:0;padding:0}
 ul li{position:relative;padding:12px 0 12px 46px;border-bottom:1px dashed var(--linha)}
 ul li::before{content:"---";position:absolute;left:0;color:var(--terra);letter-spacing:.05em}
 .next .tx{margin:0 0 30px;font-size:19px;max-width:36em}
+.fmt{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:0 0 34px}
+.fmt div{background:#f4e9df;border-top:2px solid var(--terra);padding:22px 24px;break-inside:avoid}
+.fmt b{display:block;font-family:var(--serif);font-weight:500;font-size:26px;line-height:1.15;margin-bottom:8px}
+.fmt span{font-size:16px;color:#5c3b2e}
 .sig{font-family:"Dr Sugiyama",cursive;font-size:64px;line-height:1;color:var(--terra)}
 .sig+p{margin:6px 0 0;font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
 footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding-block:28px;font-size:13px;color:#cdb8a8}
@@ -237,7 +245,7 @@ nav .w{padding-block:9mm 6mm}.hero .w{padding-block:12mm 14mm;gap:10mm}.hero h1{
 .tag{max-width:72mm;box-shadow:none}.tag p{font-size:15px}.tag p span{font-size:12.5px}
 section.s{padding-block:10mm}.desc{font-size:18px}.cols{grid-template-columns:48mm minmax(0,1fr);gap:8mm}.cols h2{font-size:30px}
 ol li{padding:2.6mm 0}ol b{font-size:16px}.inv .w{padding-block:10mm}.big{font-size:60px}.sum div{padding:2.4mm 0}.sum div:last-child{font-size:20px}
-ul li{padding:2.2mm 0 2.2mm 10mm}.next .tx{font-size:14px;margin-bottom:5mm}.sig{font-size:44px}
+ul li{padding:2.2mm 0 2.2mm 10mm}.next .tx{font-size:14px;margin-bottom:5mm}.fmt{margin-bottom:6mm;gap:4mm}.fmt div{padding:4mm 5mm}.fmt b{font-size:18px}.fmt span{font-size:12.5px}.sig{font-size:44px}
 .inv,.next{break-inside:avoid}footer button{display:none}}
 </style></head>
 <body>
@@ -264,13 +272,13 @@ ${o.descricao?`<section class="s"><div class="w cols"><div><p class="eb">Ref. 01
 </div></section>
 ${C.length?`<section class="s"><div class="w cols"><div><p class="eb">Ref. 04</p><h2>${md(o.t4||TX.t4)}</h2></div><ul>${C.map(c=>`<li>${esc(condTxt(o,c))}</li>`).join('')}</ul></div></section>`:''}
 <section class="s next"><div class="w cols"><div><p class="eb">Ref. 05</p><h2>${md(o.t5||TX.t5)}</h2></div>
-<div>${o.proximo?`<p class="tx">${esc(o.proximo)}</p>`:''}<div class="sig">Tânia Silveira</div><p>${esc(o.assinatura||TX.assinatura)}</p></div></div></section>
+<div>${(o.seguintes||[]).filter(Boolean).length?`<div class="fmt">${o.seguintes.filter(Boolean).map(x=>{const i=x.indexOf(':');return i>0?`<div><b>${esc(x.slice(0,i))}</b><span>${esc(x.slice(i+1).trim())}</span></div>`:`<div><span>${esc(x)}</span></div>`}).join('')}</div>`:''}${o.proximo?`<p class="tx">${esc(o.proximo)}</p>`:''}<div class="sig">Tânia Silveira</div><p>${esc(o.assinatura||TX.assinatura)}</p></div></div></section>
 </main>
 <footer class="dark"><div class="w"><a href="https://taniasilveira.pt">taniasilveira.pt</a><span>Guimarães · Portugal</span><button type="button" onclick="window.print()">Guardar em PDF</button></div></footer>
 </body></html>`;
 }
 
-let items=[], cur=null, filtro='todos', db=null, timer=null;
+let items=[], cur=null, filtro='todos', db=null, timer=null, dirty=false;
 
 /* ---------- guardar ---------- */
 const local={load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch{return []}},save(){try{localStorage.setItem(KEY,JSON.stringify(items))}catch{}}};
@@ -326,10 +334,11 @@ function open(o){
   $('vList').hidden=true;$('vEd').hidden=false;$('back').hidden=false;$('novo').hidden=true;
   for(const k in map)$(k).value=cur[map[k]]??'';
   $('fSlug').placeholder=slugOf(Object.assign({},cur,{slug:''}));
-  head();drawLines();drawConds();preview();setMsg('');window.scrollTo(0,0);
+  head();drawLines();drawConds();drawSegs();preview();setMsg('');window.scrollTo(0,0);
 }
 function closeEd(){cur=null;$('vList').hidden=false;$('vEd').hidden=true;$('back').hidden=true;$('novo').hidden=false;$('hTitle').innerHTML='Central de <em>orçamentos</em>';$('hSub').textContent='Do rascunho à adjudicação.';renderList()}
 function drawLines(){$('lns').innerHTML=cur.linhas.map((l,i)=>`<div class="ln"><input data-l="${i}" data-k="d" value="${esc(l.d)}" placeholder="Descrição" aria-label="Descrição da linha ${i+1}"><input data-l="${i}" data-k="v" value="${esc(l.v)}" inputmode="decimal" placeholder="0,00" aria-label="Valor da linha ${i+1}"><button type="button" data-rl="${i}" aria-label="Apagar linha">✕</button></div>`).join('')}
+function drawSegs(){$('sgs').innerHTML=cur.seguintes.map((c,i)=>`<div class="cd"><input data-g="${i}" value="${esc(c)}" aria-label="Formato ${i+1}"><button type="button" data-rg="${i}" aria-label="Apagar formato">✕</button></div>`).join('')}
 function drawConds(){$('cds').innerHTML=cur.condicoes.map((c,i)=>`<div class="cd"><input data-c="${i}" value="${esc(c)}" aria-label="Condição ${i+1}"><button type="button" data-rc="${i}" aria-label="Apagar condição">✕</button></div>`).join('')}
 let pvT=null;
 function preview(){
@@ -338,7 +347,8 @@ function preview(){
   $('como').textContent='No cPanel, em public_html, cria a pasta orcamentos/'+s+' e carrega lá o ficheiro index.html.';
   clearTimeout(pvT);pvT=setTimeout(()=>{const f=$('pv'),y=f.contentWindow?f.contentWindow.scrollY:0;const d=f.contentDocument;if(!d)return;d.open();d.write(docHTML(cur));d.close();setTimeout(()=>{try{f.contentWindow.scrollTo(0,y)}catch{}},60)},250);
 }
-function changed(){preview();head();clearTimeout(timer);setMsg('A guardar…');timer=setTimeout(()=>persist(cur),600)}
+function changed(){dirty=true;preview();head();clearTimeout(timer);setMsg('A guardar…');timer=setTimeout(async()=>{await persist(cur);dirty=false},600)}
+function refresh(r){cur=fill(JSON.parse(JSON.stringify(r)));for(const k in map)$(k).value=cur[map[k]]??'';head();drawLines();drawConds();drawSegs();preview()}
 function setMsg(t){$('msg').textContent=t}
 
 $('f').addEventListener('input',e=>{
@@ -347,6 +357,7 @@ $('f').addEventListener('input',e=>{
   else if(map[el.id])cur[map[el.id]]=el.value;
   else if(el.dataset.l!=null)cur.linhas[+el.dataset.l][el.dataset.k]=el.value;
   else if(el.dataset.c!=null)cur.condicoes[+el.dataset.c]=el.value;
+  else if(el.dataset.g!=null)cur.seguintes[+el.dataset.g]=el.value;
   if(el.id==='fCliente')$('fSlug').placeholder=slugify(cur.cliente)||slugify(cur.num);
   changed();
 });
@@ -356,8 +367,10 @@ $('f').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b||!cur)return;
   if(b.dataset.rl!=null){cur.linhas.splice(+b.dataset.rl,1);if(!cur.linhas.length)cur.linhas.push({d:'',v:''});drawLines();changed()}
   if(b.dataset.rc!=null){cur.condicoes.splice(+b.dataset.rc,1);drawConds();changed()}
+  if(b.dataset.rg!=null){cur.seguintes.splice(+b.dataset.rg,1);drawSegs();changed()}
 });
 $('addLn').onclick=()=>{cur.linhas.push({d:'',v:''});drawLines();$('lns').lastElementChild.querySelector('input').focus()};
+$('addSg').onclick=()=>{cur.seguintes.push('');drawSegs();$('sgs').lastElementChild.querySelector('input').focus()};
 $('addCd').onclick=()=>{cur.condicoes.push('');drawConds();$('cds').lastElementChild.querySelector('input').focus()};
 $('novo').onclick=()=>{const o=novo();items.push(o);persist(o);open(o)};
 $('back').onclick=closeEd;
@@ -388,6 +401,8 @@ items=local.load();renderList();
       const remoto=s.docs.map(x=>x.data());
       const ids=new Set(remoto.map(x=>x.id));
       const so=items.filter(x=>!ids.has(x.id));
+      const mine=cur&&remoto.find(r=>r.id===cur.id);
+      if(mine&&!dirty&&!document.activeElement?.closest?.('#f'))refresh(mine);
       items=remoto.map(r=>cur&&cur.id===r.id?cur:JSON.parse(JSON.stringify(r))).concat(so);
       so.forEach(o=>persist(o));
       local.save();if(!cur)renderList();
