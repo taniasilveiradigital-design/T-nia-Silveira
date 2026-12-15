@@ -4,30 +4,34 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Central de orçamentos</title>
-<meta name="claude:search" content="Central de orçamentos e propostas comerciais: lista de propostas com estado (rascunho, enviado, aceite, recusado), totais em aberto e aceites, e editor com pré-visualização A4. Cada proposta tem linhas de âmbito com valores, IVA, condições de adjudicação e exporta para PDF. Semelhante a um gestor de faturas ou de orçamentos.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;500&family=Open+Sans:wght@400;600;700&display=swap">
+<meta name="claude:search" content="Central de orçamentos e propostas comerciais: lista de propostas com estado (rascunho, enviado, aceite, recusado), totais em aberto e aceites, e editor com pré-visualização da proposta que o cliente recebe. Cada proposta tem âmbito com valores, IVA, condições e próximo passo, e sai como página pronta a publicar no site, em castanho e terracota. Semelhante a um gestor de orçamentos.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Raleway:wght@400;500;600;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f8f7f5,#171513);--card:light-dark(#fff,#211e1b);--ink:light-dark(#232120,#eeeae5);--mute:light-dark(#6f6a65,#a8a199);--line:light-dark(#e4dfd8,#38332e);--ac:light-dark(#b4612f,#df8a55);--soft:light-dark(#efedea,#2a2622);--ok:light-dark(#2f7a4b,#6cc28d);--no:light-dark(#a33a2a,#e3806f);--sent:light-dark(#1f5f8f,#7db6e2)}
+:root{color-scheme:light dark;--bg:light-dark(#faf6f1,#1e1410);--card:light-dark(#fff,#2b1c16);--ink:light-dark(#2b1c16,#f4e9df);--mute:light-dark(#7a6457,#cdb8a8);--line:light-dark(#e3d2c4,#4a3328);--ac:light-dark(#b26d47,#d9a17e);--soft:light-dark(#f4e9df,#3b2418);--ok:light-dark(#3f6b47,#8fc49a);--no:light-dark(#9c3b28,#e3806f);--sent:light-dark(#5c3b2e,#e3d2c4)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Open Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,.serif{font-family:"Noto Serif",Georgia,serif;font-weight:400}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Raleway,system-ui,sans-serif;overflow-x:clip}
+h1,.serif{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400}
+h1 em{color:var(--ac)}
 button,input,select,textarea{font:inherit;color:inherit}
-button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:8px;min-height:44px;padding:0 16px}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:4px;min-height:44px;padding:0 16px}
 button.pri{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:600}
+button.dark{background:#2b1c16;border-color:#2b1c16;color:#f4e9df;font-weight:600}
 button.ghost{background:none;border-color:transparent;color:var(--mute)}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
-input,select,textarea{width:100%;font-size:16px;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:10px 12px}
+input,select,textarea{width:100%;font-size:16px;border:1px solid var(--line);background:var(--card);border-radius:4px;padding:10px 12px}
 textarea{resize:vertical}
 label{display:block;font-size:13px;font-weight:600;color:var(--mute);margin:14px 0 5px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
-header{border-top:6px solid var(--ac);padding:26px 0 18px}
+header{background:#2b1c16;color:#f4e9df;padding:26px 0 22px;margin-bottom:24px}
 header .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between}
-header h1{margin:0;font-size:clamp(32px,5vw,46px);line-height:1.05}
-header p{margin:4px 0 0;color:var(--mute)}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:8px 0 22px}
-.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
-.kpi b{display:block;font-family:"Noto Serif",serif;font-weight:400;font-size:28px;line-height:1.1;color:var(--ac)}
+header h1{margin:0;font-size:clamp(34px,5vw,50px);line-height:1.05}
+header h1 em{color:#d9a17e}
+header p{margin:6px 0 0;color:#cdb8a8}
+header button.ghost{color:#e3d2c4}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:0 0 22px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:14px 16px}
+.kpi b{display:block;font-family:"Cormorant Garamond",serif;font-weight:500;font-size:32px;line-height:1.1;color:var(--ac)}
 .kpi span{font-size:13px;color:var(--mute)}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
 .bar input{flex:1 1 220px;width:auto}
@@ -35,57 +39,39 @@ header p{margin:4px 0 0;color:var(--mute)}
 .chips button{min-height:38px;padding:0 12px;font-size:14px;border-radius:99px}
 .chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .list{display:grid;gap:8px;margin-bottom:40px}
-.row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;cursor:pointer;text-align:left;width:100%;min-height:auto}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:14px 16px;cursor:pointer;text-align:left;width:100%;min-height:auto}
 .row:hover{border-color:var(--ac)}
-.row .t{font-weight:600}
+.row .t{font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:500}
 .row .s{font-size:14px;color:var(--mute)}
-.row .v{font-family:"Noto Serif",serif;font-size:20px;white-space:nowrap}
+.row .v{font-family:"Cormorant Garamond",serif;font-size:24px;white-space:nowrap}
 .pill{font-size:13px;font-weight:600;border-radius:99px;padding:3px 10px;white-space:nowrap;background:var(--soft)}
 .pill.enviado{color:var(--sent)}.pill.aceite{color:var(--ok)}.pill.recusado{color:var(--no)}.pill.rascunho{color:var(--mute)}
-.empty{padding:40px 20px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:10px}
-.ed{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:28px;align-items:start;padding-bottom:40px}
-.ed form{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 18px 18px}
+.empty{padding:40px 20px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:4px}
+.ed{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:28px;align-items:start;padding-bottom:40px}
+.ed form{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:6px 18px 18px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
-.ln{display:grid;grid-template-columns:minmax(0,1fr) 110px 40px;gap:6px;margin-bottom:6px}
+.ln{display:grid;grid-template-columns:minmax(0,1fr) 100px 40px;gap:6px;margin-bottom:6px}
 .ln button,.cd button{min-height:44px;padding:0;color:var(--mute)}
 .cd{display:grid;grid-template-columns:minmax(0,1fr) 40px;gap:6px;margin-bottom:6px}
 .add{margin-top:4px;font-size:14px}
-.hint{font-size:13px;color:var(--mute);margin:4px 0 0}
-.acts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 16px}
+.hint{font-size:13px;color:var(--mute);margin:6px 0 0}
+.pub{margin-top:18px;padding:14px;background:var(--soft);border-radius:4px}
+.pub h2{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:22px;margin:0 0 4px}
+.pub code{font-size:13px;overflow-wrap:anywhere}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 .msg{font-size:14px;color:var(--mute);min-height:1.4em}
 .pvbox{position:sticky;top:16px}
-.page{background:#f9f8f6;color:#2a2826;aspect-ratio:210/297;width:100%;border-radius:4px;box-shadow:0 10px 30px rgba(0,0,0,.15);border-top:6px solid #b4612f;container-type:inline-size;position:relative;font-family:"Open Sans",sans-serif;overflow:hidden}
-.page .in{padding:6cqw 8cqw 0}
-.page .hd{display:flex;justify-content:space-between;border-bottom:.15cqw solid #d9b9a3;padding-bottom:2.6cqw}
-.page .br{font-family:"Noto Serif",serif;color:#b4612f;font-size:3.6cqw;line-height:1}
-.page .tg{font-size:1.25cqw;font-weight:700;color:#6b6762;margin-top:1.1cqw}
-.page .dt{font-size:1.4cqw;color:#6b6762}
-.page h3{font-family:"Noto Serif",serif;font-weight:400;font-size:6.2cqw;line-height:1.1;margin:2cqw 0 0}
-.page h4{font-family:"Noto Serif",serif;font-weight:400;font-size:4.3cqw;line-height:1.15;margin:.6cqw 0 0;color:#b4612f}
-.page .sb{font-size:1.8cqw;color:#6b6762;margin:1.6cqw 0 0}
-.page .ds{font-size:1.8cqw;line-height:1.6;margin:3cqw 0 6cqw}
-.page .sec{font-size:1.75cqw;font-weight:700;color:#b4612f;margin:0 0 1.5cqw}
-.page .it{display:flex;justify-content:space-between;font-size:1.75cqw;padding:.85cqw 1.6cqw}
-.page .it:nth-child(odd){background:#efedea}
-.page .it b{white-space:nowrap}
-.page .tot{display:flex;justify-content:space-between;align-items:flex-start;background:#e6e4e0;padding:2.3cqw 2cqw;margin:3cqw 0 3.6cqw}
-.page .tot small{display:block;font-size:1.5cqw;font-weight:700;color:#b4612f}
-.page .tot big{display:block;font-family:"Noto Serif",serif;font-size:5.6cqw;color:#b4612f;line-height:1.2}
-.page .tot .r{text-align:right;font-size:1.5cqw}
-.page .tot .r b{display:block;font-size:1.9cqw;margin-top:1.6cqw}
-.page ul{list-style:none;padding:0;margin:0;font-size:1.65cqw;line-height:1.8}
-.page .ft{position:absolute;left:8cqw;right:8cqw;bottom:4cqw;border-top:.15cqw solid #d9b9a3;padding-top:1.8cqw;display:flex;justify-content:space-between;font-size:1.4cqw;color:#6b6762}
-.page .ft b{color:#b4612f}
-dialog{border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);max-width:380px}
+.pvbox iframe{width:100%;height:calc(100vh - 32px);min-height:600px;border:1px solid var(--line);border-radius:4px;background:#faf6f1}
+dialog{border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--ink);max-width:380px}
 dialog::backdrop{background:rgba(0,0,0,.35)}
 [hidden]{display:none!important}
-@media(max-width:900px){.ed{grid-template-columns:minmax(0,1fr)}.pvbox{position:static}}
+@media(max-width:900px){.ed{grid-template-columns:minmax(0,1fr)}.pvbox{position:static}.pvbox iframe{height:80vh}}
 @media(max-width:560px){.row{grid-template-columns:minmax(0,1fr) auto}.row .pill{grid-column:1;justify-self:start}.row .v{grid-row:1;grid-column:2}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
-  <div><h1 id="hTitle">Central de orçamentos</h1><p id="hSub">Propostas da Tânia Silveira: do rascunho à adjudicação.</p></div>
+  <div><h1 id="hTitle">Central de <em>orçamentos</em></h1><p id="hSub">Do rascunho à adjudicação.</p></div>
   <div class="acts" style="margin:0"><button class="ghost" id="back" hidden>← Todos os orçamentos</button><button class="pri" id="novo">Novo orçamento</button></div>
 </div></header>
 
@@ -123,29 +109,42 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
       <div id="cds"></div>
       <button type="button" class="add" id="addCd">+ Condição</button>
       <p class="hint">{fase} escreve o valor de cada fase. Ex.: 525,00 €</p>
-      <label for="fNotas">Notas internas (não saem no PDF)</label><textarea id="fNotas" rows="2" placeholder="Follow-up, contacto, o que ficou combinado"></textarea>
+      <label for="fVal">Validade da proposta (opcional)</label><input id="fVal" placeholder="Ex.: 15 dias">
+      <label for="fProx">Próximo passo</label><textarea id="fProx" rows="3"></textarea>
+      <label for="fNotas">Notas internas (o cliente não vê)</label><textarea id="fNotas" rows="2" placeholder="Follow-up, contacto, o que ficou combinado"></textarea>
+
+      <div class="pub">
+        <h2>Publicar no site</h2>
+        <label for="fSlug" style="margin-top:6px">Endereço</label>
+        <input id="fSlug">
+        <p class="hint">Link do cliente: <code id="link"></code></p>
+        <div class="acts">
+          <button type="button" class="dark" id="baixar">Descarregar página</button>
+          <button type="button" id="copiar">Copiar link</button>
+        </div>
+        <p class="hint" id="como"></p>
+      </div>
       <div class="acts">
-        <button type="button" class="pri" id="pdf">Descarregar PDF</button>
         <button type="button" id="dup">Duplicar</button>
         <button type="button" class="ghost" id="del">Apagar</button>
       </div>
       <div class="msg" id="msg" role="status"></div>
     </form>
-    <div class="pvbox"><div class="page" id="pv"></div></div>
+    <div class="pvbox"><iframe id="pv" title="Pré-visualização da proposta"></iframe></div>
   </div>
 </section>
 </main>
 
 <dialog id="dlg"><p id="dlgT"></p><div class="acts" style="margin-bottom:0"><button id="dlgOk" class="pri">Apagar</button><button id="dlgNo">Cancelar</button></div></dialog>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ESTADOS={rascunho:'Rascunho',enviado:'Enviado',aceite:'Aceite',recusado:'Recusado'};
 const MESES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
-const KEY='central-orcamentos-v1';
+const KEY='central-orcamentos-v1', SITE='taniasilveira.pt/orcamentos/';
+const PROX='Para avançar, confirma a adjudicação em resposta a esta proposta. O trabalho arranca com o pagamento da primeira fase.';
 const euro=n=>{n=Math.round((+n||0)*100)/100;const neg=n<0;n=Math.abs(n);let [i,d]=n.toFixed(2).split('.');i=i.replace(/\B(?=(\d{3})+(?!\d))/g,'.');return (neg?'-':'')+i+','+d+' €'};
 const hoje=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const dataLonga=s=>{if(!s)return'';const [y,m,d]=s.split('-').map(Number);return d+' de '+MESES[m-1]+' de '+y};
@@ -153,6 +152,112 @@ const num=v=>{const n=parseFloat(String(v).replace(/\s/g,'').replace(/\.(?=\d{3}
 const sub=o=>(o.linhas||[]).reduce((a,l)=>a+num(l.v),0);
 const tot=o=>{const s=sub(o),i=s*(num(o.iva)/100);return {s,i,t:s+i,f:s*(num(o.fase)/100)}};
 const condTxt=(o,c)=>String(c).replace(/\{fase\}/g,euro(tot(o).f));
+const slugify=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const slugOf=o=>o.slug||slugify(o.cliente)||slugify(o.num);
+const fill=o=>Object.assign({validade:'',proximo:PROX,slug:''},o);
+
+/* ---------- a proposta que o cliente vê ---------- */
+function docHTML(o){
+  const t=tot(o),L=(o.linhas||[]).filter(l=>l.d||l.v),C=(o.condicoes||[]).filter(Boolean);
+  const cli=esc(o.cliente||'Cliente');
+  return `<!DOCTYPE html>
+<html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Proposta · ${cli} · Tânia Silveira</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Raleway:wght@400;500;600;700&family=Dr+Sugiyama&display=swap">
+<style>
+:root{--cafe:#2b1c16;--cafe2:#3b2418;--terra:#b26d47;--terraL:#d9a17e;--creme:#f4e9df;--papel:#faf6f1;--linha:#e3d2c4;--mute:#7a6457;--serif:"Cormorant Garamond",Georgia,serif;--sans:Raleway,system-ui,Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:var(--papel);color:var(--cafe);font:17px/1.65 var(--sans)}
+.w{max-width:1040px;margin:0 auto;padding:0 28px}
+.eb{font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--terra);margin:0 0 14px}
+em{font-style:italic;color:var(--terra)}
+h1,h2{font-family:var(--serif);font-weight:400;margin:0;line-height:1.05}
+.dark{background:var(--cafe);color:var(--creme)}
+.dark em,.dark .eb{color:var(--terraL)}
+nav{border-bottom:1px solid rgba(244,233,223,.14)}
+nav .w{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:20px}
+.logo{font-family:var(--serif);font-size:26px;line-height:1}
+.logo small{display:block;font-family:var(--sans);font-size:9.5px;font-weight:600;letter-spacing:.24em;color:var(--terraL);margin-top:6px}
+nav .ref{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#cdb8a8;text-align:right}
+.hero .w{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:48px;align-items:center;padding-block:72px 84px}
+.hero h1{font-size:clamp(44px,7vw,84px)}
+.hero h1 em{display:block}
+.lead{font-size:19px;color:#e3d2c4;margin:26px 0 0;max-width:34em}
+.tag{background:#f6ede4;color:var(--cafe);padding:12px;transform:rotate(-2deg);box-shadow:0 18px 40px rgba(0,0,0,.35);justify-self:end;width:100%;max-width:330px}
+.tag div{border:1px dashed #bfa795;padding:20px 22px}
+.tag .eb{font-size:10px;margin-bottom:10px}
+.tag p{margin:0;font-family:var(--serif);font-size:21px;line-height:1.35}
+.tag p span{color:var(--mute);font-size:17px}
+.tag .ct{font-family:var(--sans);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-top:14px}
+.tag i{display:block;font-family:var(--serif);font-size:15px;color:var(--mute);margin-top:4px}
+.stitch{height:0;border-top:2px dashed var(--terraL);opacity:.7;width:40%;margin:0}
+section.s{padding-block:76px}
+section.s+section.s{border-top:1px solid var(--linha)}
+.cols{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:40px}
+.cols h2{font-size:clamp(34px,4.4vw,46px)}
+.desc{font-family:var(--serif);font-size:clamp(23px,2.6vw,29px);line-height:1.4;margin:0}
+ol{list-style:none;margin:0;padding:0;counter-reset:n}
+ol li{counter-increment:n;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:16px 0;border-bottom:1px dashed var(--linha);break-inside:avoid}
+ol li:first-child{border-top:1px dashed var(--linha)}
+ol li::before{content:counter(n,decimal-leading-zero);font-size:12px;font-weight:600;letter-spacing:.12em;color:var(--terra)}
+ol b{font-family:var(--serif);font-weight:500;font-size:22px;white-space:nowrap}
+.inv .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;padding-block:64px}
+.big{font-family:var(--serif);font-size:clamp(58px,9vw,104px);line-height:1;color:var(--terraL)}
+.big+p{margin:10px 0 0;color:#cdb8a8;font-size:14px;letter-spacing:.14em;text-transform:uppercase}
+.sum{border-top:1px solid rgba(244,233,223,.2)}
+.sum div{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid rgba(244,233,223,.2);color:#e3d2c4}
+.sum div:last-child{color:var(--creme);font-family:var(--serif);font-size:28px;font-weight:500;border:0}
+ul{list-style:none;margin:0;padding:0}
+ul li{position:relative;padding:12px 0 12px 46px;border-bottom:1px dashed var(--linha)}
+ul li::before{content:"---";position:absolute;left:0;color:var(--terra);letter-spacing:.05em}
+.next .tx{margin:0 0 30px;font-size:19px;max-width:36em}
+.sig{font-family:"Dr Sugiyama",cursive;font-size:64px;line-height:1;color:var(--terra)}
+.sig+p{margin:6px 0 0;font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
+footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding-block:28px;font-size:13px;color:#cdb8a8}
+footer a{color:var(--terraL);text-decoration:none;font-weight:600;letter-spacing:.06em}
+footer button{font:600 12px var(--sans);letter-spacing:.18em;text-transform:uppercase;background:var(--terra);color:#fff;border:0;border-radius:3px;padding:14px 22px;cursor:pointer}
+footer button:focus-visible{outline:2px solid var(--terraL);outline-offset:3px}
+@media(max-width:760px){.hero .w,.cols,.inv .w{grid-template-columns:minmax(0,1fr);gap:28px}.hero .w{padding-block:48px 60px}.tag{justify-self:start;max-width:300px}section.s{padding-block:52px}nav .ref{display:none}ol li{grid-template-columns:34px minmax(0,1fr)}ol b{grid-column:2}}
+@media print{@page{size:A4;margin:0}body{font-size:12.5px}.w{max-width:none;padding:0 16mm}
+nav .w{padding-block:9mm 6mm}.hero .w{padding-block:12mm 14mm;gap:10mm}.hero h1{font-size:50px}.lead{font-size:14px;margin-top:5mm}
+.tag{max-width:72mm;box-shadow:none}.tag p{font-size:15px}.tag p span{font-size:12.5px}
+section.s{padding-block:10mm}.desc{font-size:18px}.cols{grid-template-columns:48mm minmax(0,1fr);gap:8mm}.cols h2{font-size:30px}
+ol li{padding:2.6mm 0}ol b{font-size:16px}.inv .w{padding-block:10mm}.big{font-size:60px}.sum div{padding:2.4mm 0}.sum div:last-child{font-size:20px}
+ul li{padding:2.2mm 0 2.2mm 10mm}.next .tx{font-size:14px;margin-bottom:5mm}.sig{font-size:44px}
+.inv,.next{break-inside:avoid}footer button{display:none}}
+</style></head>
+<body>
+<header class="dark">
+<nav><div class="w"><div class="logo">Tânia Silveira<small>ESTRATÉGIA PARA MODA E TÊXTIL</small></div><div class="ref">Ref. ${esc(o.num)}<br>${esc(dataLonga(o.data))}</div></div></nav>
+<div class="hero"><div class="w">
+  <div><p class="eb">Ref. ${esc(o.num)} · ${esc(o.titulo||'Proposta comercial')}</p>
+  <h1>${esc(o.titulo||'Proposta comercial')} <em>${cli}</em></h1>
+  ${o.subtitulo?`<p class="lead">${esc(o.subtitulo)}</p>`:''}</div>
+  <aside class="tag"><div><p class="eb">Proposta</p>
+    <p><span>Para</span> ${cli}</p><p><span>Data</span> ${esc(dataLonga(o.data))}</p><p><span>Investimento</span> ${esc(euro(t.s))} + IVA</p>
+    ${o.validade?`<p><span>Validade</span> ${esc(o.validade)}</p>`:''}
+    <div class="ct" style="border:0;padding:0">Feito em Guimarães · Portugal</div><i>Feito com critério. Sem atalhos.</i></div></aside>
+</div></div>
+</header>
+<hr class="stitch">
+<main>
+${o.descricao?`<section class="s"><div class="w cols"><div><p class="eb">Ref. 01</p><h2>O <em>projeto</em></h2></div><p class="desc">${esc(o.descricao)}</p></div></section>`:''}
+<section class="s"><div class="w cols"><div><p class="eb">Ref. 02</p><h2>O que está <em>incluído</em></h2></div>
+<ol>${L.map(l=>`<li><span>${esc(l.d)}</span><b>${esc(euro(num(l.v)))}</b></li>`).join('')}</ol></div></section>
+<section class="inv dark"><div class="w">
+  <div><p class="eb">Ref. 03 · Investimento</p><div class="big">${esc(euro(t.s))}</div><p>Total sem IVA</p></div>
+  <div class="sum"><div><span>Subtotal</span><span>${esc(euro(t.s))}</span></div><div><span>IVA (${esc(num(o.iva))}%)</span><span>${esc(euro(t.i))}</span></div><div><span>Total com IVA</span><span>${esc(euro(t.t))}</span></div></div>
+</div></section>
+${C.length?`<section class="s"><div class="w cols"><div><p class="eb">Ref. 04</p><h2><em>Condições</em> de adjudicação</h2></div><ul>${C.map(c=>`<li>${esc(condTxt(o,c))}</li>`).join('')}</ul></div></section>`:''}
+<section class="s next"><div class="w cols"><div><p class="eb">Ref. 05</p><h2>Próximo <em>passo</em></h2></div>
+<div>${o.proximo?`<p class="tx">${esc(o.proximo)}</p>`:''}<div class="sig">Tânia Silveira</div><p>Estratégia para moda e têxtil</p></div></div></section>
+</main>
+<footer class="dark"><div class="w"><a href="https://taniasilveira.pt">taniasilveira.pt</a><span>Guimarães · Portugal</span><button type="button" onclick="window.print()">Guardar em PDF</button></div></footer>
+</body></html>`;
+}
 
 let items=[], cur=null, filtro='todos', db=null, timer=null;
 
@@ -175,7 +280,7 @@ function novo(base){
     cliente:'',titulo:'Proposta comercial',subtitulo:'',descricao:'',
     linhas:[{d:'',v:''}],iva:23,fase:50,
     condicoes:['Pagamento: 50% na adjudicação e 50% na entrega ({fase} + IVA por fase).','Inclui uma ronda de alterações.','Prazo de entrega a acordar. Alterações adicionais sujeitas a orçamento próprio.'],
-    notas:'',criado:Date.now()
+    validade:'',proximo:PROX,slug:'',notas:'',criado:Date.now()
   },base||{});
 }
 
@@ -203,39 +308,38 @@ function renderList(){
 }
 
 /* ---------- editor ---------- */
+const map={fNum:'num',fData:'data',fEstado:'estado',fCliente:'cliente',fTitulo:'titulo',fSub:'subtitulo',fDesc:'descricao',fIva:'iva',fFase:'fase',fVal:'validade',fProx:'proximo',fSlug:'slug',fNotas:'notas'};
+function head(){$('hTitle').textContent=cur.cliente||'Novo orçamento';$('hSub').textContent=cur.num+' · '+(ESTADOS[cur.estado]||'')}
 function open(o){
-  cur=o;$('vList').hidden=true;$('vEd').hidden=false;$('back').hidden=false;$('novo').hidden=true;
-  $('hTitle').textContent=o.cliente||'Novo orçamento';$('hSub').textContent=o.num;
-  $('fNum').value=o.num;$('fData').value=o.data;$('fEstado').value=o.estado;$('fCliente').value=o.cliente;$('fTitulo').value=o.titulo;
-  $('fSub').value=o.subtitulo;$('fDesc').value=o.descricao;$('fIva').value=o.iva;$('fFase').value=o.fase;$('fNotas').value=o.notas||'';
-  drawLines();drawConds();preview();setMsg('');window.scrollTo(0,0);
+  cur=fill(o);items[items.indexOf(o)]=cur;
+  $('vList').hidden=true;$('vEd').hidden=false;$('back').hidden=false;$('novo').hidden=true;
+  for(const k in map)$(k).value=cur[map[k]]??'';
+  $('fSlug').placeholder=slugOf(Object.assign({},cur,{slug:''}));
+  head();drawLines();drawConds();preview();setMsg('');window.scrollTo(0,0);
 }
-function closeEd(){cur=null;$('vList').hidden=false;$('vEd').hidden=true;$('back').hidden=true;$('novo').hidden=false;$('hTitle').textContent='Central de orçamentos';$('hSub').textContent='Propostas da Tânia Silveira: do rascunho à adjudicação.';renderList()}
+function closeEd(){cur=null;$('vList').hidden=false;$('vEd').hidden=true;$('back').hidden=true;$('novo').hidden=false;$('hTitle').innerHTML='Central de <em>orçamentos</em>';$('hSub').textContent='Do rascunho à adjudicação.';renderList()}
 function drawLines(){$('lns').innerHTML=cur.linhas.map((l,i)=>`<div class="ln"><input data-l="${i}" data-k="d" value="${esc(l.d)}" placeholder="Descrição" aria-label="Descrição da linha ${i+1}"><input data-l="${i}" data-k="v" value="${esc(l.v)}" inputmode="decimal" placeholder="0,00" aria-label="Valor da linha ${i+1}"><button type="button" data-rl="${i}" aria-label="Apagar linha">✕</button></div>`).join('')}
 function drawConds(){$('cds').innerHTML=cur.condicoes.map((c,i)=>`<div class="cd"><input data-c="${i}" value="${esc(c)}" aria-label="Condição ${i+1}"><button type="button" data-rc="${i}" aria-label="Apagar condição">✕</button></div>`).join('')}
+let pvT=null;
 function preview(){
-  const o=cur,t=tot(o);
-  $('pv').innerHTML=`<div class="in"><div class="hd"><div><div class="br">TÂNIA SILVEIRA</div><div class="tg">ESTRATÉGIA &nbsp;/&nbsp; DESENVOLVIMENTO CRIATIVO</div></div><div class="dt">${esc(dataLonga(o.data).toUpperCase())}</div></div>
-  <h3>${esc(o.titulo)}</h3><h4>${esc(o.cliente||'Cliente')}</h4>${o.subtitulo?`<p class="sb">${esc(o.subtitulo)}</p>`:''}
-  <p class="ds">${esc(o.descricao)}</p>
-  <p class="sec">01 &nbsp;/&nbsp; ÂMBITO E INVESTIMENTO</p>
-  <div>${o.linhas.filter(l=>l.d||l.v).map(l=>`<div class="it"><span>${esc(l.d)}</span><b>${esc(euro(num(l.v)))}</b></div>`).join('')}</div>
-  <div class="tot"><div><small>INVESTIMENTO TOTAL SEM IVA</small><big>${esc(euro(t.s))}</big></div><div class="r">IVA (${esc(num(o.iva))}%): ${esc(euro(t.i))}<b>Total com IVA: ${esc(euro(t.t))}</b></div></div>
-  <p class="sec">02 &nbsp;/&nbsp; CONDIÇÕES DE ADJUDICAÇÃO</p>
-  <ul>${o.condicoes.filter(Boolean).map(c=>`<li>• ${esc(condTxt(o,c))}</li>`).join('')}</ul></div>
-  <div class="ft"><b>taniasilveira.pt</b><span>PROPOSTA &nbsp;/&nbsp; ${esc((o.cliente||'').toUpperCase())}</span></div>`;
+  const s=slugOf(cur);
+  $('link').textContent=SITE+s+'/';
+  $('como').textContent='No cPanel, em public_html, cria a pasta orcamentos/'+s+' e carrega lá o ficheiro index.html.';
+  clearTimeout(pvT);pvT=setTimeout(()=>{const f=$('pv'),y=f.contentWindow?f.contentWindow.scrollY:0;const d=f.contentDocument;if(!d)return;d.open();d.write(docHTML(cur));d.close();setTimeout(()=>{try{f.contentWindow.scrollTo(0,y)}catch{}},60)},250);
 }
-function changed(){preview();$('hTitle').textContent=cur.cliente||'Novo orçamento';$('hSub').textContent=cur.num;clearTimeout(timer);setMsg('A guardar…');timer=setTimeout(()=>persist(cur),600)}
+function changed(){preview();head();clearTimeout(timer);setMsg('A guardar…');timer=setTimeout(()=>persist(cur),600)}
 function setMsg(t){$('msg').textContent=t}
 
-const map={fNum:'num',fData:'data',fEstado:'estado',fCliente:'cliente',fTitulo:'titulo',fSub:'subtitulo',fDesc:'descricao',fIva:'iva',fFase:'fase',fNotas:'notas'};
 $('f').addEventListener('input',e=>{
   const el=e.target;if(!cur)return;
-  if(map[el.id])cur[map[el.id]]=el.value;
+  if(el.id==='fSlug'){cur.slug=slugify(el.value)}
+  else if(map[el.id])cur[map[el.id]]=el.value;
   else if(el.dataset.l!=null)cur.linhas[+el.dataset.l][el.dataset.k]=el.value;
   else if(el.dataset.c!=null)cur.condicoes[+el.dataset.c]=el.value;
+  if(el.id==='fCliente')$('fSlug').placeholder=slugify(cur.cliente)||slugify(cur.num);
   changed();
 });
+$('fSlug').addEventListener('change',()=>{$('fSlug').value=cur.slug});
 $('f').addEventListener('submit',e=>e.preventDefault());
 $('f').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b||!cur)return;
@@ -246,73 +350,37 @@ $('addLn').onclick=()=>{cur.linhas.push({d:'',v:''});drawLines();$('lns').lastEl
 $('addCd').onclick=()=>{cur.condicoes.push('');drawConds();$('cds').lastElementChild.querySelector('input').focus()};
 $('novo').onclick=()=>{const o=novo();items.push(o);persist(o);open(o)};
 $('back').onclick=closeEd;
-$('dup').onclick=()=>{const c=JSON.parse(JSON.stringify(cur));delete c.id;delete c.num;delete c.criado;const o=novo(Object.assign(c,{estado:'rascunho',data:hoje(),notas:''}));items.push(o);persist(o);open(o);setMsg('Cópia criada. Estás a editar a cópia.')};
+$('dup').onclick=()=>{const c=JSON.parse(JSON.stringify(cur));['id','num','criado','slug'].forEach(k=>delete c[k]);const o=novo(Object.assign(c,{estado:'rascunho',data:hoje(),notas:''}));items.push(o);persist(o);open(o);setMsg('Cópia criada. Estás a editar a cópia.')};
 $('del').onclick=()=>{$('dlgT').textContent='Apagar o orçamento '+cur.num+(cur.cliente?' · '+cur.cliente:'')+'?';$('dlg').showModal()};
 $('dlgNo').onclick=()=>$('dlg').close();
 $('dlgOk').onclick=()=>{const o=cur;items=items.filter(x=>x.id!==o.id);remove(o);$('dlg').close();closeEd()};
 $('q').oninput=renderList;
 $('chips').onclick=e=>{const b=e.target.closest('button');if(b){filtro=b.dataset.f;renderList()}};
 $('list').onclick=e=>{const b=e.target.closest('.row');if(b){const o=items.find(x=>x.id===b.dataset.id);if(o)open(o)}};
-
-/* ---------- PDF ---------- */
-function buildPdf(o){
-  const {jsPDF}=window.jspdf;const d=new jsPDF({unit:'mm',format:'a4'});
-  const AC=[180,97,47],GR=[107,103,98],INK=[42,40,38],L=20,R=190,W=R-L,t=tot(o);
-  const bg=()=>{d.setFillColor(249,248,246);d.rect(0,0,210,297,'F');d.setFillColor(...AC);d.rect(0,0,210,3.4,'F')};
-  const foot=()=>{d.setDrawColor(217,185,163);d.setLineWidth(.25);d.line(L,284,R,284);d.setFont('helvetica','bold');d.setFontSize(9);d.setTextColor(...AC);d.text('taniasilveira.pt',L,290);d.setFont('helvetica','normal');d.setFontSize(7.5);d.setTextColor(...GR);d.text('PROPOSTA  /  '+(o.cliente||'').toUpperCase(),R,290,{align:'right'})};
-  let y;const need=h=>{if(y+h>278){foot();d.addPage();bg();y=20}};
-  bg();
-  d.setFont('times','normal');d.setFontSize(19);d.setTextColor(...AC);d.text('TÂNIA SILVEIRA',L,19);
-  d.setFont('helvetica','bold');d.setFontSize(6.8);d.setTextColor(...GR);d.text('ESTRATÉGIA  /  DESENVOLVIMENTO CRIATIVO',L,25);
-  d.setFont('helvetica','normal');d.setFontSize(7.5);d.text(dataLonga(o.data).toUpperCase(),R,18,{align:'right'});
-  d.setDrawColor(217,185,163);d.setLineWidth(.25);d.line(L,30,R,30);
-  d.setFont('times','normal');d.setFontSize(30);d.setTextColor(...INK);d.text(o.titulo||'',L,43);
-  d.setFontSize(21);d.setTextColor(...AC);d.text(o.cliente||'',L,53);y=53;
-  if(o.subtitulo){d.setFont('helvetica','normal');d.setFontSize(9.5);d.setTextColor(...GR);y+=8;d.text(o.subtitulo,L,y)}
-  if(o.descricao){d.setFontSize(10);d.setTextColor(...INK);const ls=d.splitTextToSize(o.descricao,W);y+=10;d.text(ls,L,y,{lineHeightFactor:1.6});y+=(ls.length-1)*5.6}
-  y+=16;
-  const sec=s=>{need(14);d.setFont('helvetica','bold');d.setFontSize(9.5);d.setTextColor(...AC);d.text(s,L,y);y+=4};
-  sec('01  /  ÂMBITO E INVESTIMENTO');
-  o.linhas.filter(l=>l.d||l.v).forEach((l,i)=>{
-    const ls=d.splitTextToSize(l.d||'',W-40),h=Math.max(7.6,ls.length*4.6+3);need(h);
-    if(i%2===0){d.setFillColor(239,237,234);d.rect(L,y,W,h,'F')}
-    d.setFont('helvetica','normal');d.setFontSize(9.5);d.setTextColor(...INK);d.text(ls,L+3,y+5);
-    d.setFont('helvetica','bold');d.text(euro(num(l.v)),R-3,y+5,{align:'right'});y+=h});
-  y+=5;need(26);d.setFillColor(230,228,224);d.rect(L,y,W,21,'F');
-  d.setFont('helvetica','bold');d.setFontSize(8);d.setTextColor(...AC);d.text('INVESTIMENTO TOTAL SEM IVA',L+4,y+7);
-  d.setFont('times','normal');d.setFontSize(25);d.text(euro(t.s),L+4,y+17);
-  d.setFont('helvetica','normal');d.setFontSize(8);d.setTextColor(...INK);d.text('IVA ('+num(o.iva)+'%): '+euro(t.i),R-4,y+7,{align:'right'});
-  d.setFont('helvetica','bold');d.setFontSize(10);d.text('Total com IVA: '+euro(t.t),R-4,y+14,{align:'right'});
-  y+=33;sec('02  /  CONDIÇÕES DE ADJUDICAÇÃO');y+=2;
-  d.setFont('helvetica','normal');d.setFontSize(8.8);d.setTextColor(...INK);
-  o.condicoes.filter(Boolean).forEach(c=>{const ls=d.splitTextToSize('• '+condTxt(o,c),W);need(ls.length*5.2);d.text(ls,L,y+1);y+=ls.length*5.2});
-  foot();return d.output('arraybuffer');
-}
-const fname=o=>('Proposta_'+(o.cliente||o.num)).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^\w-]+/g,'_').replace(/_+/g,'_')+'.pdf';
-$('pdf').onclick=async()=>{
-  if(!window.jspdf){setMsg('O gerador de PDF ainda não carregou. Tenta daqui a uns segundos.');return}
-  let buf;try{buf=buildPdf(cur)}catch(e){setMsg('Erro a gerar o PDF.');return}
+$('copiar').onclick=async()=>{try{await navigator.clipboard.writeText('https://'+SITE+slugOf(cur)+'/');setMsg('Link copiado.')}catch{setMsg('Não deu para copiar. Seleciona o link acima.')}};
+$('baixar').onclick=async()=>{
+  const html=docHTML(cur);
   const dl=window.claude?await window.claude.use('downloads'):null;
-  if(dl){try{await dl.save({filename:fname(cur),data:buf});setMsg('PDF descarregado.')}catch(e){setMsg(e&&e.code==='declined'?'Download cancelado.':'Não deu para descarregar aqui. Abre a página no browser do computador.')}}
-  else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([buf],{type:'application/pdf'}));a.download=fname(cur);a.click();setMsg('PDF descarregado.')}
+  if(dl){try{await dl.save({filename:'index.html',data:html});setMsg('Página descarregada. Carrega-a na pasta orcamentos/'+slugOf(cur)+'.')}catch(e){setMsg(e&&e.code==='declined'?'Download cancelado.':'Não deu para descarregar aqui. Abre a central no browser do computador.')}}
+  else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download='index.html';a.click();setMsg('Página descarregada.')}
 };
+window.__docHTML=docHTML;
 
 /* ---------- arranque ---------- */
 items=local.load();renderList();
 (async()=>{
   if(!window.claude)return;
   db=await window.claude.use('db');if(!db)return;
-  const t=setTimeout(()=>{},10000);
   try{
     db.collection('orcamentos').onSnapshot(s=>{
-      clearTimeout(t);if(s.metadata&&s.metadata.fromCache&&!s.docs.length)return;
+      if(s.metadata&&s.metadata.fromCache&&!s.docs.length)return;
       const remoto=s.docs.map(x=>x.data());
       const ids=new Set(remoto.map(x=>x.id));
       const so=items.filter(x=>!ids.has(x.id));
       items=remoto.map(r=>cur&&cur.id===r.id?cur:JSON.parse(JSON.stringify(r))).concat(so);
       so.forEach(o=>persist(o));
       local.save();if(!cur)renderList();
-    },()=>clearTimeout(t));
+    },()=>{});
   }catch{}
 })();
 }
