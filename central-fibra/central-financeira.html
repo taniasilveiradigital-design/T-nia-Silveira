@@ -149,7 +149,7 @@ tr.tot td.fix{background:var(--sunk)}
 
 <script>
 /* Alertas do email (20/11). Os movimentos vivem na base de dados. */
-const DIN={"atualizado":"2026-11-20T12:40","nota":"Na caixa taniasilveira.digital só há recibos de despesas de novembro. Não há nenhum email de venda (SalesPark, Hotmart, transferências) nem faturas tuas emitidas. As entradas lanças tu aqui.","alertas":[{"p":"alta","t":"Fatura duplicada nas Finanças, por anular","s":"A contabilista da Sílvia (Inês Martins) confirmou a 12/11 que a tua fatura não está anulada nem creditada. As Finanças contactaram-te a 13/11. Fala com o teu contabilista e emite a nota de crédito."},{"p":"alta","t":"Pagamento dos anúncios recusado","s":"A 19/11 o Meta só conseguiu cobrar em partes e depois recusou. Os anúncios param até atualizares o cartão."},{"p":"media","t":"Anúncios já gastaram 28,11 € de 17 a 19/11","s":"Sem nenhuma venda registada no email. Antes da Black Week, decide o teto."}]};
+const DIN={"atualizado":"2026-11-20T12:40","nota":"Na caixa taniasilveira.digital só há recibos de despesas de novembro. Não há nenhum email de venda (SalesPark, Hotmart, transferências) nem faturas tuas emitidas. As entradas lanças tu aqui.","alertas":[]};
 
 const CAT_IN=["Método FIBRA","Tafetá 360","Consultoria","Diagnóstico","Lista de Fornecedores","Imersão","Gestão de redes","Mentoria","Outro"];
 const CAT_OUT=["Anúncios","Ferramentas","Formação","Contabilidade","Impostos e Segurança Social","Deslocações","Equipa","Outro"];
@@ -505,7 +505,6 @@ V.impostos=()=>{
   <p class="small">Cada euro que entra, guarda esta percentagem numa conta à parte para IRS e Segurança Social. <b>${CFG.reserva}% é uma estimativa prudente, não é a tua taxa real.</b> A taxa certa depende do teu regime, das despesas e do ano: confirma com o contabilista e muda aqui.</p>
   <label style="max-width:200px" class="small" for="resIn">Guardar (%)</label><input type="number" id="resIn" min="0" max="60" step="1" value="${CFG.reserva}" style="max-width:120px">
  </div>
- <div class="card alert"><div class="lbl">Por resolver</div><p class="small"><b>Fatura duplicada nas Finanças.</b> Continua por anular e as Finanças já te contactaram. É a primeira coisa a fechar com o contabilista.</p></div>
  <div class="card"><div class="lbl">Para o contabilista</div><p class="small">Descarrega os movimentos do ano em CSV (abre no Excel) e manda junto com as faturas.</p><div><button class="btn" type="button" id="csvBtn">Descarregar ${ano} em CSV</button></div></div>`;
 };
 
