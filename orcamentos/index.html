@@ -181,7 +181,7 @@ function docHTML(o){
   const cli=esc(o.cliente||'Cliente');
   let rn=0;const R=()=>String(++rn).padStart(2,'0');
   const vurl=String(o.video||'').trim(),vok=/^https:\/\//.test(vurl),did=(vurl.match(/drive\.google\.com\/file\/d\/([\w-]+)/)||[])[1];
-  const vid=vok?`<section class="s vid"><div class="w cols"><div><p class="eb">Ref. ${R()}</p><h2>${md(o.t0||TX.t0)}</h2>${o.videoTitulo?`<p class="vt">${esc(o.videoTitulo)}</p>`:''}</div><div>${/^data:image\/(jpeg|png|webp);base64,/.test(o.videoImg||'')?`<a class="th" href="${esc(vurl)}" target="_blank" rel="noopener" aria-label="Ver o vídeo"><img src="${o.videoImg}" alt="Imagem do vídeo"><span>▶</span></a>`:''}<a class="vb" href="${esc(vurl)}" target="_blank" rel="noopener">▶&nbsp; Ver o vídeo</a><p class="pl">Ou abre este link: ${esc(vurl)}</p></div></div></section>`:'';
+  const vid=vok?`<section class="s vid"><div class="w cols"><div><p class="eb">Ref. ${R()}</p><h2>${md(o.t0||TX.t0)}</h2>${o.videoTitulo?`<p class="vt">${esc(o.videoTitulo)}</p>`:''}</div><div>${/^data:image\/(jpeg|png|webp);base64,/.test(o.videoImg||'')?`<a class="th" href="${esc(vurl)}" target="_blank" rel="noopener" aria-label="Ver o vídeo"><img src="${o.videoImg}" alt="Imagem do vídeo"><span>▶</span></a>`:`<a class="vb" href="${esc(vurl)}" target="_blank" rel="noopener">▶&nbsp; Ver o vídeo</a>`}<p class="pl">Ou abre este link: ${esc(vurl)}</p></div></div></section>`:'';
   return `<!DOCTYPE html>
 <html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
