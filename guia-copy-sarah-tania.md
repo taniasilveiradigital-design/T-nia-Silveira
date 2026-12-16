@@ -4,6 +4,17 @@ Fonte: o Trello "Plano de Escalada" completo (abril a novembro 2026). São 307 c
 É a base da aplicação **Copy FIBRA**. Tudo o que a app escreve sai daqui.
 
 
+## 0.A Verificação obrigatória (Tânia, 16/12/2026; manda sobre tudo)
+
+Antes de entregar ou guardar qualquer copy, verifica as três. Se falhar uma, não está a cumprir: não se avança, refaz-se.
+
+1. **Sarah:** cumpre o cartão (tema, objetivo e a ordem do que ela pede); ensina a decidir; até 3 linhas por slide; um só CTA e aberto (nunca "comenta A ou B" nem opções 1, 2, 3).
+2. **Vinci:** gancho com identificação, tensão, especificidade e curiosidade; um caso real como prova (nunca inventado); uma ideia por slide ou parte; mostrar sem vender; fecho com "Resultado?" e um só pedido.
+3. **História:** personagem (marca de moda ou empresa que produz) com o problema do cartão → encontra a Tânia como guia (10 anos de chão de fábrica) → recebe um plano → é convidada a agir → sucesso e o fracasso que evita. Título para qualquer pessoa perceber à primeira.
+
+Em "Porque está assim", escrever a verificação das três, ponto por ponto.
+Se a Tânia pedir uma alteração que faz falhar uma das três, não se aplica em silêncio: diz-se claramente o que deixa de cumprir e porquê, antes de guardar.
+
 ## 0. Linha de 2027 (manda sobre o resto deste guia)
 
 - Público: empresários, homens e mulheres: empresas do mercado têxtil que produzem (confeções, fábricas e outras empresas de produção, com ou sem marca própria) e marcas de moda que já vendem (Tânia, 3 de dezembro: o cliente dela não é só quem tem uma marca de moda; são empresas que produzem). Nos textos, nomear sempre as duas: "marcas e empresas que produzem", "confeções e fábricas"; nunca "fábricas com marca própria" como se só essas contassem. Acabou a comunicação para "Mulheres de Fibra" (Tânia, 26 de novembro): nunca "Mulher de Fibra", "mulheres", "donas de marca", "juntas", "sozinha". Usa "empresários", "quem tem uma marca", "a tua marca", "o teu negócio", "a tua empresa", "os meus clientes" (masculino genérico) ou formas neutras. Fala também para as empresas (confeções e fábricas), não só para as marcas.
