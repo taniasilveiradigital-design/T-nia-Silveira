@@ -235,7 +235,7 @@ const AREAS=[
  {g:"Painel",plain:true,items:[["hoje","Hoje"],["agenda","Agenda"]]},
  {g:"Clientes",plain:true,items:[["clientes","Clientes"],["leads","Leads"]]},
  {g:"Negócio",items:[["servicos","Serviços e preços"],["empresa","Empresa e processos"],["analise","Análise do negócio"]]},
- {g:"Finanças",items:[["dinheiro","Central Financeira"],["radarfin","Radar das finanças"]]},
+ {g:"Finanças",items:[["dinheiro","Central Financeira"],["orcamentos","Orçamentos"],["radarfin","Radar das finanças"]]},
  {g:"Comunicação",items:[["site","Site"],["instagram","Instagram"],["facebook","Facebook"],["linkedin","LinkedIn"],["youtube","YouTube"],["newsletter","Newsletter"]]},
  {g:"Conteúdo",items:[["copy","Central de conteúdo"],["analisecont","Análise do conteúdo"],["ideias","Ideias"]]},
  {g:"Email",items:[["mail","Central de email"]]},
@@ -457,7 +457,7 @@ const SETORES=[
  {id:"agenda",n:"Agenda",d:"Os teus calendários todos, por mês.",ext:[]},
  {id:"mail",n:"Mail",d:"O que pede resposta na caixa de entrada.",ext:[]},
  {id:"clientes",n:"Clientes",d:"Quem está, o próximo passo e as provas.",ext:[["Estúdio Susana Nicau","https://claude.ai/artifact/33hgtAGer6fUpYehJWtEUd"],["SAL Identidade Visual","https://claude.ai/artifact/Bb8i5Q38S9KDzcxEq5wB4Y"],["Estúdio Traços D'Amor","https://claude.ai/artifact/D3MiggwcKrr8yggsoKk3vz"]]},
- {id:"dinheiro",n:"Finanças",d:"Entradas, saídas, meta e alertas.",ext:[["Central Financeira","https://claude.ai/artifact/XeX4CmdQoy65qHQTBo64oe"],["Quanto sobra da tua peça","https://claude.ai/artifact/3m9FqXM9NigsuysBX97Ydy"]],falta:"Aqui só estão os recibos do email. As contas completas estão na Central Financeira."},
+ {id:"dinheiro",n:"Finanças",d:"Entradas, saídas, meta e alertas.",ext:[["Central Financeira","https://claude.ai/artifact/XeX4CmdQoy65qHQTBo64oe"],["Central de orçamentos","https://claude.ai/artifact/4zfUK7HiuzM3HAjyHKy5KJ"],["Quanto sobra da tua peça","https://claude.ai/artifact/3m9FqXM9NigsuysBX97Ydy"]],falta:"Aqui só estão os recibos do email. As contas completas estão na Central Financeira."},
  {id:"copy",n:"Copy",d:"A semana de conteúdo e as regras da voz.",ext:[["Copy FIBRA","https://claude.ai/artifact/MdsQ4oaNDMD5kuwoVazL4w"],["Central Instagram","https://claude.ai/artifact/SziUj8A8HFNVpQnUd1HALP"],["Central de Stories","https://claude.ai/artifact/F1aKHAfTENAseyiSah8ghb"]]},
  {id:"analise",n:"Análise do negócio",d:"Onde estás, o que está mal e para onde vais.",ext:[["Plano 2027 · 200 mil €","https://claude.ai/artifact/9Kc3gxgFrUJRqRrsiEnmYF"],["Plano para o banco","https://claude.ai/artifact/2oGAhFE19xs73rpZmT69L4"],["Raio-X do negócio","https://claude.ai/artifact/WkkcEyShWZcH4qay1vCe3r"],["IA para a Têxtil e Moda","https://claude.ai/artifact/K2ikEXfV7ceqUXCFW6zzVv"],["Vision Board 2027","https://claude.ai/artifact/DUmMzMr3Jra5acTZ1P9Hs5"]]},
  {id:"site",n:"Site",d:"taniasilveira.pt, portal e páginas de venda.",ext:[["taniasilveira.pt","https://taniasilveira.pt"],["Nova estrutura do site","https://claude.ai/artifact/3MKZTvvDVHMVxKvVD87Q7Z"]]},
@@ -749,6 +749,7 @@ const CENTRAIS=[
   ["Central Financeira","Banco de janeiro a outubro, negócio e pessoal, clientes, a receber, despesas fixas, meta e impostos.","https://claude.ai/artifact/XeX4CmdQoy65qHQTBo64oe","26/11"],
   ["Central de Negócios","Os negócios LDS, Emporium e SAL: empresa, pessoas, projetos, finanças.","https://claude.ai/artifact/XUTfMouBa8aSKUiAQg9S1c","14/10"],
   ["Central de Empresa e Processos","Ficha da atividade, prazos fiscais, documentos e renovações, e os processos passo a passo.","https://claude.ai/artifact/MDfYhHKdFW39TZysqSv15o","09/12"],
+  ["Central de orçamentos","Propostas do rascunho à adjudicação: estado, valores, IVA, condições e a página que o cliente recebe.","https://claude.ai/artifact/4zfUK7HiuzM3HAjyHKy5KJ","16/12"],
   ["Radar das Finanças","Alertas do dinheiro, calendário fiscal de 12 meses, notícias do OE2027 e o que fazer este mês.","https://claude.ai/artifact/AFuH47VDXrBXnUfrNSZLdb","09/12"],
   ["Plano 2027 · 200 mil €","O que fazer mês a mês para faturar 200 mil € em 2027, com o real de cada mês.","https://claude.ai/artifact/9Kc3gxgFrUJRqRrsiEnmYF","09/12"],
   ["Análise de mercado 2027","Têxtil, moda, IA e concorrência em 2027, com fontes.","https://claude.ai/artifact/4dWzVwPTKFZ4YTSP237s92","09/12"],
@@ -778,6 +779,8 @@ const CENTRAIS=[
   ["Tânia Silveira 2027","A linha de 2027.","https://claude.ai/artifact/RyyFyBv8cyWcLB4zv9cHYQ","19/11"]]},
  {g:"AudioSync",l:[
   ["AudioSync Eventos Corporativos","A página de eventos corporativos.","https://claude.ai/artifact/Pka2Ne2ZAXyaLFfa5QcBx6","30/11"],
+  ["Central de Prospeção AudioSync","Empresas de eventos a contactar e o estado de cada uma.","https://claude.ai/artifact/MmrtWBgjyAo5UDcomVRfYC","09/12"],
+  ["Audiosync Som e Luz","O site da AudioSync.","https://claude.ai/artifact/FWnEZWtjcERaChEt5FWxiD","09/12"],
   ["Eventos corporativos em Portugal 2027–2028","O calendário de eventos para prospeção.","https://claude.ai/artifact/J7rDk2f6SSku2qKCkFQgrQ","07/12"],
   ["AudioSync Grelha Instagram","A grelha do Instagram da AudioSync.","https://claude.ai/artifact/SPVxyNE9vjRYgFiLrgxPMu","30/11"],
   ["AudioSync Manual de Marca","O manual de marca da AudioSync.","https://claude.ai/artifact/8KV6ZFNUGtD4P88E8UqGNV","26/11"]]}
@@ -860,6 +863,7 @@ V.leads=()=>head("leads","As pessoas e marcas que vais contactar, quando falaste
  <div class="card"><div class="lbl">De onde vêm as leads agora</div><ul class="clean"><li>Os contactos que o Radar Têxtil propõe todas as semanas (pessoas e entidades tiradas das notícias).</li><li>Os eventos do setor: Fórum da ATP, MODAPORTUGAL, feiras.</li><li>Quem comenta DIAGNÓSTICO no Instagram.</li></ul></div>`;
 V.empresa=()=>head("empresa","A tua empresa e os teus processos: como fazes cada coisa, passo a passo.")+emCriacao("empresa")+`
  <div class="card"><div class="lbl">Processo que já existe: Método FIBRA</div><ul class="clean"><li><b>Fase 1 · sessões 1–2:</b> diagnóstico e fundação.</li><li><b>Fase 2 · sessões 3, 5, 7:</b> produto e método.</li><li><b>Fase 3 · sessões 4, 6, 8:</b> posicionamento e comunicação.</li><li><b>Fase 4 · sessões 9–11 e fecho:</b> consolidação e escala.</li></ul></div>`;
+V.orcamentos=()=>head("orcamentos","As tuas propostas, do rascunho à adjudicação.")+`<div class="tp-centrais">${centralCard(["Central de orçamentos","Lista de propostas com estado (rascunho, enviado, aceite, recusado), totais em aberto e aceites, taxa de aceitação, e a página da proposta pronta a pôr no site.",A+"4zfUK7HiuzM3HAjyHKy5KJ","16/12"])}</div>`;
 V.radarfin=()=>head("radarfin","O que pode mexer no teu dinheiro: prazos fiscais, pagamentos, faturas e alertas.")+`
  ${(DIN&&DIN.alertas||[]).length?`<div class="card alert"><div class="lbl">Alertas de hoje</div><div class="list">${DIN.alertas.map(a=>`<div class="row"><span class="t">${esc(a.t)}</span><span class="pill ${a.p==="alta"?"bad":"warn"}">${a.p==="alta"?"Urgente":"A ver"}</span><span class="s">${esc(a.s)}</span></div>`).join("")}</div></div>`:""}`+emCriacao("radarfin");
 const CANAIS={
