@@ -97,6 +97,9 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
       <label for="fCliente">Cliente</label><input id="fCliente" placeholder="Nome do cliente ou da marca">
       <label for="fTitulo">Título do documento</label><input id="fTitulo">
       <label for="fSub">Projeto</label><input id="fSub" placeholder="O que vais fazer, numa linha">
+      <label for="fVideo">Link do vídeo (Google Drive)</label><input id="fVideo" type="url" placeholder="https://drive.google.com/file/d/…/view">
+      <label for="fVidT">Legenda do vídeo</label><input id="fVidT" placeholder="Nome da música · versão de trabalho">
+      <p class="hint">No Drive, partilha o vídeo com «Qualquer pessoa com o link», senão o cliente não o vê.</p>
       <label for="fDesc">Descrição</label><textarea id="fDesc" rows="5"></textarea>
       <label>Âmbito e investimento (sem IVA)</label>
       <div id="lns"></div>
@@ -167,7 +170,7 @@ const tot=o=>{const s=sub(o),i=s*(num(o.iva)/100);return {s,i,t:s+i,f:s*(num(o.f
 const condTxt=(o,c)=>String(c).replace(/\{fase\}/g,euro(tot(o).f));
 const slugify=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const slugOf=o=>o.slug||slugify(o.cliente)||slugify(o.num);
-const TX={assinatura:'Estratégia para moda e têxtil',frase:'Feito com critério. Sem atalhos.',t1:'O *projeto*',t2:'O que está *incluído*',t4:'*Condições* de adjudicação',t5:'Próximo *passo*'};
+const TX={assinatura:'Estratégia para moda e têxtil',frase:'Feito com critério. Sem atalhos.',t1:'O *projeto*',t2:'O que está *incluído*',t4:'*Condições* de adjudicação',t5:'Próximo *passo*',t0:'A primeira *música*'};
 const fill=o=>Object.assign({validade:'',proximo:PROX,slug:'',seguintes:[]},TX,o);
 const md=s=>esc(s).replace(/\*([^*]+)\*/g,'<em>$1</em>');
 
@@ -175,6 +178,9 @@ const md=s=>esc(s).replace(/\*([^*]+)\*/g,'<em>$1</em>');
 function docHTML(o){
   const t=tot(o),L=(o.linhas||[]).filter(l=>l.d||l.v),C=(o.condicoes||[]).filter(Boolean);
   const cli=esc(o.cliente||'Cliente');
+  let rn=0;const R=()=>String(++rn).padStart(2,'0');
+  const vurl=String(o.video||'').trim(),vok=/^https:\/\//.test(vurl),did=(vurl.match(/drive\.google\.com\/file\/d\/([\w-]+)/)||[])[1];
+  const vid=vok?`<section class="s vid"><div class="w cols"><div><p class="eb">Ref. ${R()}</p><h2>${md(o.t0||TX.t0)}</h2>${o.videoTitulo?`<p class="vt">${esc(o.videoTitulo)}</p>`:''}</div><div>${did?`<div class="fr"><iframe src="https://drive.google.com/file/d/${did}/preview" allow="autoplay; fullscreen" allowfullscreen title="Vídeo"></iframe></div>`:''}<a class="vb" href="${esc(vurl)}" target="_blank" rel="noopener">Ver o vídeo</a><p class="pl">${esc(vurl)}</p></div></div></section>`:'';
   return `<!DOCTYPE html>
 <html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
@@ -208,6 +214,10 @@ nav .ref{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#cdb8
 .tag p span{color:var(--mute);font-size:17px}
 .tag .ct{font-family:var(--sans);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-top:14px}
 .tag i{display:block;font-family:var(--serif);font-size:15px;color:var(--mute);margin-top:4px}
+.fr{position:relative;aspect-ratio:16/9;background:#2b1c16;box-shadow:0 18px 40px rgba(43,28,22,.25)}.fr iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vt{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--mute);margin:14px 0 0}
+.vb{display:inline-block;margin-top:18px;font:600 12px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#fff;background:var(--terra);padding:14px 22px;border-radius:3px;text-decoration:none}
+.pl{display:none}
 .stitch{height:0;border-top:2px dashed var(--terraL);opacity:.7;width:40%;margin:0}
 section.s{padding-block:76px}
 section.s+section.s{border-top:1px solid var(--linha)}
@@ -247,7 +257,7 @@ nav .w{padding-block:9mm 6mm}.hero .w{padding-block:12mm 14mm;gap:10mm}.hero h1{
 section.s{padding-block:10mm}.desc{font-size:18px}.cols{grid-template-columns:48mm minmax(0,1fr);gap:8mm}.cols h2{font-size:30px}
 ol li{padding:2.6mm 0}ol b{font-size:16px}.inv .w{padding-block:10mm}.big{font-size:60px}.sum div{padding:2.4mm 0}.sum div:last-child{font-size:20px}
 ul li{padding:2.2mm 0 2.2mm 10mm}.next .tx{font-size:14px;margin-bottom:5mm}.fmt{margin-bottom:6mm;gap:4mm}.fmt div{padding:4mm 5mm}.fmt b{font-size:18px}.fmt span{font-size:12.5px}.fmt .pr{font-size:21px;margin-bottom:2mm}.sig{font-size:44px}
-.inv{break-inside:avoid}.next .sig,.next .tx{break-inside:avoid;break-after:avoid}section.s{padding-block:8mm}footer button{display:none}}
+.inv{break-inside:avoid}.next .sig,.next .tx{break-inside:avoid;break-after:avoid}section.s{padding-block:6mm}.vt{font-size:14px;margin-top:2mm}.hero .w{padding-block:9mm 10mm}.desc{font-size:16px}.inv .w{padding-block:7mm}footer button{display:none}.fr,.vb{display:none}.pl{display:block;font-size:12px;overflow-wrap:anywhere;color:var(--terra);margin:0}}
 </style></head>
 <body>
 <header class="dark">
@@ -263,16 +273,17 @@ ul li{padding:2.2mm 0 2.2mm 10mm}.next .tx{font-size:14px;margin-bottom:5mm}.fmt
 </div></div>
 </header>
 <hr class="stitch">
+${vid}
 <main>
-${o.descricao?`<section class="s"><div class="w cols"><div><p class="eb">Ref. 01</p><h2>${md(o.t1||TX.t1)}</h2></div><p class="desc">${esc(o.descricao)}</p></div></section>`:''}
-<section class="s"><div class="w cols"><div><p class="eb">Ref. 02</p><h2>${md(o.t2||TX.t2)}</h2></div>
+${o.descricao?`<section class="s"><div class="w cols"><div><p class="eb">Ref. ${R()}</p><h2>${md(o.t1||TX.t1)}</h2></div><p class="desc">${esc(o.descricao)}</p></div></section>`:''}
+<section class="s"><div class="w cols"><div><p class="eb">Ref. ${R()}</p><h2>${md(o.t2||TX.t2)}</h2></div>
 <ol>${L.map(l=>`<li><span>${esc(l.d)}</span><b>${esc(euro(num(l.v)))}</b></li>`).join('')}</ol></div></section>
 <section class="inv dark"><div class="w">
-  <div><p class="eb">Ref. 03 · Investimento</p><div class="big">${esc(euro(t.s))}</div><p>Total sem IVA</p></div>
+  <div><p class="eb">Ref. ${R()} · Investimento</p><div class="big">${esc(euro(t.s))}</div><p>Total sem IVA</p></div>
   <div class="sum"><div><span>Subtotal</span><span>${esc(euro(t.s))}</span></div><div><span>IVA (${esc(num(o.iva))}%)</span><span>${esc(euro(t.i))}</span></div><div><span>Total com IVA</span><span>${esc(euro(t.t))}</span></div></div>
 </div></section>
-${C.length?`<section class="s"><div class="w cols"><div><p class="eb">Ref. 04</p><h2>${md(o.t4||TX.t4)}</h2></div><ul>${C.map(c=>`<li>${esc(condTxt(o,c))}</li>`).join('')}</ul></div></section>`:''}
-<section class="s next"><div class="w cols"><div><p class="eb">Ref. 05</p><h2>${md(o.t5||TX.t5)}</h2></div>
+${C.length?`<section class="s"><div class="w cols"><div><p class="eb">Ref. ${R()}</p><h2>${md(o.t4||TX.t4)}</h2></div><ul>${C.map(c=>`<li>${esc(condTxt(o,c))}</li>`).join('')}</ul></div></section>`:''}
+<section class="s next"><div class="w cols"><div><p class="eb">Ref. ${R()}</p><h2>${md(o.t5||TX.t5)}</h2></div>
 <div>${(o.seguintes||[]).filter(Boolean).length?`<div class="fmt">${o.seguintes.filter(Boolean).map(x=>{let pr='';const k=x.lastIndexOf('|');if(k>0){pr=x.slice(k+1).trim();x=x.slice(0,k).trim()}const i=x.indexOf(':');const P=pr?`<em class="pr">${esc(pr)}</em>`:'';return i>0?`<div><b>${esc(x.slice(0,i))}</b>${P}<span>${esc(x.slice(i+1).trim())}</span></div>`:`<div>${P}<span>${esc(x)}</span></div>`}).join('')}</div>`:''}${o.proximo?`<p class="tx">${esc(o.proximo)}</p>`:''}<div class="sig">Tânia Silveira</div><p>${esc(o.assinatura||TX.assinatura)}</p></div></div></section>
 </main>
 <footer class="dark"><div class="w"><a href="https://taniasilveira.pt">taniasilveira.pt</a><span>Guimarães · Portugal</span><button type="button" onclick="window.print()">Guardar em PDF</button></div></footer>
@@ -328,7 +339,7 @@ function renderList(){
 }
 
 /* ---------- editor ---------- */
-const map={fNum:'num',fData:'data',fEstado:'estado',fCliente:'cliente',fTitulo:'titulo',fSub:'subtitulo',fDesc:'descricao',fIva:'iva',fFase:'fase',fVal:'validade',fProx:'proximo',fSlug:'slug',fNotas:'notas',fAss:'assinatura',fFr:'frase',fT1:'t1',fT2:'t2',fT4:'t4',fT5:'t5'};
+const map={fNum:'num',fData:'data',fEstado:'estado',fCliente:'cliente',fTitulo:'titulo',fSub:'subtitulo',fDesc:'descricao',fIva:'iva',fFase:'fase',fVal:'validade',fProx:'proximo',fSlug:'slug',fNotas:'notas',fAss:'assinatura',fFr:'frase',fT1:'t1',fT2:'t2',fT4:'t4',fT5:'t5',fVideo:'video',fVidT:'videoTitulo'};
 function head(){$('hTitle').textContent=cur.cliente||'Novo orçamento';$('hSub').textContent=cur.num+' · '+(ESTADOS[cur.estado]||'')}
 function open(o){
   cur=fill(o);items[items.indexOf(o)]=cur;
