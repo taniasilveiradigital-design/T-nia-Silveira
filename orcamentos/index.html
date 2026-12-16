@@ -98,6 +98,7 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
       <label for="fTitulo">Título do documento</label><input id="fTitulo">
       <label for="fSub">Projeto</label><input id="fSub" placeholder="O que vais fazer, numa linha">
       <label for="fVideo">Link do vídeo (Google Drive)</label><input id="fVideo" type="url" placeholder="https://drive.google.com/file/d/…/view">
+      <label for="fImg">Imagem do vídeo (aparece por cima do botão)</label><input id="fImg" type="file" accept="image/*"><div id="imgBox" class="hint"></div>
       <label for="fVidT">Legenda do vídeo</label><input id="fVidT" placeholder="Nome da música · versão de trabalho">
       <p class="hint">No Drive, partilha o vídeo com «Qualquer pessoa com o link», senão o cliente não o vê.</p>
       <label for="fDesc">Descrição</label><textarea id="fDesc" rows="5"></textarea>
@@ -180,7 +181,7 @@ function docHTML(o){
   const cli=esc(o.cliente||'Cliente');
   let rn=0;const R=()=>String(++rn).padStart(2,'0');
   const vurl=String(o.video||'').trim(),vok=/^https:\/\//.test(vurl),did=(vurl.match(/drive\.google\.com\/file\/d\/([\w-]+)/)||[])[1];
-  const vid=vok?`<section class="s vid"><div class="w cols"><div><p class="eb">Ref. ${R()}</p><h2>${md(o.t0||TX.t0)}</h2>${o.videoTitulo?`<p class="vt">${esc(o.videoTitulo)}</p>`:''}</div><div><a class="vb" href="${esc(vurl)}" target="_blank" rel="noopener">▶&nbsp; Ver o vídeo</a><p class="pl">Ou abre este link: ${esc(vurl)}</p></div></div></section>`:'';
+  const vid=vok?`<section class="s vid"><div class="w cols"><div><p class="eb">Ref. ${R()}</p><h2>${md(o.t0||TX.t0)}</h2>${o.videoTitulo?`<p class="vt">${esc(o.videoTitulo)}</p>`:''}</div><div>${/^data:image\/(jpeg|png|webp);base64,/.test(o.videoImg||'')?`<a class="th" href="${esc(vurl)}" target="_blank" rel="noopener" aria-label="Ver o vídeo"><img src="${o.videoImg}" alt="Imagem do vídeo"><span>▶</span></a>`:''}<a class="vb" href="${esc(vurl)}" target="_blank" rel="noopener">▶&nbsp; Ver o vídeo</a><p class="pl">Ou abre este link: ${esc(vurl)}</p></div></div></section>`:'';
   return `<!DOCTYPE html>
 <html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
@@ -217,6 +218,11 @@ nav .ref{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#cdb8
 .fr{position:relative;aspect-ratio:16/9;background:#2b1c16;box-shadow:0 18px 40px rgba(43,28,22,.25)}.fr iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .vt{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--mute);margin:14px 0 0}
 .vid .cols>div:last-child{align-self:center}
+.th{position:relative;display:block;aspect-ratio:16/9;margin-bottom:20px;overflow:hidden;background:var(--cafe);box-shadow:0 18px 40px rgba(43,28,22,.25)}
+.th img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.th:hover img{transform:scale(1.03)}
+.th span{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:rgba(43,28,22,.72);color:#f4e9df;display:grid;place-items:center;font-size:28px;padding-left:6px;border:1px solid rgba(244,233,223,.5)}
+@media(prefers-reduced-motion:reduce){.th img{transition:none}}
 .vb{display:inline-block;font:600 14px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#fff;background:var(--terra);padding:20px 34px;border-radius:3px;text-decoration:none}
 .vb:hover{background:#9c5a37}.vb:focus-visible{outline:2px solid var(--cafe);outline-offset:3px}
 .pl{display:none}
@@ -259,7 +265,7 @@ nav .w{padding-block:9mm 6mm}.hero .w{padding-block:12mm 14mm;gap:10mm}.hero h1{
 section.s{padding-block:10mm}.desc{font-size:18px}.cols{grid-template-columns:48mm minmax(0,1fr);gap:8mm}.cols h2{font-size:30px}
 ol li{padding:2.6mm 0}ol b{font-size:16px}.inv .w{padding-block:10mm}.big{font-size:60px}.sum div{padding:2.4mm 0}.sum div:last-child{font-size:20px}
 ul li{padding:2.2mm 0 2.2mm 10mm}.next .tx{font-size:14px;margin-bottom:5mm}.fmt{margin-bottom:6mm;gap:4mm}.fmt div{padding:4mm 5mm}.fmt b{font-size:18px}.fmt span{font-size:12.5px}.fmt .pr{font-size:21px;margin-bottom:2mm}.sig{font-size:44px}
-.inv{break-inside:avoid}.next .sig,.next .tx{break-inside:avoid;break-after:avoid}section.s{padding-block:6mm}.vt{font-size:14px;margin-top:2mm}.hero .w{padding-block:9mm 10mm}.desc{font-size:16px}.inv .w{padding-block:7mm}footer button{display:none}.vb{margin-top:0;padding:10px 18px}.pl{display:block;font-size:10px;overflow-wrap:anywhere;color:var(--mute);margin:3mm 0 0}}
+.inv{break-inside:avoid}.next .sig,.next .tx{break-inside:avoid;break-after:avoid}section.s{padding-block:6mm}.vt{font-size:14px;margin-top:2mm}.hero .w{padding-block:9mm 10mm}.desc{font-size:16px}.inv .w{padding-block:7mm}footer button{display:none}.vb{margin-top:0;padding:10px 18px}.th{max-width:120mm;margin-bottom:4mm;box-shadow:none}.th span{width:50px;height:50px;margin:-25px 0 0 -25px;font-size:18px}.pl{display:block;font-size:10px;overflow-wrap:anywhere;color:var(--mute);margin:3mm 0 0}}
 </style></head>
 <body>
 <header class="dark">
@@ -348,7 +354,7 @@ function open(o){
   $('vList').hidden=true;$('vEd').hidden=false;$('back').hidden=false;$('novo').hidden=true;
   for(const k in map)$(k).value=cur[map[k]]??'';
   $('fSlug').placeholder=slugOf(Object.assign({},cur,{slug:''}));
-  head();drawLines();drawConds();drawSegs();preview();setMsg('');window.scrollTo(0,0);
+  head();drawLines();drawConds();drawSegs();drawImg();preview();setMsg('');window.scrollTo(0,0);
 }
 function closeEd(){cur=null;$('vList').hidden=false;$('vEd').hidden=true;$('back').hidden=true;$('novo').hidden=false;$('hTitle').innerHTML='Central de <em>orçamentos</em>';$('hSub').textContent='Do rascunho à adjudicação.';renderList()}
 function drawLines(){$('lns').innerHTML=cur.linhas.map((l,i)=>`<div class="ln"><input data-l="${i}" data-k="d" value="${esc(l.d)}" placeholder="Descrição" aria-label="Descrição da linha ${i+1}"><input data-l="${i}" data-k="v" value="${esc(l.v)}" inputmode="decimal" placeholder="0,00" aria-label="Valor da linha ${i+1}"><button type="button" data-rl="${i}" aria-label="Apagar linha">✕</button></div>`).join('')}
@@ -362,7 +368,7 @@ function preview(){
   clearTimeout(pvT);pvT=setTimeout(()=>{const f=$('pv'),y=f.contentWindow?f.contentWindow.scrollY:0;const d=f.contentDocument;if(!d)return;d.open();d.write(docHTML(cur));d.close();setTimeout(()=>{try{f.contentWindow.scrollTo(0,y)}catch{}},60)},250);
 }
 function changed(){dirty=true;preview();head();clearTimeout(timer);setMsg('A guardar…');timer=setTimeout(async()=>{await persist(cur);dirty=false},600)}
-function refresh(r){cur=fill(JSON.parse(JSON.stringify(r)));for(const k in map)$(k).value=cur[map[k]]??'';head();drawLines();drawConds();drawSegs();preview()}
+function refresh(r){cur=fill(JSON.parse(JSON.stringify(r)));for(const k in map)$(k).value=cur[map[k]]??'';head();drawLines();drawConds();drawSegs();drawImg();preview()}
 function setMsg(t){$('msg').textContent=t}
 
 $('f').addEventListener('input',e=>{
@@ -395,6 +401,9 @@ $('dlgOk').onclick=()=>{const o=cur;items=items.filter(x=>x.id!==o.id);remove(o)
 $('q').oninput=renderList;
 $('chips').onclick=e=>{const b=e.target.closest('button');if(b){filtro=b.dataset.f;renderList()}};
 $('list').onclick=e=>{const b=e.target.closest('.row');if(b){const o=items.find(x=>x.id===b.dataset.id);if(o)open(o)}};
+function drawImg(){$('imgBox').innerHTML=cur.videoImg?'<img src="'+cur.videoImg+'" alt="" style="max-width:100%;margin-top:6px;border-radius:4px"><br><button type="button" id="rmImg" class="ghost" style="min-height:36px;padding:0">Tirar imagem</button>':''}
+$('fImg').onchange=e=>{const f=e.target.files[0];if(!f||!cur)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const W=Math.min(1280,im.width),H=Math.round(im.height*W/im.width),c=document.createElement('canvas');c.width=W;c.height=H;c.getContext('2d').drawImage(im,0,0,W,H);cur.videoImg=c.toDataURL('image/jpeg',.8);e.target.value='';drawImg();changed()};im.src=r.result};r.readAsDataURL(f)};
+$('imgBox').onclick=e=>{if(e.target.id==='rmImg'){cur.videoImg='';drawImg();changed()}};
 $('copiar').onclick=async()=>{try{await navigator.clipboard.writeText('https://'+SITE+slugOf(cur)+'/');setMsg('Link copiado.')}catch{setMsg('Não deu para copiar. Seleciona o link acima.')}};
 $('baixar').onclick=async()=>{
   const html=docHTML(cur);
