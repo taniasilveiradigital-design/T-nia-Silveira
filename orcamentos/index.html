@@ -160,7 +160,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ESTADOS={rascunho:'Rascunho',enviado:'Enviado',aceite:'Aceite',recusado:'Recusado'};
 const MESES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
-const KEY='central-orcamentos-v1', SITE='taniasilveira.pt/orcamentos/';
+const KEY='central-orcamentos-v1', SITE='taniasilveira.pt/orcamento/';
 const PROX='Para avançar, confirma a adjudicação em resposta a esta proposta. O trabalho arranca com o pagamento da primeira fase.';
 const euro=n=>{n=Math.round((+n||0)*100)/100;const neg=n<0;n=Math.abs(n);let [i,d]=n.toFixed(2).split('.');i=i.replace(/\B(?=(\d{3})+(?!\d))/g,'.');return (neg?'-':'')+i+','+d+' €'};
 const hoje=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -364,7 +364,7 @@ let pvT=null;
 function preview(){
   const s=slugOf(cur);
   $('link').textContent=SITE+s+'/';
-  $('como').textContent='No cPanel, em public_html, cria a pasta orcamentos/'+s+' e carrega lá o ficheiro index.html.';
+  $('como').textContent='No cPanel, em public_html, cria a pasta orcamento/'+s+' e carrega lá o ficheiro index.html.';
   clearTimeout(pvT);pvT=setTimeout(()=>{const f=$('pv'),y=f.contentWindow?f.contentWindow.scrollY:0;const d=f.contentDocument;if(!d)return;d.open();d.write(docHTML(cur));d.close();setTimeout(()=>{try{f.contentWindow.scrollTo(0,y)}catch{}},60)},250);
 }
 function changed(){dirty=true;preview();head();clearTimeout(timer);setMsg('A guardar…');timer=setTimeout(async()=>{await persist(cur);dirty=false},600)}
@@ -408,7 +408,7 @@ $('copiar').onclick=async()=>{try{await navigator.clipboard.writeText('https://'
 $('baixar').onclick=async()=>{
   const html=docHTML(cur);
   const dl=window.claude?await window.claude.use('downloads'):null;
-  if(dl){try{await dl.save({filename:'index.html',data:html});setMsg('Página descarregada. Carrega-a na pasta orcamentos/'+slugOf(cur)+'.')}catch(e){setMsg(e&&e.code==='declined'?'Download cancelado.':'Não deu para descarregar aqui. Abre a central no browser do computador.')}}
+  if(dl){try{await dl.save({filename:'index.html',data:html});setMsg('Página descarregada. Carrega-a na pasta orcamento/'+slugOf(cur)+'.')}catch(e){setMsg(e&&e.code==='declined'?'Download cancelado.':'Não deu para descarregar aqui. Abre a central no browser do computador.')}}
   else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download='index.html';a.click();setMsg('Página descarregada.')}
 };
 window.__docHTML=docHTML;
