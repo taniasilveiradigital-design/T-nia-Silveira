@@ -235,7 +235,7 @@ V.resumo=()=>{
  const pct=(v,T)=>T?Math.round(v/T*100):0;
  const barras=(L,T,cor,max=8)=>L.slice(0,max).map(q=>`<div class="cat-row"><span>${esc(q.k)} <span class="muted small">${q.n}× · ${pct(q.t,T)}%</span></span><b class="num">${eur2(q.t)}</b><div class="bar"><i style="width:${pct(q.t,T)}%;background:${cor}"></i></div></div>`).join("")||`<p class="small muted">Nada em ${mn}.</p>`;
  /* clientes */
- const fichas=[...CLI].filter(c=>c.chave).sort((a,b)=>(+a.ordem||99)-(+b.ordem||99));
+ const fichas=[...CLI].filter(c=>c.chave&&c.estado!=="Lead").sort((a,b)=>(+a.ordem||99)-(+b.ordem||99));
  const pagos=k=>ALL.filter(m=>m.tipo==="Entrada"&&clienteDe(m)===k);
  const linhaCli=c=>{const ps=pagos(c.chave), pm=ps.filter(m=>String(m.data).startsWith(MES)), ult=ps.sort((a,b)=>String(b.data).localeCompare(String(a.data)))[0];
   const tAno=ps.filter(m=>String(m.data).startsWith(MES.slice(0,4))).reduce((a,m)=>a+(+m.valor||0),0);
@@ -349,7 +349,7 @@ V.clientes=()=>{
  const soltos=Object.keys(pag).filter(k=>!chaves.has(k));
  const totAno=k=>(pag[k]||[]).filter(m=>String(m.data).startsWith(ano)).reduce((a,m)=>a+(+m.valor||0),0);
  const tt=[...chaves,...soltos].reduce((a,k)=>a+totAno(k),0)||1;
- const EST={"Ativa":"ok","A sair":"warn","Saiu":"bad","Concluída":"","Antiga":""};
+ const EST={"Ativa":"ok","A sair":"warn","Saiu":"bad","Concluída":"","Antiga":"","Lead":""};
  const form=(c)=>`<form class="add" id="cliForm" data-id="${esc(c.id||"")}">
    <label class="wide">Nome<input id="cN" name="nome" required value="${esc(c.nome||"")}"></label>
    <label class="wide">Marca<input id="cM" name="marca" value="${esc(c.marca||"")}"></label>
@@ -393,7 +393,7 @@ V.clientes=()=>{
    </div></details>`;
  };
  const L=[...chaves,...soltos].map(k=>({k,t:totAno(k)})).sort((a,b)=>b.t-a.t), top=L[0]||{k:"",t:0};
- const ativas=fichas.filter(c=>c.estado==="Ativa");
+ const ativas=fichas.filter(c=>c.estado==="Ativa"), leads=fichas.filter(c=>c.estado==="Lead"), clis=fichas.filter(c=>c.estado!=="Lead");
  return `
  <div class="kpis">
   <div class="kpi ok"><b>${eur(tt===1?0:tt)}</b><span>pagos por clientes em ${ano}</span></div>
@@ -402,7 +402,8 @@ V.clientes=()=>{
   <div class="kpi"><b>${Math.round(top.t/tt*100)}%</b><span>vem de ${esc(top.k)}</span></div>
  </div>
  ${aEditar==="nova"?`<div class="card"><div class="lbl">Nova ficha</div>${form(NOVA||{})}</div>`:`<div><button class="btn" data-nova>Nova cliente</button></div>`}
- <div class="list" style="gap:12px">${fichas.map(c=>card(c,false)).join("")}${soltos.map(k=>card(k,true)).join("")}</div>
+ <div class="list" style="gap:12px">${clis.map(c=>card(c,false)).join("")}${soltos.map(k=>card(k,true)).join("")}</div>
+ ${leads.length?`<h2 style="margin:8px 0 0">Leads</h2><p class="small muted">Contactos que não são clientes. O que pagaram conta na faturação do ano.</p><div class="list" style="gap:12px">${leads.map(c=>card(c,false)).join("")}</div>`:""}
  <div class="tablewrap cli-grid"><table><thead><tr><th>Cliente · ${ano}</th>${MC.map(m=>`<th class="num">${m}</th>`).join("")}<th class="num">Total</th></tr></thead><tbody>${L.filter(x=>x.t).map(x=>{const mm={};for(const m of pag[x.k]||[])if(String(m.data).startsWith(ano)){const i=+String(m.data).slice(5,7);mm[i]=(mm[i]||0)+(+m.valor||0)}return `<tr><td><b>${esc(x.k)}</b></td>${MC.map((_,i)=>`<td class="num">${mm[i+1]?eur(mm[i+1]):'<span class="muted">·</span>'}</td>`).join("")}<td class="num"><b>${eur(x.t)}</b></td></tr>`}).join("")}</tbody></table></div>
  <p class="small muted">Os pagamentos ligam-se à ficha pelo «Nome no banco». Os dados do banco vão de janeiro a ${fdata(REF)}.</p>`;
 };
