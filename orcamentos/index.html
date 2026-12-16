@@ -293,7 +293,7 @@ async function remove(o){local.save();if(db){try{await db.doc('orcamentos/'+o.id
 
 function novo(base){
   const ano=new Date().getFullYear();
-  const n=items.filter(x=>String(x.num||'').includes(ano)).length+1;
+  const n=items.filter(x=>String(x.num||'').includes(ano)).reduce((m,x)=>Math.max(m,parseInt(String(x.num).split('-').pop(),10)||0),0)+1;
   return Object.assign({
     id:'o'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),
     num:'ORC-'+ano+'-'+String(n).padStart(3,'0'),data:hoje(),estado:'rascunho',
