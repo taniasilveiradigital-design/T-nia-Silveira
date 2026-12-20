@@ -106,7 +106,7 @@ def check_slop(text, lex):
 def check_fingerprint(text):
     """Characters a phone keyboard does not produce."""
     invisible = sum(1 for c in text if unicodedata.category(c) == "Cf")
-    em = len(re.findall(r"(?<!^)(?<!\n)—", text))  # travessão no início da linha (CTA) é da Tânia
+    em = text.count("—")
     curly = sum(text.count(c) for c in "‘’“”")
     ellip = text.count("…")
     nbsp = sum(text.count(c) for c in "   ")

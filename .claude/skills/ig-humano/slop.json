@@ -602,8 +602,8 @@
   {
    "id": "triade",
    "regex": "(?i)\\b\\w+, \\w+ e \\w+\\.",
-   "name": "Tríade (três coisas seguidas)",
-   "fix": "Duas ou quatro. Três é o ritmo que a máquina escolhe sempre."
+   "name": "Lista de três destaques",
+   "fix": "Fica só com o mais importante. Corta os outros."
   },
   {
    "id": "emoji-ia",
@@ -658,6 +658,24 @@
    "regex": "(?i)\\b\\w+(?:zinho|zinha|zinhos|zinhas)\\b",
    "name": "Diminutivo",
    "fix": "Proibido. Soa a condescendência."
+  },
+  {
+   "id": "frase-efeito-reversao",
+   "regex": "(?i)\\b(?:não|nunca) (?:é|foi|são|era) [^.!?\\n]{1,50}\\.\\s+(?:é|foi|são|era) [^.!?\\n]{1,60}\\.",
+   "name": "Frase de efeito (\"Não é X. É Y.\")",
+   "fix": "Troca por um exemplo real: uma cliente, um número, uma peça, um momento de fábrica."
+  },
+  {
+   "id": "frase-efeito-vazia",
+   "regex": "(?i)\\b(?:isto muda tudo|e é aqui que tudo muda|pensa nisso|fica a reflexão|a diferença está nos detalhes|menos é mais|o segredo está)\\b",
+   "name": "Frase de efeito vazia",
+   "fix": "Troca por um exemplo real."
+  },
+  {
+   "id": "lista-destaques",
+   "regex": "(?m)(?:^\\s*(?:[-*]|\\d+[.)])\\s+\\S[^\\n]*\\n){3,}",
+   "name": "Lista de vários destaques",
+   "fix": "Fica só com o mais importante."
   }
  ]
 }

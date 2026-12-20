@@ -102,10 +102,10 @@ def pass_typographic(text, lex):
             continue
         hits.append({"name": f"{ch} {entry['name']}", "count": n, "to": entry["to"].strip() or "(space)"})
         if ch == "—":
-            # Travessão no início da linha é a assinatura do CTA da Tânia: fica.
-            text = re.sub(r"(?m)^(\s*)—\s*", "\\1\x00DASH\x00", text)
+            # Regra da Tânia: nada de travessões. No início da linha apaga-se,
+            # a meio da frase passa a vírgula.
+            text = re.sub(r"(?m)^([ \t]*)—[ \t]*", r"\1", text)
             text = re.sub(r"\s*—\s*", ", ", text)
-            text = text.replace("\x00DASH\x00", "— ")
         elif ch == "–":
             text = re.sub(r"\s*–\s*(?=\d)", "-", text)      # 5–10  -> 5-10
             text = re.sub(r"\s+–\s+", ", ", text)            # used as em dash

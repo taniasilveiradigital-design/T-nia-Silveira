@@ -1,4 +1,4 @@
-# Ganchos e Reels que ensinam — regras da Sarah Moreira
+# Ganchos e Reels que ensinam: regras da Sarah Moreira
 
 Fonte: feedback da Sarah ao Reels de 23 de novembro de 2026 e o Reels de 25 reescrito por ela. Substitui o bloco 1 (Gancho) do modelo de 7 blocos do SKILL.md: o gancho já não é "Se fazes X, estás a perder Y" seco, tem os 4 pontos abaixo.
 
@@ -30,7 +30,13 @@ Fonte: feedback da Sarah ao Reels de 23 de novembro de 2026 e o Reels de 25 rees
 
 - A legenda não repete o post. O post já ensina; a legenda é uma frase.
 - Modelo curto (o normal): uma linha, quase sempre uma pergunta à dona da marca ou uma frase de estado, e um emoji no fim (o da Tânia é 🧵). Ex. da Sarah: "E você, o que te chama atenção em uma marca pessoal?", "Sua marca já exala sua essência em todos os detalhes?", "Aceita um chá?", "Como parar de complicar a vida do seu cliente na prática."
-- O CTA, quando há, vai numa segunda linha que começa com travessão: "— Quero saber o que você ama.", "— E, claro, se você quer aplicar essas estratégias à sua marca, candidate-se à Mountain pelo link da bio."
+- O CTA, quando há, vai numa segunda linha, sem travessão (regra da Tânia, 20 de dezembro). Ex. da Sarah, já sem travessão: "Quero saber o que você ama."
 - Modelo longo (só em posts pessoais ou de posicionamento): frases curtas, uma por parágrafo, na primeira pessoa, a contar o que ela faz e porquê. Fecha com um CTA suave ("Se chegou até o final do post, já sabe onde eu quero te encontrar.").
 - Sem hashtags.
 - Não copiar a voz da Sarah: nada de "você", nem o 🏔️ dela. PT-PT e palavras da Tânia.
+
+## Regras da Tânia (20 de dezembro de 2026, mandam sobre tudo o que está acima)
+
+- Nada de frases de efeito. Troca-as sempre por um exemplo real (cliente, número, peça, momento de fábrica). Isto vale também para a "quebra" e para o fecho com "a tese numa frase".
+- Nada de travessões. Ponto ou vírgula.
+- Quando há vários pontos para evidenciar, fica só com o mais importante.

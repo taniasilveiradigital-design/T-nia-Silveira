@@ -2,12 +2,18 @@
 name: ig-legenda
 description: >-
   Escreve a legenda de um post ou Reel da Tânia Silveira, curta e em PT-PT,
-  com as regras de legenda dela (uma frase, 🧵 e o CTA com travessão). Usar
+  com as regras de legenda dela (uma frase, 🧵, o CTA sem travessão). Usar
   quando a Tânia diz "faz a legenda", "o que ponho na descrição", ou tem um
   Reel ou carrossel pronto e falta o texto.
 ---
 
 # ig-legenda
+
+## Regras da Tânia (mandam sobre tudo o resto)
+
+1. **Nada de frases de efeito.** Onde apetecer uma frase de efeito, põe um exemplo real: uma cliente, um número, uma peça, um momento de fábrica. Se não houver exemplo real, pergunta à Tânia. Nunca inventes um.
+2. **Nada de travessões.** Usa ponto ou vírgula.
+3. **Um destaque só.** Quando há vários pontos para evidenciar, fica com o mais importante e corta os outros.
 
 Carrega a skill `tania-brand-context` (`tom-de-voz.md`) e lê a secção
 "Legendas" de `skills/tania-brand-context/references/ganchos-e-reels-sarah.md`.
@@ -18,7 +24,7 @@ Carrega a skill `tania-brand-context` (`tom-de-voz.md`) e lê a secção
 - **Post que ensina (Reel ou carrossel):** o post já ensina, por isso a
   legenda **não o repete**. Escreve uma linha, quase sempre uma pergunta à
   dona da marca ou uma frase de estado, com 🧵 no fim. O CTA, se houver, vai
-  numa segunda linha que começa com "— ".
+  numa segunda linha, sem travessão a abrir.
 - **Post pessoal ou de posicionamento:** escreve a versão longa. Frases curtas,
   um parágrafo por frase, na primeira pessoa, a dizer o que ela faz e porquê.
   Fecha com um CTA suave.

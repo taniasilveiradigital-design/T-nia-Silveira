@@ -10,6 +10,12 @@ description: >-
 
 # ig-reel
 
+## Regras da Tânia (mandam sobre tudo o resto)
+
+1. **Nada de frases de efeito.** Onde apetecer uma frase de efeito, põe um exemplo real: uma cliente, um número, uma peça, um momento de fábrica. Se não houver exemplo real, pergunta à Tânia. Nunca inventes um.
+2. **Nada de travessões.** Usa ponto ou vírgula.
+3. **Um destaque só.** Quando há vários pontos para evidenciar, fica com o mais importante e corta os outros.
+
 ## Antes de escrever
 
 1. Carrega a skill `tania-brand-context`: `references/tom-de-voz.md`,
@@ -44,6 +50,7 @@ uma saudação, "neste vídeo…", um número sozinho a abrir, a história a abr
   **Sem listas e sem "primeiro, segundo":** as decisões ligam-se umas às outras.
 - **Reel de opinião ou de bastidores:** 30 a 45 segundos, uma ideia só.
 - Uma ideia por linha, porque cada linha é um corte na edição.
+- A "quebra" e o fecho da estrutura da Sarah fazem-se com um exemplo real, não com uma frase de efeito.
 - Números em vez de adjetivos. Se faltar um número, deixa `{{o teu número}}` e
   assinala-o. **Nunca inventes clientes, números nem resultados.**
 

@@ -10,6 +10,12 @@ description: >-
 
 # ig-perfil
 
+## Regras da Tânia (mandam sobre tudo o resto)
+
+1. **Nada de frases de efeito.** Onde apetecer uma frase de efeito, põe um exemplo real: uma cliente, um número, uma peça, um momento de fábrica. Se não houver exemplo real, pergunta à Tânia. Nunca inventes um.
+2. **Nada de travessões.** Usa ponto ou vírgula.
+3. **Um destaque só.** Quando há vários pontos para evidenciar, fica com o mais importante e corta os outros.
+
 O perfil não é uma montra para passear. A pessoa chega de um Reel e tem cerca
 de três segundos para responder a uma pergunta: há mais disto aqui, e é para mim?
 

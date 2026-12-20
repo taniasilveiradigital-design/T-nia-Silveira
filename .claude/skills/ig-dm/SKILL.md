@@ -9,6 +9,12 @@ description: >-
 
 # ig-dm
 
+## Regras da Tânia (mandam sobre tudo o resto)
+
+1. **Nada de frases de efeito.** Onde apetecer uma frase de efeito, põe um exemplo real: uma cliente, um número, uma peça, um momento de fábrica. Se não houver exemplo real, pergunta à Tânia. Nunca inventes um.
+2. **Nada de travessões.** Usa ponto ou vírgula.
+3. **Um destaque só.** Quando há vários pontos para evidenciar, fica com o mais importante e corta os outros.
+
 Carrega a skill `tania-brand-context` (`tom-de-voz.md` e `servicos.md`).
 
 ## Só há três DMs que vale a pena escrever
