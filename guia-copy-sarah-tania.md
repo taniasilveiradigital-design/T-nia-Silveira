@@ -4,6 +4,9 @@ Fonte: o Trello "Plano de Escalada" completo (abril a novembro 2026). São 307 c
 É a base da aplicação **Copy FIBRA**. Tudo o que a app escreve sai daqui.
 
 
+## 0.B Aprofundar (Sarah, 21/12/2026)
+"A copy está muito rasa… eu pedi para aprofundar." Quando a Sarah pede um tema a fundo, é UMA pergunta levada até ao fim, não uma lista de verificações de uma linha. Cada slide avança na mesma pergunta: o que vês → porque acontece (olhar de fábrica) → como medes, passo a passo, com exemplo com números (marcado como exemplo se não for caso real) → o erro comum → o que decides. Se responde a várias perguntas com uma linha cada, está raso: refaz. Pouco texto por slide continua a valer.
+
 ## 0.A Verificação obrigatória (Tânia, 16/12/2026; manda sobre tudo)
 
 Antes de entregar ou guardar qualquer copy, verifica as três. Se falhar uma, não está a cumprir: não se avança, refaz-se.
