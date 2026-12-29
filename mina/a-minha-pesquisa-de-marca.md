@@ -1,6 +1,6 @@
 # A MINHA PESQUISA DE MARCA
 
-Lidos 111 posts de @taniasilveira.pt, com legenda e números: julho de 2025, novembro e dezembro de 2025, março e abril de 2026, e de 7 de outubro a 28 de dezembro de 2026. Ficaram de fora maio a setembro de 2026 e janeiro e fevereiro. Foram lidas as legendas, não o que é dito nos vídeos nem o texto dos slides.
+Lidos 111 posts de @taniasilveira.pt, com legenda e números: julho de 2025, novembro e dezembro de 2025, março e abril de 2026, e de 7 de outubro a 28 de dezembro de 2026. Os meses pelo meio ficaram de fora. Foram lidas as legendas, não o que é dito nos vídeos nem o texto dos slides.
 
 ## Os 5 temas de que mais falo
 
@@ -47,7 +47,7 @@ Desde o fim de novembro, para marcas de moda e empresas que produzem, homens e m
 
 - "Precisas de clareza, processos, margem"
 - "criámos estrutura, clareza e direção"
-- "Falta-te estrutura" e todas as variantes
+- "o verdadeiro bloqueio não é o esforço, é a falta de estrutura"
 - "Planear coleções com propósito."
 - "liberdade", "alma", "jornada incrível", "leveza com propósito"
 - "O segredo não foi fazer mais, foi fazer com estratégia."

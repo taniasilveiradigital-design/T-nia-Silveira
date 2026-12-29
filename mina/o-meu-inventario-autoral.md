@@ -26,7 +26,7 @@ O nome do método: **FIBRA**. Seis meses, lado a lado: mentalidade, produto e di
 - O setor acha que o problema são as vendas. Eu olho para o que foi decidido antes da produção.
 - O desconto é tratado como estratégia. "Dezembro não é o mês do desconto. É o mês em que as pessoas querem comprar."
 - Preço baixo pode ser insegurança disfarçada de humildade.
-- "Quanto mais bonito, melhor" é falso. Há conteúdo que tapa o produto em vez de o mostrar.
+- "O teu conteúdo mostra o teu produto ou só o deixa mais bonito?" Há comunicação que tapa a peça em vez de a mostrar.
 - O futuro do têxtil português está em marcas e fábricas a pensar juntas, e não em produzir mais.
 - A IA junta números e compara prazos. Ler uma ficha e ver o que vai correr mal vem da fábrica.
 
